@@ -72,6 +72,9 @@ research/
   dusthanas-dual-lordship.md         What makes the 6th/8th/12th strong or weak and what "strong"
                                      means; dual lordship in dashas; natural vs functional
                                      benefics/malefics for all 12 Lagnas
+  placements-vargas-weighing.md      Each graha in each house and sign, text by text; aspects on
+                                     planets in signs; how to read divisional charts (classical
+                                     vs modern); rulebook for weighing conflicting factors
   notes/     Research notes per topic, with sources
 ```
 
@@ -79,6 +82,6 @@ Start with [research/report.md](research/report.md): the three direct answers (D
 
 ## Status
 
-Research: main syllabus, companion study, life-areas and dasha study, and dusthana / dual-lordship study complete.
+Research: main syllabus, companion study, life-areas and dasha study, dusthana / dual-lordship study, and placements / vargas / weighing study complete.
 App: foundation built (calculation engine, charts, vargas, natural/functional nature, Vimshottari, birth-time sensitivity).
 Next: yoga detection with classical rules and cancellations, aspects, Shadbala and Ashtakavarga, and the life-area checklists.
