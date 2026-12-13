@@ -55,7 +55,7 @@ What it does today:
 - **Birth-time sensitivity.** How many minutes of birth-time error each divisional Lagna can take before it changes sign.
 - **Settings.** Ayanamsa (Lahiri, True Chitra, KP, Raman), mean or true node, D60 method, and dasha year length. Each setting where the texts disagree is shown as a choice, not hidden.
 
-Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass, as do the aspect, friendship, yoga, Shadbala and Ashtakavarga checks, including Santhanam's uchcha bala example and a 150-chart stress test (221 checks in all). Shadbala totals have not yet been compared with an independent implementation.
+Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass, as do the aspect, friendship, yoga, Shadbala and Ashtakavarga checks, including Santhanam's uchcha bala example and a 150-chart stress test (230 checks in all). Shadbala is cross-checked part by part against PyJHora 5.0.6 on eight charts; see [research/shadbala-crosscheck.md](research/shadbala-crosscheck.md) for what agrees, what differs, and why.
 
 ## Repository layout
 
@@ -79,6 +79,8 @@ research/
   placements-vargas-weighing.md      Each graha in each house and sign, text by text; aspects on
                                      planets in signs; how to read divisional charts (classical
                                      vs modern); rulebook for weighing conflicting factors
+  shadbala-crosscheck.md             The app's Shadbala vs PyJHora, part by part: agreements,
+                                     departures from the BPHS text, readings that differ
   notes/     Research notes per topic, with sources
 ```
 
@@ -88,4 +90,4 @@ Start with [research/report.md](research/report.md): the three direct answers (D
 
 Research: main syllabus, companion study, life-areas and dasha study, dusthana / dual-lordship study, and placements / vargas / weighing study complete.
 App: calculation engine, charts, vargas, natural/functional nature, aspects and relationships, yoga detection, Shadbala, Vimshopaka, Bhava bala, Ashtakavarga, Vimshottari, birth-time sensitivity.
-Next: cross-check Shadbala against an independent implementation, Ishta/Kashta (BPHS 28), ekadhipatya shodhana, house-by-house placement readings text by text, the remaining Nabhasa and Dhana yogas, and the life-area checklists.
+Next: Ishta/Kashta (BPHS 28), ekadhipatya shodhana, house-by-house placement readings text by text, the remaining Nabhasa and Dhana yogas, and the life-area checklists.

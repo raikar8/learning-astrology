@@ -5,7 +5,7 @@ import { computeChart } from '../app/js/core/chart.js';
 import { varga } from '../app/js/core/vargas.js';
 import { nakshatraOf, vimshottari, lordships } from '../app/js/core/jyotish.js';
 import { julianDay, localToUtc } from '../app/js/core/time.js';
-import { aspectFraction, aspectVirupa, rashiAspects, relationship, NATURAL_REL } from '../app/js/core/relations.js';
+import { aspectFraction, aspectVirupa,  rashiAspects, relationship, NATURAL_REL } from '../app/js/core/relations.js';
 import { detectYogas } from '../app/js/core/yogas.js';
 import { computeStrength, uchchaBala, SEVEN } from '../app/js/core/strength.js';
 import { computeAshtakavarga, trikonaShodhana, AV_PLANETS } from '../app/js/core/ashtakavarga.js';
@@ -163,6 +163,56 @@ for (let i = 0; i < 150; i++) {
   } catch (e) { sErr++; sMsg = String(e); }
 }
 check('150 random charts: Shadbala and Ashtakavarga finite, SAV 337, weekday check passes', sErr === 0, sMsg);
+
+// 12. Cross-check with PyJHora 5.0.6 (independent implementation; tests/make_shadbala_reference.py).
+// Only the parts where both follow the same rule are compared; research/shadbala-crosscheck.md
+// explains every part that differs and why.
+const sref = JSON.parse(readFileSync(new URL('./shadbala_reference.json', import.meta.url), 'utf8'));
+const fold3 = (v) => { const d = ((v * 3) % 360 + 360) % 360; return (d > 180 ? 360 - d : d) / 3; };
+const part = (st, p, key) => st.planets[p].rows.filter((r) => r.key === key).reduce((a, r) => a + r.value, 0);
+const lordOfPart = (st, key) => SEVEN.find((p) => part(st, p, key) > 0);
+const xc = { uchcha: 0, ojayugma: 0, kendradi: 0, tribhaga: 0, naisargika: 0, ayana: 0, dig: 0, cheshta: 0, drik: 0 };
+let lordFail = ''; let monthChecked = 0;
+for (const ch of sref.charts) {
+  const cc = computeChart(ch.input); const st = computeStrength(cc);
+  SEVEN.forEach((p, i) => {
+    xc.uchcha = Math.max(xc.uchcha, Math.abs(part(st, p, 'Uchcha') - ch.uchcha[i]));
+    xc.ojayugma = Math.max(xc.ojayugma, Math.abs(part(st, p, 'Ojayugma') - ch.ojayugma[i]));
+    xc.kendradi = Math.max(xc.kendradi, Math.abs(part(st, p, 'Kendradi') - ch.kendradi[i]));
+    xc.tribhaga = Math.max(xc.tribhaga, Math.abs(part(st, p, 'Tribhaga') - ch.tribhaga[i]));
+    xc.naisargika = Math.max(xc.naisargika, Math.abs(part(st, p, 'Naisargika') - ch.naisargika[i]));
+    xc.ayana = Math.max(xc.ayana, Math.abs(part(st, p, 'Ayana') - ch.ayana[i]));
+    xc.dig = Math.max(xc.dig, Math.abs(part(st, p, 'Dig') - fold3(ch.dig[i])));
+    if (['Ma', 'Ju', 'Ve', 'Sa'].includes(p)) xc.cheshta = Math.max(xc.cheshta, Math.abs(part(st, p, 'Cheshta') - fold3(ch.cheshta[i])));
+    // Quarter-only Drik with PyJHora's curve (Saturn's 60–90° aspect not capped at 60).
+    const P = cc.points;
+    const q = SEVEN.filter((o) => o !== p).reduce((acc, o) => {
+      const t = (((P[p].lon - P[o].lon) % 360) + 360) % 360;
+      const v = o === 'Sa' && t >= 60 && t < 90 ? t : aspectVirupa(o, t);
+      return acc + (P[o].natural.nature === 'benefic' ? v : -v) / 4;
+    }, 0);
+    xc.drik = Math.max(xc.drik, Math.abs(q - ch.drik[i]));
+  });
+  if (lordOfPart(st, 'Varsha (year lord)') !== ch.yearLord) lordFail += ` ${ch.name} year`;
+  if (lordOfPart(st, 'Dina (weekday lord)') !== ch.dayLord) lordFail += ` ${ch.name} day`;
+  if (ch.afterSunrise) { monthChecked++; if (lordOfPart(st, 'Masa (month lord)') !== ch.monthLord) lordFail += ` ${ch.name} month`; }
+}
+const n = sref.charts.length;
+check(`PyJHora (${n} charts): Uchcha within 0.05`, xc.uchcha < 0.05, xc.uchcha.toFixed(3));
+check(`PyJHora (${n} charts): Ojayugma, Kendradi, Tribhaga, Naisargika identical`, xc.ojayugma + xc.kendradi + xc.tribhaga + xc.naisargika < 0.02);
+check(`PyJHora (${n} charts): Ayana within 0.25 (kranti of the ecliptic degree)`, xc.ayana < 0.25, xc.ayana.toFixed(3));
+check(`PyJHora (${n} charts): Dig within 0.05 once PyJHora's value is folded at 180° (BPHS 27.7)`, xc.dig < 0.05, xc.dig.toFixed(3));
+check(`PyJHora (${n} charts): Cheshta of Mars, Jupiter, Venus, Saturn within 1.5 (different mean-motion tables)`, xc.cheshta < 1.5, xc.cheshta.toFixed(2));
+check(`PyJHora (${n} charts): quarter-only Drik within 0.05 with Saturn's aspect uncapped`, xc.drik < 0.05, xc.drik.toFixed(3));
+check(`PyJHora (${n} charts): year and weekday lords agree; month lord agrees on ${monthChecked} after-sunrise charts`, lordFail === '', lordFail);
+// Natonnata by hand: Kolkata 26 Jan 1950 10:15 IST. Local mean time +23.46 min (88.364° E), equation of
+// time about −12.6 min → apparent time ≈ 10:25.9 → 10.431 h from midnight → Unnata 26.08 ghatis,
+// Nata 3.92 → Unnata bala = 60 − 2 × 3.92 = 52.15.
+const kol = computeStrength(computeChart(sref.charts.find((x) => x.name.startsWith('Kolkata')).input));
+check('Natonnata by hand (Kolkata 1950, apparent solar time): Sun ≈ 52.15', Math.abs(part(kol, 'Su', 'Natonnata') - 52.15) < 0.3, part(kol, 'Su', 'Natonnata').toFixed(2));
+// Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
+const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));
+check('Hora bala: Sunday 06:30 Bengaluru (first hora) → Sun', part(sun1, 'Su', 'Hora (hour lord)') === 60);
 
 console.log(results.join('\n'));
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -145,6 +145,7 @@ export function computeStrength(c) {
     const want = { Su: 1, Ma: 1, Ju: 1, Mo: 2, Ve: 2, Me: 3, Sa: 3 }[p];
     add(p, 'Sthana', 'Drekkana', dk === want ? 15 : 0, `${N(p)} is ${want === 1 ? 'male' : want === 2 ? 'female' : 'neuter'} → strong in drekkana ${want}; it is in drekkana ${dk}`, 'BPHS 27.6');
   }
+  notes.push(['Saptavargaja, other reading: PyJHora 5.0.6 (citing B.V. Raman) scores great friend 22.5, friend 15, neutral 7.5, enemy 3.75, great enemy 1.875; the BPHS e-text gives 20, 15, 10, 4, 2. Drekkana bala: PyJHora gives the 2nd drekkana to neuter planets and the 3rd to female ones; BPHS 27.6 as translated says male, female, neuter in the 1st, 2nd, 3rd.', 'MODERN: PyJHora']);
   notes.push(['Saptavargaja: moolatrikona (45) is applied only in the rasi chart, where degrees exist; in the other six vargas the planet is scored by own sign or its compound relationship with the sign lord, taken from the rasi chart (Santhanam\'s note). Kendradi uses whole-sign houses.', 'DERIVED']);
 
   // ---------- Dig bala ----------
@@ -213,8 +214,10 @@ export function computeStrength(c) {
   // Ayana: Santhanam's simplified formula, (23°27′ ± declination) × 60 / 46°54′.
   const decl = {};
   for (const p of SEVEN) {
-    const l = P[p].tropical * DEG; const b = (P[p].lat || 0) * DEG;
-    const d = Math.asin(Math.sin(b) * Math.cos(eps) + Math.cos(b) * Math.sin(eps) * Math.sin(l)) / DEG;
+    // Kranti of the planet's ecliptic degree (sayana longitude only, no latitude), which is what the
+    // verse's khanda method computes: sin δ = sin ε · sin λ.
+    const l = P[p].tropical * DEG;
+    const d = Math.asin(Math.sin(eps) * Math.sin(l)) / DEG;
     decl[p] = d;
     let k; let why;
     if (p === 'Me') { k = 23.45 + Math.abs(d); why = 'Mercury: always plus'; } else if (p === 'Mo' || p === 'Sa') { k = 23.45 - d; why = 'Moon/Saturn: plus when south'; } else { k = 23.45 + d; why = 'Sun/Mars/Jupiter/Venus: plus when north'; }
@@ -222,7 +225,7 @@ export function computeStrength(c) {
     const base = v;
     if (p === 'Su') v *= 2;
     res[p].ayanaBase = base;
-    add(p, 'Kala', 'Ayana', v, `declination ${r2(d)}° (${d >= 0 ? 'N' : 'S'}); ${why}: (23.45 ${p === 'Me' ? '+ |δ|' : (p === 'Mo' || p === 'Sa') ? '− δ' : '+ δ'}) × 60 ÷ 46.9 = ${r2(base)}${p === 'Su' ? ' × 2 (Sun doubled)' : ''}`, 'BPHS 27.15–17 with Santhanam\'s note');
+    add(p, 'Kala', 'Ayana', v, `kranti of sayana ${r2(P[p].tropical)}° = ${r2(d)}° (${d >= 0 ? 'N' : 'S'}); ${why}: (23.45 ${p === 'Me' ? '+ |δ|' : (p === 'Mo' || p === 'Sa') ? '− δ' : '+ δ'}) × 60 ÷ 46.9 = ${r2(base)}${p === 'Su' ? ' × 2 (Sun doubled)' : ''}`, 'BPHS 27.15–17 with Santhanam\'s note');
   }
 
   // ---------- Cheshta ----------
@@ -245,17 +248,20 @@ export function computeStrength(c) {
 
   // ---------- Drik ----------
   for (const p of SEVEN) {
-    let sum = 0; const parts = [];
+    let sum = 0; let quarter = 0; const parts = [];
     for (const q of SEVEN) {
       if (q === p) continue;
       const v = aspectVirupa(q, P[p].lon - P[q].lon);
       if (!v) continue;
+      quarter += (P[q].natural.nature === 'benefic' ? v : -v) / 4;
       let x;
       if (q === 'Ju' || q === 'Me') { x = v; parts.push(`${q} +${r2(v)} (full)`); } else if (P[q].natural.nature === 'benefic') { x = v / 4; parts.push(`${q} +${r2(v)}/4`); } else { x = -v / 4; parts.push(`${q} −${r2(v)}/4`); }
       sum += x;
     }
-    add(p, 'Drik', 'Drik', sum, parts.join(', ') || 'no aspects', 'BPHS 27.19');
+    add(p, 'Drik', 'Drik', sum, `${parts.join(', ') || 'no aspects'}  [quarter-only reading, without the full Jupiter/Mercury addition, as in PyJHora: ${r2(quarter)}]`, 'BPHS 27.19');
+    res[p].drikQuarter = quarter;
   }
+  notes.push(['Drik bala, other reading: PyJHora 5.0.6 (which cites B.V. Raman) takes ¼ of all aspects, Jupiter and Mercury included as benefics, and leaves out the full Jupiter/Mercury addition. That value is shown in brackets in each Drik row.', 'MODERN: PyJHora']);
   notes.push(['Drik bala: ¼ of each benefic aspect added and ¼ of each malefic aspect subtracted (degree-based virupas, BPHS 26), with the whole aspect of Jupiter and Mercury added. Benefic/malefic is the chart\'s natural nature (BPHS 3.11). Drik bala can be negative.', 'DERIVED']);
 
   // ---------- Totals ----------

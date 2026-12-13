@@ -537,7 +537,8 @@ function renderStrength() {
     ${detail}
     <h3>Implementation choices</h3>
     <ul class="small">${S.notes.map(([t, l]) => `<li>${badge(l)} ${esc(t)}</li>`).join('')}
-      <li>${badge('UNVERIFIED')} Santhanam's simplified Ayana formula (23°27′ ± declination) × 60 ÷ 46°54′ is used instead of the verse's khanda method, which the OCR does not give clearly. Declination is the true declination of date.</li>
+      <li>${badge('UNVERIFIED')} Santhanam's simplified Ayana formula (23°27′ ± kranti) × 60 ÷ 46°54′ is used instead of the verse's khanda table, which the OCR does not give clearly. Kranti is taken, as the khanda method does, from the planet's sayana longitude alone (sin δ = sin ε · sin λ), not from its true declination.</li>
+      <li>${badge('DERIVED')} Cross-checked against PyJHora 5.0.6, part by part: see <code>research/shadbala-crosscheck.md</code> in the repository for which parts agree and why the others differ.</li>
       <li>${badge('DERIVED')} Ishta and Kashta phala (BPHS 28) are not computed yet: they need the Surya Siddhanta cheshta kendra for every planet.</li></ul>
     <h3>Vimshopaka (20-point dignity across vargas) ${badge('CLASSICAL')}</h3>
     <p class="small muted">BPHS 7.17–27. In each varga the planet scores own sign 20, great friend 18, friend 15, neutral 10, enemy 7, great enemy 5 (compound relationship from the rasi chart); each varga's score is weighted and the total is out of 20. Bands (BPHS 7.26–27): below 5 cannot give good results, 5–10 some, 10–15 middling, above 15 full. Hover for the working. The Saptavarga weights are read two ways in the translations, so that scheme is left out.</p>
