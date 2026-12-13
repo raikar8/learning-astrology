@@ -16,6 +16,7 @@ export const DEFAULT_SETTINGS = {
   node: 'mean',
   d60: 'sign',
   yearDays: 365.25,
+  sunrise: 'hindu',
 };
 
 /**

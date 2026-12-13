@@ -9,6 +9,7 @@ import { aspectFraction, aspectVirupa,  rashiAspects, relationship, NATURAL_REL 
 import { detectYogas } from '../app/js/core/yogas.js';
 import { computeStrength, uchchaBala, SEVEN } from '../app/js/core/strength.js';
 import { computeAshtakavarga, trikonaShodhana, AV_PLANETS } from '../app/js/core/ashtakavarga.js';
+import { parseCoordinates } from '../app/js/ui/coords.js';
 
 let pass = 0;
 let fail = 0;
@@ -210,6 +211,54 @@ check(`PyJHora (${n} charts): year and weekday lords agree; month lord agrees on
 // Nata 3.92 → Unnata bala = 60 − 2 × 3.92 = 52.15.
 const kol = computeStrength(computeChart(sref.charts.find((x) => x.name.startsWith('Kolkata')).input));
 check('Natonnata by hand (Kolkata 1950, apparent solar time): Sun ≈ 52.15', Math.abs(part(kol, 'Su', 'Natonnata') - 52.15) < 0.3, part(kol, 'Su', 'Natonnata').toFixed(2));
+// 13. Whole-pipeline cross-check with PyJHora (same reference file; PyJHora set to Parashara's
+// D2, BPHS sign lords, true node for Rahu/Ketu and the mean sidereal year — see the generator).
+const KEYS10 = ['As', 'Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa', 'Ra', 'Ke'];
+const DLORD = { 0: 'Su', 1: 'Mo', 2: 'Ma', 3: 'Me', 4: 'Ju', 5: 'Ve', 6: 'Sa', 7: 'Ra', 8: 'Ke' };
+let vargaMiss = []; let nakMiss = []; let avMiss = 0; let vimMax = 0; let cuspMax = 0; let dashaMax = 0; let riseMax = 0;
+for (const ch of sref.charts) {
+  const ct = computeChart(ch.input, { ayanamsa: 'lahiri', node: 'true', d60: 'sign', yearDays: 365.256364, sunrise: 'hindu' });
+  const st = computeStrength(ct); const avc = computeAshtakavarga(ct);
+  for (const [f, signs] of Object.entries(ch.vargas)) {
+    KEYS10.forEach((k, i) => {
+      const mine = f === '1' ? (k === 'As' ? ct.lagnaSign : ct.points[k].sign) : ct.points[k].vargas[f].sign;
+      if (mine !== signs[i]) vargaMiss.push(`${ch.name} ${k} D${f}`);
+    });
+  }
+  KEYS10.forEach((k, i) => { const nk = ct.points[k].nak; if (`${nk.index + 1},${nk.pada}` !== ch.nakshatra[i].join()) nakMiss.push(`${ch.name} ${k}`); });
+  SEVEN.forEach((p, i) => {
+    if (avc.bav[p].join() !== ch.bav[i].join() || avc.trikona[p].join() !== ch.trikona[i].join()) avMiss++;
+    for (const k of ['shadvarga', 'dasavarga', 'shodasavarga']) vimMax = Math.max(vimMax, Math.abs(st.vimshopaka[p][k].score - ch.vimshopaka[k][i]));
+  });
+  if (avc.sav.join() !== ch.sav.join()) avMiss++;
+  for (let h = 1; h <= 12; h++) cuspMax = Math.max(cuspMax, Math.abs(((ct.sripati.madhya[h] - ch.porphyry[h - 1] + 540) % 360) - 180) * 3600);
+  ch.dasha.slice(1, 9).forEach(([lord, [y, m, d, hrs]]) => {
+    const pe = ct.dasha.periods.find((x) => x.lord === DLORD[lord] && x.start > ct.utcMs);
+    const pj = Date.UTC(y, m - 1, d) + (hrs - ch.input.offsetMinutes / 60) * 3600e3;
+    dashaMax = Math.max(dashaMax, pe ? Math.abs(pe.start - pj) / 36e5 : Infinity);
+  });
+  const tz = ch.input.offsetMinutes / 60;
+  const loc = (u) => { const dd = new Date(Date.UTC(2000, 0, 1, 12) + u * 864e5 + tz * 36e5); return dd.getUTCHours() + dd.getUTCMinutes() / 60 + dd.getUTCSeconds() / 3600; };
+  const sd = st.solar;
+  riseMax = Math.max(riseMax, Math.min(...[sd.lastRise, sd.nextRise].map((u) => Math.abs(loc(u) - ch.sunrise))) * 60, Math.min(...[sd.lastSet, sd.nextSet].map((u) => Math.abs(loc(u) - ch.sunset))) * 60);
+}
+// One known boundary case: New York 1969 Saturn is 0.6″ from a D45 division (arcsecond-level ephemeris difference).
+const knownBoundary = ['New York 1969 afternoon Sa D45'];
+check(`PyJHora (${n} charts): all 16 vargas, Lagna + 9 grahas, identical (except a 0.6″ boundary case)`, vargaMiss.filter((x) => !knownBoundary.includes(x)).length === 0, vargaMiss.join('; '));
+check(`PyJHora (${n} charts): nakshatra and pada identical for Lagna and 9 grahas`, nakMiss.length === 0, nakMiss.join('; '));
+check(`PyJHora (${n} charts): Ashtakavarga BAV, SAV and trikona shodhana identical`, avMiss === 0, String(avMiss));
+check(`PyJHora (${n} charts): Vimshopaka (3 schemes) identical`, vimMax < 0.001, vimMax.toFixed(4));
+check(`Swiss Ephemeris (${n} charts): Sripati bhava madhyas = Porphyry cusps within 1″`, cuspMax < 1, `${cuspMax.toFixed(2)}″`);
+check(`PyJHora (${n} charts): Vimshottari mahadasha starts within 3 hours`, dashaMax < 3, `${dashaMax.toFixed(2)} h`);
+check(`PyJHora (${n} charts): Hindu sunrise and sunset within 0.1 minute`, riseMax < 0.1, `${riseMax.toFixed(3)} min`);
+// Coordinates pasted from Google Maps.
+const pc = (t) => { const r = parseCoordinates(t); return r ? `${r.lat.toFixed(4)},${r.lon.toFixed(4)}` : 'null'; };
+check('Paste: decimal pair from a right-click', pc('19.07609, 72.877426') === '19.0761,72.8774', pc('19.07609, 72.877426'));
+check('Paste: degrees-minutes-seconds line', pc('19°04\'33.9"N 72°52\'38.7"E') === '19.0761,72.8774', pc('19°04\'33.9"N 72°52\'38.7"E'));
+check('Paste: southern/western hemispheres', pc('33°52\'07.7"S 151°12\'33.5"E') === '-33.8688,151.2093' && pc('40.7128, -74.0060') === '40.7128,-74.0060');
+check('Paste: place link uses the pin (!3d/!4d), not the map centre', pc('https://www.google.com/maps/place/Mumbai/@19.08,72.74,11z/data=!4m6!3m5!1s0x0:0x0!8m2!3d19.0760!4d72.8777') === '19.0760,72.8777');
+check('Paste: map view link (@lat,lon)', pc('https://www.google.com/maps/@12.9716,77.5946,12z') === '12.9716,77.5946');
+check('Paste: short link and nonsense are rejected', pc('https://maps.app.goo.gl/abc123') === 'null' && pc('Mumbai') === 'null' && pc('95, 200') === 'null');
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));
 check('Hora bala: Sunday 06:30 Bengaluru (first hora) → Sun', part(sun1, 'Su', 'Hora (hour lord)') === 60);

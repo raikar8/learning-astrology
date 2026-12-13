@@ -6,6 +6,7 @@ import { lordships, BPHS34 } from '../core/jyotish.js';
 import { dms, dm } from '../core/math.js';
 import { northChart, southChart } from './charts.js';
 import { PLACES, TIME_ZONES } from '../data/places.js';
+import { parseCoordinates, mapsUrl } from './coords.js';
 import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
 import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
 import { computeStrength, SEVEN, VIMSHOPAKA_SCHEMES } from '../core/strength.js';
@@ -32,6 +33,25 @@ form.place.addEventListener('change', () => {
     form.lon.value = p[2];
     form.timeZone.value = p[3];
   }
+});
+$('#mapsBtn').addEventListener('click', () => {
+  window.open(mapsUrl(form.place.value, parseFloat(form.lat.value), parseFloat(form.lon.value)), '_blank', 'noopener');
+});
+form.coords.addEventListener('input', () => {
+  const msg = $('#coordsMsg');
+  if (!form.coords.value.trim()) return;
+  const r = parseCoordinates(form.coords.value);
+  if (!r) {
+    msg.textContent = /goo\.gl|maps\.app/.test(form.coords.value)
+      ? 'Short links hold no coordinates. On the map, right-click the birthplace and click the numbers at the top of the menu, then paste them here.'
+      : 'Could not read coordinates. Paste them like 19.0760, 72.8777.';
+    msg.className = 'small bad';
+    return;
+  }
+  form.lat.value = r.lat.toFixed(4);
+  form.lon.value = r.lon.toFixed(4);
+  msg.textContent = `✓ Latitude ${r.lat.toFixed(4)}, longitude ${r.lon.toFixed(4)} (${r.how}). Now choose the time zone of the birthplace below.`;
+  msg.className = 'small good';
 });
 for (const r of $$('input[name=tzMode]')) {
   r.addEventListener('change', () => {
@@ -68,6 +88,7 @@ function readForm() {
       ayanamsa: form.ayanamsa.value, node: form.node.value, d60: form.d60.value,
       yearDays: parseFloat(form.yearDays.value),
       nodeAspects: form.nodeAspects.value,
+      sunrise: form.sunrise.value,
     },
   };
 }
@@ -86,6 +107,7 @@ function fillForm(input, settings) {
     form.ayanamsa.value = settings.ayanamsa; form.node.value = settings.node;
     form.d60.value = settings.d60; form.yearDays.value = String(settings.yearDays);
     form.nodeAspects.value = settings.nodeAspects || 'seventh';
+    form.sunrise.value = settings.sunrise || 'hindu';
   }
 }
 
@@ -530,7 +552,7 @@ function renderStrength() {
     <div class="card small">
       <h3>Shadbala: six sources of strength ${badge('CLASSICAL')}</h3>
       BPHS (Santhanam) ch. 27. Strength is counted in <b>virupas</b>; 60 virupas = 1 rupa. Positional (Sthana), directional (Dig), temporal (Kala, which includes Ayana and war), motional (Cheshta), natural (Naisargika) and aspectual (Drik). Rahu and Ketu are not given Shadbala. A planet is "strong" when its total reaches the figure in BPHS 27.32–33. This tells you how much a planet can give, not what it will give.
-      ${sd ? `<p class="note">Birth was in the <b>${sd.isDay ? 'day' : 'night'}</b> (sunrise and sunset from astronomy-engine for this place). Tribhaga, Hora and Natonnata use this.</p>` : ''}
+      ${sd ? `<p class="note">Birth was in the <b>${sd.isDay ? 'day' : 'night'}</b>. Sunrise ${localHm(sd.lastRise, c)}, sunset ${localHm(sd.isDay ? sd.nextSet : sd.lastSet, c)} (local clock time; ${sd.hindu ? 'centre of the Sun on the true horizon, the traditional Hindu rising' : 'top edge of the Sun with refraction, as in modern almanacs'} — change it under Calculation settings). Tribhaga, Hora and the weekday lord use these; a birth within a few minutes of sunrise or sunset can change with the definition.</p>` : ''}
     </div>
     <div class="tablewrap"><table><thead><tr><th>Planet</th>${GROUPS.map((g) => `<th class="num">${g}</th>`).join('')}<th class="num">Total</th><th class="num">Rupas</th><th class="num">Required</th><th class="num">% of required</th><th class="num">Rank</th></tr></thead><tbody>${sumRows}</tbody></table></div>
     <p class="small muted">Rank is by % of required, the usual way to compare planets whose requirements differ. Open a planet below for every part of the arithmetic.</p>
@@ -547,6 +569,11 @@ function renderStrength() {
     <p class="small muted">BPHS 27.26–31, from the Sripati bhava madhya (mid-point). Hover a cell for its working.</p>
     <div class="tablewrap"><table><thead><tr><th>Bhava</th><th class="num">Dig</th><th class="num">Aspects</th><th class="num">Lord's Shadbala</th><th class="num">Occupants</th><th class="num">Total</th><th class="num">Rupas</th></tr></thead><tbody>${bhRows}</tbody></table></div>
     <ul class="small">${S.bhavaNotes.map(([t, l]) => `<li>${badge(l)} ${esc(t)}</li>`).join('')}</ul>`;
+}
+
+function localHm(ut, c) {
+  const d = new Date(Date.UTC(2000, 0, 1, 12) + ut * 86400000 + c.offsetMinutes * 60000);
+  return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
 }
 
 // ---------- ashtakavarga ----------

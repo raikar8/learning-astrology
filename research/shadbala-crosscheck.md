@@ -1,15 +1,48 @@
-# Shadbala cross-check: this app vs PyJHora 5.0.6
+# Cross-checks: this app vs PyJHora 5.0.6 and Swiss Ephemeris
 
 PyJHora is an independent open-source Jyotish library in Python. It cites B.V. Raman's *Graha and Bhava Balas* tables. Both programs were run on the same eight charts:
 
 - the Mumbai 1990 test chart, born before sunrise;
 - seven other charts from 1950 to 2023, in both hemispheres and at day and night.
 
-PyJHora was used only for checking. It is not shipped with the app. To regenerate the reference values, run `tests/make_shadbala_reference.py`; the values are saved in `tests/shadbala_reference.json`. The comparisons run in `npm test` (section 12).
+PyJHora was used only for checking. It is not shipped with the app. To regenerate the reference values, run `tests/make_shadbala_reference.py`; the values are saved in `tests/shadbala_reference.json`. The comparisons run in `npm test` (sections 12–13).
 
-Rule text was checked in the BPHS e-text (Santhanam), ch. 27–28. Verse numbers come from unproofread OCR.
+Planet, Lagna and MC positions are checked separately against Swiss Ephemeris (`tests/make_reference.py`, 7 charts, all four ayanamsas): planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″.
 
-## Parts that agree
+Rule text was checked in the BPHS e-text (Santhanam), ch. 3, 6, 7 and 27–28. Verse numbers come from unproofread OCR.
+
+## Whole chart
+
+For these comparisons PyJHora was set to match BPHS where its defaults follow later conventions:
+
+- **D2:** the traditional Parashara hora (Leo and Cancer only). PyJHora's default is P.V.R. Narasimha Rao's parivritti variant.
+- **Sign lords:** Mars alone rules Scorpio and Saturn alone rules Aquarius. PyJHora's default makes the stronger of Mars/Ketu and Saturn/Rahu the lord.
+- **Nodes:** the app was set to the true node, PyJHora's default.
+- **Dasha year:** the mean sidereal year.
+
+| Item | Result on 8 charts |
+|---|---|
+| All 16 vargas (D1–D60), Lagna and 9 grahas | identical, apart from one case: New York 1969 Saturn sits 0.6″ from a D45 division, an arcsecond-level ephemeris difference |
+| Nakshatra and pada, Lagna and 9 grahas | identical |
+| Ashtakavarga: BAV, SAV, trikona shodhana | identical, cell for cell |
+| Vimshopaka, 3 schemes | identical. With PyJHora's defaults it differs only where a varga falls in Scorpio or Aquarius (the Ketu/Rahu co-lord rule); in the other 50 cases it was already identical |
+| Sripati bhava madhyas vs Swiss Ephemeris Porphyry cusps | within 0.1″ |
+| Vimshottari mahadasha start dates | within 1.7 hours, decades ahead (a Moon difference under 1″) |
+| Sunrise and sunset | within 1 second, once the app uses the same definition (below) |
+
+**Sunrise (changed in the app).** The app first used the modern almanac sunrise: the top edge of the Sun, with refraction. The traditional Hindu rising is the moment the centre of the Sun is on the true horizon, with no refraction. Swiss Ephemeris calls this `SE_BIT_HINDU_RISING`, and PyJHora uses it by default. The two definitions differ by 3–7 minutes.
+
+The app now uses the Hindu rising by default, with the almanac sunrise as a setting. It decides day or night, Tribhaga, Hora and the weekday lord, so a birth within a few minutes of sunrise or sunset can change.
+
+**Bhava bala (checked by hand).** PyJHora is not a usable reference here:
+
+- it uses Raman's tabular method, not the BPHS 27.26–29 formula;
+- its own code notes that it does not match Raman's book;
+- its drik loop tests the house index where it should test the planet.
+
+So Bhava 4 of the Mumbai chart was worked by hand instead. The mid-point is Leo 10.28°, so the 4th cusp is subtracted and the Dig bala is 0. The seven aspect values give a net 31.89, the lord's (Sun's) Shadbala is 555.69, and there are no occupants. The total is 587.59, as in the app.
+
+## Shadbala: parts that agree
 
 | Part | Largest difference (virupas) | Notes |
 |---|---|---|

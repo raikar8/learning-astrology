@@ -163,3 +163,8 @@ td.av5, td.av6 { background: rgba(60, 150, 90, .12); }
 td.av7, td.av8 { background: rgba(60, 150, 90, .24); }
 td[data-av] { cursor: pointer; }
 tr.sav td { border-top: 2px solid var(--line, #ccc); font-weight: 600; }
+
+/* Google Maps helper */
+.maps { display: grid; gap: .35rem; margin: .1rem 0 .6rem; }
+.maps button { justify-self: start; }
+.maps p { margin: 0; }

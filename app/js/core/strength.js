@@ -49,13 +49,18 @@ function inMoolatrikona(p, lon) {
 
 /** Sunrise/sunset around the birth moment, using astronomy-engine. Returns null near the poles. */
 function solarDay(c) {
+  // 'hindu': centre of the Sun on the true horizon, no refraction (the traditional rising; also
+  // Swiss Ephemeris SE_BIT_HINDU_RISING and PyJHora's default). 'limb': top edge, with refraction.
+  const hindu = (c.settings?.sunrise || 'hindu') === 'hindu';
   const obs = new Astronomy.Observer(c.input.latitude, c.input.longitude, 0);
   const t = Astronomy.MakeTime(c.utDays);
   const events = (dir) => {
     const out = [];
     let start = t.AddDays(-1.5);
     for (let i = 0; i < 4; i++) {
-      const e = Astronomy.SearchRiseSet(Astronomy.Body.Sun, obs, dir, start, 3.0 - (start.ut - t.ut + 1.5));
+      const lim = 3.0 - (start.ut - t.ut + 1.5);
+      const e = hindu ? Astronomy.SearchAltitude(Astronomy.Body.Sun, obs, dir, start, lim, 0)
+        : Astronomy.SearchRiseSet(Astronomy.Body.Sun, obs, dir, start, lim);
       if (!e) break;
       out.push(e);
       start = e.AddDays(0.01);
@@ -71,7 +76,7 @@ function solarDay(c) {
     const nextSet = sets.find((e) => e.ut > t.ut);
     if (!lastRise || !nextRise || !lastSet || !nextSet) return null;
     const isDay = lastRise.ut > lastSet.ut;
-    return { t: t.ut, lastRise: lastRise.ut, nextRise: nextRise.ut, lastSet: lastSet.ut, nextSet: nextSet.ut, isDay };
+    return { hindu, t: t.ut, lastRise: lastRise.ut, nextRise: nextRise.ut, lastSet: lastSet.ut, nextSet: nextSet.ut, isDay };
   } catch (e) {
     return null;
   }
@@ -338,7 +343,9 @@ export function computeStrength(c) {
       ],
     });
   }
-  const bhavaNotes = [['The +15 virupas for head-, back- and both-rising signs by day, night and twilight (BPHS 27.30–31) is not applied yet: the sign classes in BPHS 4 are incomplete in the e-text (Scorpio is not stated).', 'DERIVED'],
+  const bhavaNotes = [['BPHS 27.29 says to add the "Drik Bal" of Jupiter or Mercury when they aspect a bhava. The app adds the virupas of their aspect on the bhava; the words could also mean the planet\'s own Drik bala total.', 'DERIVED'],
+    ['Occupants (27.30) are counted by bhava chalit (Sripati), not by sign.', 'DERIVED'],
+    ['The +15 virupas for head-, back- and both-rising signs by day, night and twilight (BPHS 27.30–31) is not applied yet: the sign classes in BPHS 4 are incomplete in the e-text (Scorpio is not stated).', 'DERIVED'],
     ['No classical minimum for Bhava bala was found; compare houses with each other rather than with a fixed threshold. (Software such as PyJHora uses 7 rupas — a modern figure.)', 'MODERN']];
 
   return { planets: res, ranking, vimshopaka: vim, bhava, bhavaNotes, notes, declinations: decl, solar };

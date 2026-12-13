@@ -8,7 +8,9 @@ import json, os, warnings
 warnings.filterwarnings('ignore')
 from jhora import const, utils
 from jhora.panchanga import drik
-from jhora.horoscope.chart import strength as st, charts
+from jhora.horoscope.chart import strength as st, charts, ashtakavarga as av
+from jhora.horoscope.dhasa.graha import vimsottari as vm
+import swisseph as swe
 
 CHARTS = [
     # name, y, m, d, h, mi, lat, lon, tz hours
@@ -27,6 +29,15 @@ def lord(arr):
         if v: return ['Su', 'Mo', 'Ma', 'Me', 'Ju', 'Ve', 'Sa'][i]
     return None
 
+# D2: use the traditional Parashara hora (Sun's and Moon's horas only: Leo/Cancer), which is
+# BPHS 6 and what the app uses; PyJHora's default is a modern parivritti variant.
+const.d2_chart_method_default = const.D2_CHART_METHOD(2)
+# Sign lords as in BPHS 3: Mars alone rules Scorpio and Saturn alone Aquarius (PyJHora's default
+# makes the stronger of Mars/Ketu and Saturn/Rahu the lord, a later convention).
+const.scorpio_owner_for_dhasa_calculations = const.MARS_ID
+const.aquarius_owner_for_dhasa_calculations = const.SATURN_ID
+# Vimshottari years: mean sidereal year (365.256364 days), to compare with the app's 365.256363 option.
+const.dhasa_year_duration_default = const.DHASA_YEAR_DURATION.MEAN_SIDEREAL_YEAR
 out = []
 for name, y, mo, d, h, mi, lat, lon, tz in CHARTS:
     drik.set_ayanamsa_mode('LAHIRI')
@@ -46,7 +57,25 @@ for name, y, mo, d, h, mi, lat, lon, tz in CHARTS:
         'cheshta': r(st._cheshta_bala_new(jd, place, use_epoch_table=True)), 'drik': r(st._drik_bala(jd, place)),
         'yearLord': lord(st._abdadhipathi(jd, place)), 'monthLord': lord(st._masadhipathi(jd, place)),
         'dayLord': lord(st._vaaradhipathi(jd, place)),
+        # Varga signs (PyJHora default methods), Lagna then Sun..Saturn, Rahu, Ketu.
+        'vargas': {str(f): [h for _, (h, _) in charts.divisional_chart(jd, place, divisional_chart_factor=f)[:10]]
+                   for f in [1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60]},
+        'vimshopaka': {k: [round(fn(jd, place)[p][2], 3) for p in range(7)] for k, fn in
+                       [('shadvarga', charts.vimsopaka_shadvarga_of_planets), ('dasavarga', charts.vimsopaka_dhasavarga_of_planets),
+                        ('shodasavarga', charts.vimsopaka_shodhasavarga_of_planets)]},
+        'sunrise': round(drik.sunrise(jd, place)[0], 4), 'sunset': round(drik.sunset(jd, place)[0], 4),
     })
+    h_to_p = utils.get_house_planet_list_from_planet_positions(charts.rasi_chart(jd, place))
+    bav, sav, _ = av.get_ashtaka_varga(h_to_p)
+    out[-1]['bav'] = [list(map(int, row)) for row in bav[:7]]
+    out[-1]['sav'] = list(map(int, sav))
+    rasi = charts.rasi_chart(jd, place)[:10]
+    out[-1]['nakshatra'] = [list(drik.nakshatra_pada(h * 30 + l)[:2]) for _, (h, l) in rasi]
+    out[-1]['dasha'] = [[k, list(utils.jd_to_gregorian(v))] for k, v in vm.vimsottari_mahadasa(jd, place).items()]
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+    cusps, ascmc = swe.houses_ex(jd - tz / 24, lat, lon, b'O', swe.FLG_SIDEREAL)
+    out[-1]['porphyry'] = [round(x, 6) for x in cusps[:12]]
+    out[-1]['trikona'] = [list(map(int, row)) for row in av._trikona_sodhana([r[:] for r in bav])[:7]]
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shadbala_reference.json')
 json.dump({'source': 'PyJHora 5.0.6, Lahiri ayanamsa', 'charts': out}, open(path, 'w'), indent=1)
 print('wrote', path, len(out), 'charts')

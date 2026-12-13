@@ -29,7 +29,7 @@ It reads a birth chart (North or South Indian style), finds the yogas and planet
 
 ## Using the app
 
-The app is a static web page: no build step and no server-side code. Birth data never leaves your browser.
+The app is a static web page: no build step and no server-side code. Birth data stays in your browser. For the birthplace, type one of the built-in cities, or press **Find on Google Maps**, right-click the place on the map, click the coordinates at the top of the menu, and paste them (or the Maps link) into the box below; only then is the place name sent, to Google.
 
 ```
 npm install          # once: fetches astronomy-engine for the tests
@@ -55,7 +55,7 @@ What it does today:
 - **Birth-time sensitivity.** How many minutes of birth-time error each divisional Lagna can take before it changes sign.
 - **Settings.** Ayanamsa (Lahiri, True Chitra, KP, Raman), mean or true node, D60 method, and dasha year length. Each setting where the texts disagree is shown as a choice, not hidden.
 
-Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass, as do the aspect, friendship, yoga, Shadbala and Ashtakavarga checks, including Santhanam's uchcha bala example and a 150-chart stress test (230 checks in all). Shadbala is cross-checked part by part against PyJHora 5.0.6 on eight charts; see [research/shadbala-crosscheck.md](research/shadbala-crosscheck.md) for what agrees, what differs, and why.
+Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass, as do the aspect, friendship, yoga, Shadbala and Ashtakavarga checks, including Santhanam's uchcha bala example and a 150-chart stress test (243 checks in all). The whole pipeline is also cross-checked against PyJHora 5.0.6 on eight charts: all 16 vargas, nakshatras and padas, Ashtakavarga, Vimshopaka, sunrise and Vimshottari dates agree, and Shadbala is compared part by part. See [research/shadbala-crosscheck.md](research/shadbala-crosscheck.md) for what agrees, what differs, and why.
 
 ## Repository layout
 
@@ -79,8 +79,9 @@ research/
   placements-vargas-weighing.md      Each graha in each house and sign, text by text; aspects on
                                      planets in signs; how to read divisional charts (classical
                                      vs modern); rulebook for weighing conflicting factors
-  shadbala-crosscheck.md             The app's Shadbala vs PyJHora, part by part: agreements,
-                                     departures from the BPHS text, readings that differ
+  shadbala-crosscheck.md             The app vs PyJHora and Swiss Ephemeris: vargas, nakshatras,
+                                     Ashtakavarga, Vimshopaka, sunrise, dashas, and Shadbala part
+                                     by part (agreements, departures from BPHS, other readings)
   notes/     Research notes per topic, with sources
 ```
 

@@ -32,9 +32,14 @@
           <label>Time<input name="time" type="time" step="1" required></label>
         </div>
         <label>Place
-          <input name="place" list="placeList" placeholder="Type a city or enter coordinates below">
+          <input name="place" list="placeList" placeholder="Type a city, or find it on Google Maps">
           <datalist id="placeList"></datalist>
         </label>
+        <div class="maps">
+          <button type="button" id="mapsBtn">Find on Google Maps ↗</button>
+          <input name="coords" type="text" placeholder="Paste coordinates or a Maps link here">
+          <p class="small muted" id="coordsMsg">On Google Maps, right-click the birthplace and click the top line (the numbers) to copy them, then paste here.</p>
+        </div>
         <div class="row">
           <label>Latitude (N +)<input name="lat" type="number" step="0.0001" min="-90" max="90" required></label>
           <label>Longitude (E +)<input name="lon" type="number" step="0.0001" min="-180" max="180" required></label>
@@ -81,13 +86,19 @@
               <option value="360">360 days (savana year)</option>
             </select>
           </label>
+          <label>Sunrise (for day/night, Tribhaga, Hora, weekday)
+            <select name="sunrise">
+              <option value="hindu">Centre of the Sun on the true horizon (traditional Hindu rising)</option>
+              <option value="limb">Top edge with refraction (modern almanac)</option>
+            </select>
+          </label>
         </details>
         <div class="buttons">
           <button type="submit" class="primary">Build chart</button>
           <button type="button" id="nowBtn">Now</button>
           <button type="button" id="saveBtn">Save</button>
         </div>
-        <p class="privacy">All calculations run in your browser. Birth data is never sent anywhere; saved charts stay in this browser.</p>
+        <p class="privacy">All calculations run in your browser and saved charts stay in it. Only if you press <b>Find on Google Maps</b> is the place name you typed sent, to Google.</p>
       </form>
       <h3>Saved charts</h3>
       <ul id="savedList" class="saved"></ul>
