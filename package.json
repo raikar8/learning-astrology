@@ -1,0 +1,25 @@
+{
+  "name": "learning-astrology",
+  "version": "1.0.0",
+  "description": "Vedic astrology learning app: tools and reasoning, never predictions",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "serve": "python -m http.server 8080 --directory app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raikar8/learning-astrology.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/raikar8/learning-astrology/issues"
+  },
+  "homepage": "https://github.com/raikar8/learning-astrology#readme",
+  "dependencies": {
+    "astronomy-engine": "^2.1.19"
+  }
+}

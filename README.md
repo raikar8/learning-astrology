@@ -27,9 +27,42 @@ It reads a birth chart (North or South Indian style), finds the yogas and planet
 | Applied | Muhurta, Ashtakoota matching, delineation checklist |
 | Practice | Example charts from published books, with sources and Rodden ratings |
 
+## Using the app
+
+The app is a static web page: no build step and no server-side code. Birth data never leaves your browser.
+
+```
+npm install          # once: fetches astronomy-engine for the tests
+npm run serve        # serves app/ at http://localhost:8080
+npm test             # checks the calculations against Swiss Ephemeris reference values
+```
+
+Or open it with any static file server pointed at `app/` (GitHub Pages works too).
+
+What it does today:
+
+- **Custom charts.** Date, time, place (offline city list or your own latitude/longitude), and a historical time zone (IANA database, so India's 1942–45 war time is applied) or a manual offset. Charts can be saved in the browser.
+- **North and South Indian charts** for D1 and any of the 16 divisional charts.
+- **How it's calculated.** All eight steps from clock time to houses, with the formula and this chart's actual numbers: UT, Julian Day, obliquity and nutation, tropical positions, ayanamsa, sidereal positions, sidereal time and Lagna, whole-sign and Sripati houses.
+- **Planets.** Sign, nakshatra and pada, whole-sign house, bhava chalit with strength, dignity (BPHS 3.49–54), speed and retrogression. Click any planet for its full working.
+- **Benefic / malefic.** Natural nature (BPHS 3.11) beside functional nature for the chart's Lagna (BPHS 34), as a step-by-step reasoning chain.
+- **Divisional charts.** A 16-column matrix. Click any cell for the arithmetic and the BPHS 6 rule behind it.
+- **Vimshottari.** Balance at birth worked out from the Moon's position, then mahadashas and antardashas. Dates only: no interpretation.
+- **Birth-time sensitivity.** How many minutes of birth-time error each divisional Lagna can take before it changes sign.
+- **Settings.** Ayanamsa (Lahiri, True Chitra, KP, Raman), mean or true node, D60 method, and dasha year length. Each setting where the texts disagree is shown as a choice, not hidden.
+
+Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass (194 checks).
+
 ## Repository layout
 
 ```
+app/
+  index.html, css/, js/ui/           Interface: form, charts, tabs
+  js/core/                           Calculations (each step documented in code)
+  js/lib/astronomy.js                astronomy-engine 2.1.19 (MIT), vendored
+tests/
+  make_reference.py                  Builds reference.json with pyswisseph (test-only, not shipped)
+  run-tests.js                       npm test
 research/
   report.md                          Combined syllabus, concept map, math reference and app spec
   bhava-lords-rashis-nakshatras.md   Companion: 144 lord-in-house placements, rashis and Lagnas,
@@ -43,4 +76,6 @@ Start with [research/report.md](research/report.md): the three direct answers (D
 
 ## Status
 
-Research phase complete for the main syllabus. The companion study and the life-areas and dasha study are complete. Next: build the app from these specs.
+Research: main syllabus, companion study, and life-areas and dasha study complete.
+App: foundation built (calculation engine, charts, vargas, natural/functional nature, Vimshottari, birth-time sensitivity).
+Next: yoga detection with classical rules and cancellations, aspects, Shadbala and Ashtakavarga, and the life-area checklists.

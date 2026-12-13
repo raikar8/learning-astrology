@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jyotish Learning Lab</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Jyotish Learning Lab</h1>
+      <p class="tag">Tools and classical reasoning for studying a chart. This app never makes predictions.</p>
+    </div>
+    <div class="top-controls">
+      <label>Chart style
+        <select id="style">
+          <option value="north">North Indian</option>
+          <option value="south">South Indian</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel" id="inputPanel">
+      <h2>Birth data</h2>
+      <form id="birthForm" autocomplete="off">
+        <label>Name (optional)<input name="name" type="text" placeholder="e.g. Practice chart 1"></label>
+        <div class="row">
+          <label>Date<input name="date" type="date" required></label>
+          <label>Time<input name="time" type="time" step="1" required></label>
+        </div>
+        <label>Place
+          <input name="place" list="placeList" placeholder="Type a city or enter coordinates below">
+          <datalist id="placeList"></datalist>
+        </label>
+        <div class="row">
+          <label>Latitude (N +)<input name="lat" type="number" step="0.0001" min="-90" max="90" required></label>
+          <label>Longitude (E +)<input name="lon" type="number" step="0.0001" min="-180" max="180" required></label>
+        </div>
+        <fieldset>
+          <legend>Time zone</legend>
+          <label class="inline"><input type="radio" name="tzMode" value="zone" checked> Zone (with history)</label>
+          <label class="inline"><input type="radio" name="tzMode" value="offset"> Manual offset</label>
+          <select name="timeZone" id="tzSelect"></select>
+          <input name="offset" type="text" placeholder="+05:30" pattern="[+-]?\d{1,2}:\d{2}" hidden>
+        </fieldset>
+        <details class="settings">
+          <summary>Calculation settings</summary>
+          <label>Ayanamsa
+            <select name="ayanamsa">
+              <option value="lahiri">Lahiri (Chitrapaksha)</option>
+              <option value="truechitra">True Chitra (Spica 180°)</option>
+              <option value="kp">Krishnamurti (KP)</option>
+              <option value="raman">B.V. Raman</option>
+            </select>
+          </label>
+          <label>Rahu / Ketu
+            <select name="node">
+              <option value="mean">Mean node</option>
+              <option value="true">True (osculating) node</option>
+            </select>
+          </label>
+          <label>D60 counted from
+            <select name="d60">
+              <option value="sign">The planet's own sign (Santhanam's example)</option>
+              <option value="aries">Aries (other reading of BPHS 6.33–41)</option>
+            </select>
+          </label>
+          <label>Dasha year length
+            <select name="yearDays">
+              <option value="365.25">365.25 days (Julian year; most software)</option>
+              <option value="365.256363">365.2564 days (sidereal solar return; Phaladeepika 19.4)</option>
+              <option value="360">360 days (savana year)</option>
+            </select>
+          </label>
+        </details>
+        <div class="buttons">
+          <button type="submit" class="primary">Build chart</button>
+          <button type="button" id="nowBtn">Now</button>
+          <button type="button" id="saveBtn">Save</button>
+        </div>
+        <p class="privacy">All calculations run in your browser. Birth data is never sent anywhere; saved charts stay in this browser.</p>
+      </form>
+      <h3>Saved charts</h3>
+      <ul id="savedList" class="saved"></ul>
+    </aside>
+
+    <main>
+      <nav class="tabs" role="tablist">
+        <button data-tab="chart" class="active">Chart</button>
+        <button data-tab="planets">Planets</button>
+        <button data-tab="nature">Benefic / malefic</button>
+        <button data-tab="vargas">Divisional charts</button>
+        <button data-tab="dasha">Vimshottari</button>
+        <button data-tab="steps">How it's calculated</button>
+        <button data-tab="accuracy">Birth-time sensitivity</button>
+      </nav>
+      <section id="empty" class="empty">Enter birth data and press <b>Build chart</b>, or press <b>Now</b> to study the sky at this moment.</section>
+      <section data-panel="chart" class="tabpanel active"></section>
+      <section data-panel="planets" class="tabpanel"></section>
+      <section data-panel="nature" class="tabpanel"></section>
+      <section data-panel="vargas" class="tabpanel"></section>
+      <section data-panel="dasha" class="tabpanel"></section>
+      <section data-panel="steps" class="tabpanel"></section>
+      <section data-panel="accuracy" class="tabpanel"></section>
+    </main>
+  </div>
+
+  <div id="drawer" class="drawer" hidden>
+    <button class="close" id="drawerClose" aria-label="Close">×</button>
+    <div id="drawerBody"></div>
+  </div>
+
+  <footer>
+    Positions: <a href="https://github.com/cosinekitty/astronomy">astronomy-engine</a> (MIT), checked against Swiss Ephemeris in the test suite.
+    Rules cite their classical source; labels: <span class="badge CLASSICAL">CLASSICAL</span> <span class="badge DERIVED">DERIVED</span> <span class="badge MODERN">MODERN</span> <span class="badge STANDARD">STANDARD</span> (astronomy).
+  </footer>
+  <script type="module" src="js/ui/app.js"></script>
+</body>
+</html>
