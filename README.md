@@ -47,11 +47,13 @@ What it does today:
 - **Planets.** Sign, nakshatra and pada, whole-sign house, bhava chalit with strength, dignity (BPHS 3.49–54), speed and retrogression. Click any planet for its full working.
 - **Benefic / malefic.** Natural nature (BPHS 3.11) beside functional nature for the chart's Lagna (BPHS 34), as a step-by-step reasoning chain.
 - **Divisional charts.** A 16-column matrix. Click any cell for the arithmetic and the BPHS 6 rule behind it.
+- **Aspects and relations.** Graha drishti on every house (BPHS 26.2–5) and between planets, with exact degree-based strength in virupas (BPHS 26.6–8). Rashi drishti (BPHS 8.1–3), kept separate. Five-fold friendship (BPHS 3.55–58). Combustion (Surya Siddhanta 9.6–8 and Santhanam's table) and planetary war (Surya Siddhanta 7). Rahu/Ketu aspects: BPHS lists none, so the modern 5th/9th convention is an optional setting.
+- **Yogas.** About 30 yoga checks: Pancha Mahapurusha, Gajakesari, Sunapha/Anapha/Durudhara/Kemadruma, Vesi/Vasi/Ubhayachari, Adhi, Amala, Vasumati, Shakata, Kartari, kendra–trikona Raja yogas and yogakaraka, Dharma-Karmadhipati, Parivartana (Maha/Khala/Dainya), Neecha Bhanga, Harsha/Sarala/Vimala, Lakshmi, Saraswati, Chamara, Sankhya Nabhasa, plus Budhaditya and Kala Sarpa (labelled modern). Each yoga shows every text's version of the rule, checked condition by condition, with cancellation rules, notes, what the student must still judge, and computed delivery checks (combustion, debilitation, war, bhava sandhi, and the dasha dates of the planets involved).
 - **Vimshottari.** Balance at birth worked out from the Moon's position, then mahadashas and antardashas. Dates only: no interpretation.
 - **Birth-time sensitivity.** How many minutes of birth-time error each divisional Lagna can take before it changes sign.
 - **Settings.** Ayanamsa (Lahiri, True Chitra, KP, Raman), mean or true node, D60 method, and dasha year length. Each setting where the texts disagree is shown as a choice, not hidden.
 
-Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass (194 checks).
+Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass, as do the aspect, friendship and yoga checks (209 checks in all).
 
 ## Repository layout
 
@@ -83,5 +85,5 @@ Start with [research/report.md](research/report.md): the three direct answers (D
 ## Status
 
 Research: main syllabus, companion study, life-areas and dasha study, dusthana / dual-lordship study, and placements / vargas / weighing study complete.
-App: foundation built (calculation engine, charts, vargas, natural/functional nature, Vimshottari, birth-time sensitivity).
-Next: yoga detection with classical rules and cancellations, aspects, Shadbala and Ashtakavarga, and the life-area checklists.
+App: calculation engine, charts, vargas, natural/functional nature, aspects and relationships, yoga detection, Vimshottari, birth-time sensitivity.
+Next: Shadbala and Ashtakavarga (so "strong" can be measured), house-by-house placement readings text by text, the remaining Nabhasa and Dhana yogas, and the life-area checklists.
