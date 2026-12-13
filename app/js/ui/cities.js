@@ -12,7 +12,7 @@ export function fold(s) {
 
 /** Parse the TSV text into { zones, places }. Each place: { name, cc, lat, lon, tz, pop, alts, keys }. */
 export function parseCities(text) {
-  const lines = text.split('\n');
+  const lines = text.split(/\r?\n/);
   const zones = lines[1].split('|');
   const places = [];
   for (let i = 2; i < lines.length; i++) {
