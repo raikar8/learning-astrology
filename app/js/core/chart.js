@@ -173,6 +173,7 @@ export function computeChart(input, settings = DEFAULT_SETTINGS) {
     for (const N of VARGA_LIST) vargas[N] = varga(N, val.lon, { d60: settings.d60 });
     points[key] = {
       key, name: PLANET_NAMES[key], lon: val.lon, tropical: key === 'As' ? ang.asc : trop[key].lon,
+      lat: key === 'As' ? 0 : (trop[key].lat || 0),
       sign: signOf(val.lon), deg: degInSign(val.lon), speed: val.speed, retro: key !== 'Ra' && key !== 'Ke' && val.retro,
       house: wholeSignHouse(lagnaSign, signOf(val.lon)),
       chalit: sripatiPlacement(val.lon, sp),
@@ -200,6 +201,7 @@ export function computeChart(input, settings = DEFAULT_SETTINGS) {
   return {
     input, settings, utcMs, offsetMinutes, jd: jdr.jd, jdLib, deltaT, time: { ut: time.ut, tt: time.tt },
     ayanamsa: ay, angles: ang, ascSid, mcSid, lagnaSign, sripati: sp,
+    utDays,
     points, steps, elongation, ascSpeedPerMin, dasha,
   };
 }

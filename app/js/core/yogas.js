@@ -56,7 +56,7 @@ function makeCtx(c, nodeMode) {
 
 /** Facts the classics say decide whether a present yoga delivers — computed where possible. */
 function delivery(ctx, participants) {
-  const { P, c } = ctx;
+  const { P, c, S } = ctx;
   const out = [];
   for (const p of participants) {
     const flags = [];
@@ -69,6 +69,10 @@ function delivery(ctx, participants) {
       text: `${N(p)}: ${flags.length ? flags.join(', ') : 'not combust, debilitated or in war'}; Sripati bhava strength ${Math.round(w * 100)}%${w < 0.1 ? ' (near a bhava sandhi)' : ''}.`,
       warn: flags.length > 0 || w < 0.1,
     });
+    if (S && S.planets[p]) {
+      const sp = S.planets[p]; const v = S.vimshopaka[p].shodasavarga;
+      out.push({ p, text: `${N(p)}: Shadbala ${(sp.rupas).toFixed(2)} rupas = ${Math.round(sp.ratio * 100)}% of the ${sp.required} virupas BPHS 27.32–33 requires (${sp.strong ? 'meets it' : 'below it'}); Shodashavarga Vimshopaka ${v.score.toFixed(1)}/20 (${v.band}).`, warn: !sp.strong || v.score < 5 });
+    }
   }
   const lords = new Set(participants);
   const periods = c.dasha.periods.filter((d) => lords.has(d.lord)).map((d) => ({ lord: d.lord, start: d.start, end: d.end }));
@@ -86,8 +90,13 @@ const DELIVERY_RULES = [
 export { DELIVERY_RULES };
 
 // --------------------------------------------------------------------------------------
-export function detectYogas(c, nodeMode = 'seventh') {
+export function detectYogas(c, nodeMode = 'seventh', strength = null) {
   const ctx = makeCtx(c, nodeMode);
+  ctx.S = strength;
+  // "Strong" read as meeting the BPHS 27.32–33 Shadbala requirement (the app's reading: DERIVED).
+  const strongCheck = (p) => (strength && strength.planets[p]
+    ? [[`${N(p)} strong: Shadbala ${strength.planets[p].total.toFixed(0)} of ${strength.planets[p].required} virupas required (BPHS 27.32–33; "strong" read this way by the app)`, strength.planets[p].strong]]
+    : []);
   const out = [];
   const push = (y) => {
     y.present = y.variants.some((v) => v.met && v.label !== 'UNVERIFIED');
@@ -113,7 +122,8 @@ export function detectYogas(c, nodeMode = 'seventh') {
           [[digText, !!dig], [`${N(p)} is ${ordinal(from(moon, p))} from the Moon`, KENDRA.includes(from(moon, p))]]),
       ],
       notes: [['P.V.R. Narasimha Rao applies it from the Lagna only, not from the Moon.', 'MODERN: PVR §11.4']],
-      toCheck: [['If the Sun and Moon are weak, the texts give children and wealth in the yoga planet\'s period but not kingship.', 'Saravali 38.22']],
+      toCheck: [['If the Sun and Moon are weak, the texts give children and wealth in the yoga planet\'s period but not kingship.', 'Saravali 38.22'],
+        ...(strength ? [[`Luminaries' Shadbala here: Sun ${strength.planets.Su.total.toFixed(0)}/${strength.planets.Su.required} (${strength.planets.Su.strong ? 'meets' : 'below'} requirement), Moon ${strength.planets.Mo.total.toFixed(0)}/${strength.planets.Mo.required} (${strength.planets.Mo.strong ? 'meets' : 'below'}).`, 'BPHS 27.32–33']] : [])],
     });
   }
 
@@ -366,18 +376,18 @@ export function detectYogas(c, nodeMode = 'seventh') {
     const venDig = ctx.isOwn('Ve') || ctx.isExalted('Ve');
     push({ id: 'lakshmi', name: 'Lakshmi', family: 'Named', participants: [l9, 'Ve', ctx.lordOf(1)],
       variants: [
-        variant('BPHS 36.27–28', 'CLASSICAL', 'The 9th lord in a kendra in its own, moolatrikona or exaltation sign, and a strong Lagna lord.', [[`9th lord ${N(l9)} in house ${ctx.house(l9)}`, KENDRA.includes(ctx.house(l9))], [`${N(l9)} in own/exaltation sign`, dig9]]),
+        variant('BPHS 36.27–28', 'CLASSICAL', 'The 9th lord in a kendra in its own, moolatrikona or exaltation sign, and a strong Lagna lord.', [[`9th lord ${N(l9)} in house ${ctx.house(l9)}`, KENDRA.includes(ctx.house(l9))], [`${N(l9)} in own/exaltation sign`, dig9], ...strongCheck(ctx.lordOf(1))]),
         variant('Phaladeepika 6.21, 6.24', 'CLASSICAL', 'The 9th lord and Venus in own or exaltation signs in kendras or trikonas.', [[`9th lord ${N(l9)}: house ${ctx.house(l9)}, ${dig9 ? 'dignified' : 'not in own/exaltation sign'}`, dig9 && [...KENDRA, 5, 9].includes(ctx.house(l9))], [`Venus: house ${ctx.house('Ve')}, ${venDig ? 'dignified' : 'not in own/exaltation sign'}`, venDig && [...KENDRA, 5, 9].includes(ctx.house('Ve'))]]),
       ],
-      toCheck: [['"Strong Lagna lord" (BPHS) needs a strength measure (Shadbala), not yet computed here.', 'BPHS 36.27–28']] });
+      toCheck: [[strength ? '"Strong Lagna lord" is read as meeting the Shadbala requirement; BPHS does not define "strong" here — check the Strength tab yourself.' : '"Strong Lagna lord" (BPHS) needs a strength measure (Shadbala).', 'BPHS 36.27–28']] });
 
     const goodH = [1, 2, 4, 5, 7, 9, 10];
     const jFriend = NATURAL_REL.Ju[SIGN_LORDS[sign('Ju')]] === 1;
     push({ id: 'saraswati', name: 'Saraswati', family: 'Named', participants: ['Ve', 'Ju', 'Me'],
       variants: [variant('Phaladeepika 6.26–27', 'CLASSICAL', 'Venus, Jupiter and Mercury in kendras, trikonas or the 2nd; Jupiter exalted, in own sign or a friend\'s sign; strong.', [
         ...['Ve', 'Ju', 'Me'].map((p) => [`${N(p)} in house ${ctx.house(p)}`, goodH.includes(ctx.house(p))]),
-        [`Jupiter in ${SIGNS[sign('Ju')]}: ${ctx.isExalted('Ju') ? 'exalted' : ctx.isOwn('Ju') ? 'own sign' : jFriend ? "friend's sign" : 'none of these'}`, ctx.isExalted('Ju') || ctx.isOwn('Ju') || jFriend]])],
-      toCheck: [['"Strong" needs a strength measure.', 'Phaladeepika 6.26–27']] });
+        [`Jupiter in ${SIGNS[sign('Ju')]}: ${ctx.isExalted('Ju') ? 'exalted' : ctx.isOwn('Ju') ? 'own sign' : jFriend ? "friend's sign" : 'none of these'}`, ctx.isExalted('Ju') || ctx.isOwn('Ju') || jFriend], ...['Ve', 'Ju', 'Me'].flatMap(strongCheck)])],
+      toCheck: [[strength ? '"Strong" is read as each planet meeting its Shadbala requirement (DERIVED); the verse does not define it.' : '"Strong" needs a strength measure.', 'Phaladeepika 6.26–27']] });
 
     const l1 = ctx.lordOf(1);
     push({ id: 'chamara', name: 'Chamara', family: 'Named', participants: [l1, 'Ju'],

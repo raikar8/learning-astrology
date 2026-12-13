@@ -8,6 +8,8 @@ import { northChart, southChart } from './charts.js';
 import { PLACES, TIME_ZONES } from '../data/places.js';
 import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
 import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
+import { computeStrength, SEVEN, VIMSHOPAKA_SCHEMES } from '../core/strength.js';
+import { computeAshtakavarga, explainCell, AV_PLANETS, BAV_SOURCE, AV_VARIANTS } from '../core/ashtakavarga.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -109,7 +111,9 @@ function build() {
     if (Number.isNaN(input.latitude) || Number.isNaN(input.longitude)) throw new Error('Enter latitude and longitude (or pick a place).');
     state.chart = computeChart(input, settings);
     state.rel = chartRelations(state.chart, settings.nodeAspects);
-    state.yogas = detectYogas(state.chart, settings.nodeAspects);
+    state.strength = computeStrength(state.chart);
+    state.av = computeAshtakavarga(state.chart);
+    state.yogas = detectYogas(state.chart, settings.nodeAspects, state.strength);
     $('#empty').hidden = true;
     renderAll();
   } catch (err) {
@@ -169,6 +173,8 @@ function renderAll() {
   renderAccuracy();
   renderAspects();
   renderYogas();
+  renderStrength();
+  renderAshtakavarga();
 }
 
 // ---------- chart tab ----------
@@ -455,7 +461,7 @@ function renderAspects() {
       ${comb.length ? comb.map((x) => `<div class="bad">${esc(x.why)}</div>`).join('') : 'No planet is combust.'}
       <p class="note">Orbs: ${COMBUST_SOURCE}. Saturn's orb is 15° in Surya Siddhanta and 16° in Santhanam's table (the app uses 15° direct, 16° retrograde as in that table). Santhanam's note scales the effect by distance from the Sun (none at 0°, full at 180°). Rahu and Ketu are never combust.</p>
       ${r.wars.length ? r.wars.map((w) => `<div class="bad">Planetary war: ${PLANET_NAMES[w.a]} and ${PLANET_NAMES[w.b]} are ${w.sep.toFixed(2)}° apart.</div>`).join('') : '<div>No planetary war (Mars, Mercury, Jupiter, Venus or Saturn within 1° of each other).</div>'}
-      <p class="note">Planetary war: Surya Siddhanta ch. 7 (only the five star-planets, within 1°). The rules for the winner are not computed yet.</p>
+      <p class="note">Planetary war: Surya Siddhanta ch. 7 (only the five star-planets, within 1°). In Shadbala the app takes the planet with the more northern latitude as the winner (see the Strength tab).</p>
     </div>`;
 }
 
@@ -493,4 +499,86 @@ function renderYogas() {
     <details class="absent-list"><summary><b>Checked and not met (${absent.length})</b> — open to see which condition failed</summary>
       ${absent.map(yogaCard).join('')}
     </details>`;
+}
+
+// ---------- strength (Shadbala, Vimshopaka, Bhava bala) ----------
+const GROUPS = ['Sthana', 'Dig', 'Kala', 'Cheshta', 'Naisargika', 'Drik'];
+function renderStrength() {
+  const S = state.strength; const c = state.chart;
+  const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+  const sumRows = SEVEN.map((p) => {
+    const x = S.planets[p];
+    return `<tr><td><b>${PLANET_NAMES[p]}</b></td>${GROUPS.map((g) => `<td class="num">${f1(x.components[g] || 0)}</td>`).join('')}
+      <td class="num"><b>${f1(x.total)}</b></td><td class="num">${(x.rupas).toFixed(2)}</td><td class="num">${x.required}</td>
+      <td class="num ${x.strong ? 'good' : 'bad'}">${Math.round(x.ratio * 100)}%</td><td class="num">${S.ranking.indexOf(p) + 1}</td></tr>`;
+  }).join('');
+  const detail = SEVEN.map((p) => {
+    const x = S.planets[p];
+    const rows = x.rows.map((r) => `<tr><td>${esc(r.group)}</td><td>${esc(r.key)}</td><td class="num">${f1(r.value)}</td><td class="small">${esc(r.formula)}</td><td class="small muted">${esc(r.source)}</td></tr>`).join('');
+    const mins = x.componentChecks.map((k) => `<li class="${k.ok ? 'ok' : 'fail'}">${k.ok ? '✓' : '✗'} ${k.k}: ${f1(k.have)} (needs ${k.need})</li>`).join('');
+    return `<details class="yoga"><summary><span><b>${PLANET_NAMES[p]}</b> — ${f1(x.total)} virupas (${x.rupas.toFixed(2)} rupas)</span><span class="status ${x.strong ? 'ok' : 'no'}">${x.strong ? 'meets' : 'below'} ${x.required}</span></summary>
+      <div class="body"><div class="tablewrap"><table><thead><tr><th>Group</th><th>Part</th><th class="num">Virupas</th><th>Working</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <h4>Component minimums (BPHS 27.34–36)</h4><ul class="checks">${mins}</ul></div></details>`;
+  }).join('');
+  const vimRows = SEVEN.map((p) => `<tr><td><b>${PLANET_NAMES[p]}</b></td>${Object.keys(VIMSHOPAKA_SCHEMES).map((k) => {
+    const v = S.vimshopaka[p][k];
+    return `<td class="num" title="${esc(v.parts.join(' + '))}">${v.score.toFixed(2)}<div class="small muted">${esc(v.band.split(':')[0])}</div></td>`;
+  }).join('')}</tr>`).join('');
+  const bhRows = S.bhava.map((b) => `<tr><td><b>${b.h}</b> <span class="muted small">${SIGNS[b.sign]}</span></td>${b.rows.map((r) => `<td class="num" title="${esc(r[2])}">${f1(r[1])}</td>`).join('')}<td class="num"><b>${f1(b.total)}</b></td><td class="num">${b.rupas.toFixed(2)}</td></tr>`).join('');
+  const sd = S.solar;
+  $('[data-panel=strength]').innerHTML = `
+    <div class="card small">
+      <h3>Shadbala: six sources of strength ${badge('CLASSICAL')}</h3>
+      BPHS (Santhanam) ch. 27. Strength is counted in <b>virupas</b>; 60 virupas = 1 rupa. Positional (Sthana), directional (Dig), temporal (Kala, which includes Ayana and war), motional (Cheshta), natural (Naisargika) and aspectual (Drik). Rahu and Ketu are not given Shadbala. A planet is "strong" when its total reaches the figure in BPHS 27.32–33. This tells you how much a planet can give, not what it will give.
+      ${sd ? `<p class="note">Birth was in the <b>${sd.isDay ? 'day' : 'night'}</b> (sunrise and sunset from astronomy-engine for this place). Tribhaga, Hora and Natonnata use this.</p>` : ''}
+    </div>
+    <div class="tablewrap"><table><thead><tr><th>Planet</th>${GROUPS.map((g) => `<th class="num">${g}</th>`).join('')}<th class="num">Total</th><th class="num">Rupas</th><th class="num">Required</th><th class="num">% of required</th><th class="num">Rank</th></tr></thead><tbody>${sumRows}</tbody></table></div>
+    <p class="small muted">Rank is by % of required, the usual way to compare planets whose requirements differ. Open a planet below for every part of the arithmetic.</p>
+    ${detail}
+    <h3>Implementation choices</h3>
+    <ul class="small">${S.notes.map(([t, l]) => `<li>${badge(l)} ${esc(t)}</li>`).join('')}
+      <li>${badge('UNVERIFIED')} Santhanam's simplified Ayana formula (23°27′ ± declination) × 60 ÷ 46°54′ is used instead of the verse's khanda method, which the OCR does not give clearly. Declination is the true declination of date.</li>
+      <li>${badge('DERIVED')} Ishta and Kashta phala (BPHS 28) are not computed yet: they need the Surya Siddhanta cheshta kendra for every planet.</li></ul>
+    <h3>Vimshopaka (20-point dignity across vargas) ${badge('CLASSICAL')}</h3>
+    <p class="small muted">BPHS 7.17–27. In each varga the planet scores own sign 20, great friend 18, friend 15, neutral 10, enemy 7, great enemy 5 (compound relationship from the rasi chart); each varga's score is weighted and the total is out of 20. Bands (BPHS 7.26–27): below 5 cannot give good results, 5–10 some, 10–15 middling, above 15 full. Hover for the working. The Saptavarga weights are read two ways in the translations, so that scheme is left out.</p>
+    <div class="tablewrap"><table><thead><tr><th>Planet</th>${Object.values(VIMSHOPAKA_SCHEMES).map((s) => `<th class="num">${s.name}</th>`).join('')}</tr></thead><tbody>${vimRows}</tbody></table></div>
+    <h3>Bhava bala (house strength) ${badge('CLASSICAL')}</h3>
+    <p class="small muted">BPHS 27.26–31, from the Sripati bhava madhya (mid-point). Hover a cell for its working.</p>
+    <div class="tablewrap"><table><thead><tr><th>Bhava</th><th class="num">Dig</th><th class="num">Aspects</th><th class="num">Lord's Shadbala</th><th class="num">Occupants</th><th class="num">Total</th><th class="num">Rupas</th></tr></thead><tbody>${bhRows}</tbody></table></div>
+    <ul class="small">${S.bhavaNotes.map(([t, l]) => `<li>${badge(l)} ${esc(t)}</li>`).join('')}</ul>`;
+}
+
+// ---------- ashtakavarga ----------
+function renderAshtakavarga() {
+  const av = state.av; const c = state.chart;
+  const order = Array.from({ length: 12 }, (_, i) => (c.lagnaSign + i) % 12);
+  const head = order.map((s, i) => `<th class="num">${SIGNS[s].slice(0, 3)}<div class="small muted">H${i + 1}</div></th>`).join('');
+  const cell = (n, p, s) => `<td class="num av${Math.min(n, 8)}" data-av="${p}:${s}">${n}</td>`;
+  const bavRows = AV_PLANETS.map((p) => `<tr><td><b>${PLANET_NAMES[p]}</b></td>${order.map((s) => cell(av.bav[p][s], p, s)).join('')}<td class="num">${av.bav[p].reduce((a, b) => a + b, 0)}</td></tr>`).join('');
+  const savRow = `<tr class="sav"><td><b>SAV</b></td>${order.map((s) => `<td class="num ${av.sav[s] > 30 ? 'good' : av.sav[s] < 25 ? 'bad' : ''}" title="BPHS 72: ${esc(av.savReading(av.sav[s]).bphs)}; PD 23.20: ${esc(av.savReading(av.sav[s]).pd)}">${av.sav[s]}</td>`).join('')}<td class="num"><b>${av.total}</b></td></tr>`;
+  const triRows = AV_PLANETS.map((p) => `<tr><td><b>${PLANET_NAMES[p]}</b></td>${order.map((s) => `<td class="num">${av.trikona[p][s]}</td>`).join('')}<td class="num">${av.trikona[p].reduce((a, b) => a + b, 0)}</td></tr>`).join('');
+  $('[data-panel=ashtakavarga]').innerHTML = `
+    <div class="card small">
+      <h3>Ashtakavarga ${badge('CLASSICAL')}</h3>
+      ${esc(BAV_SOURCE)}. For each of the seven planets, eight references (the seven planets and the Lagna) each give one benefic point to fixed houses counted from where the reference sits. Adding them gives the planet's Bhinnashtakavarga (BAV); adding all seven BAVs gives the Sarvashtakavarga (SAV), which always totals 337.
+      <p class="note">Naming: BPHS and Santhanam call the benefic points <i>rekhas</i> (lines) and the malefic ones <i>bindus</i> (dots); many modern books use "bindu" for the benefic point. The numbers below count benefic points.</p>
+      <p class="note">Parashara vs Varahamihira ${badge('CLASSICAL')}: ${AV_VARIANTS.map(esc).join(' ')} The app follows Parashara.</p>
+    </div>
+    <h3>BAV and SAV (columns start from the Lagna)</h3>
+    <p class="small muted">Click a cell to see which references gave its points.</p>
+    <div class="tablewrap"><table class="grid"><thead><tr><th>BAV of</th>${head}<th class="num">Total</th></tr></thead><tbody>${bavRows}${savRow}</tbody></table></div>
+    <div id="avExplain" class="card small muted">Click a BAV cell.</div>
+    <div class="card small">
+      <b>Reading SAV, as the texts state it:</b> BPHS 72: more than 30 points good, 25–30 middling, below 25 adverse. Phaladeepika 23.20: above 28 good. Green and red cells use the BPHS figures. These describe the sign's support for results, not an event.
+    </div>
+    <h3>After trikona shodhana (trine reduction) ${badge('CLASSICAL')}</h3>
+    <p class="small muted">BPHS 67: in each trine group (Ar–Le–Sg, Ta–Vi–Cp, Ge–Li–Aq, Cn–Sc–Pi), subtract the smallest value from all three; if any sign of the group has 0, leave the group as it is; if all three are equal, all become 0. Ekadhipatya shodhana (BPHS 68) is not applied yet: parts of that chapter are truncated in the OCR read.</p>
+    <div class="tablewrap"><table class="grid"><thead><tr><th>BAV of</th>${head}<th class="num">Total</th></tr></thead><tbody>${triRows}</tbody></table></div>`;
+  for (const td of $$('[data-av]', $('[data-panel=ashtakavarga]'))) {
+    td.addEventListener('click', () => {
+      const [p, s] = td.dataset.av.split(':'); const e = explainCell(av, c, p, +s);
+      $('#avExplain').innerHTML = `<b>${PLANET_NAMES[p]}'s BAV in ${SIGNS[+s]}: ${e.count} point${e.count === 1 ? '' : 's'}</b><ul>${e.parts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+      $('#avExplain').classList.remove('muted');
+    });
+  }
 }

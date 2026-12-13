@@ -155,3 +155,11 @@ ul.checks li.warnc { color: var(--bad); }
 .status.no { background: #eee; color: var(--muted); }
 details.absent-list { margin-top: 1rem; }
 details.absent-list > summary { cursor: pointer; padding: .5rem 0; }
+
+/* Ashtakavarga heat cells */
+td.av0, td.av1, td.av2 { background: rgba(200, 60, 60, .14); }
+td.av3 { background: rgba(200, 120, 60, .10); }
+td.av5, td.av6 { background: rgba(60, 150, 90, .12); }
+td.av7, td.av8 { background: rgba(60, 150, 90, .24); }
+td[data-av] { cursor: pointer; }
+tr.sav td { border-top: 2px solid var(--line, #ccc); font-weight: 600; }

@@ -7,6 +7,8 @@ import { nakshatraOf, vimshottari, lordships } from '../app/js/core/jyotish.js';
 import { julianDay, localToUtc } from '../app/js/core/time.js';
 import { aspectFraction, aspectVirupa, rashiAspects, relationship, NATURAL_REL } from '../app/js/core/relations.js';
 import { detectYogas } from '../app/js/core/yogas.js';
+import { computeStrength, uchchaBala, SEVEN } from '../app/js/core/strength.js';
+import { computeAshtakavarga, trikonaShodhana, AV_PLANETS } from '../app/js/core/ashtakavarga.js';
 
 let pass = 0;
 let fail = 0;
@@ -127,6 +129,40 @@ const expectIds = ['budhaditya', 'durudhara', 'moon_from_sun', 'raja_Me-Su', 'sa
 check('Mumbai 1990: yoga set matches hand check', presentIds === expectIds, presentIds);
 check('Mumbai 1990: no Gajakesari (Jupiter 2nd from Lagna, 5th from Moon)', !ys.find((y) => y.id === 'gajakesari').present);
 check('Mumbai 1990: Sankhya = Dama (6 signs)', ys.find((y) => y.id === 'sankhya').name.includes('Dama'));
+
+// 9. Shadbala (BPHS 27). Santhanam's worked example under 27.1: Sun at Pisces 12°15′ → 50.75 virupas.
+check('Uchcha bala: Sun Pi 12°15′ = 50.75 (Santhanam\'s example)', Math.abs(uchchaBala('Su', 330 + 12.25).value - 50.75) < 1e-9, uchchaBala('Su', 342.25).value);
+check('Uchcha bala: deep exaltation = 60, deep debilitation = 0', Math.abs(uchchaBala('Sa', 200).value - 60) < 1e-9 && uchchaBala('Sa', 20).value === 0);
+const sb = computeStrength(mumbai);
+const nais = SEVEN.map((p) => sb.planets[p].rows.find((r) => r.key === 'Naisargika').value.toFixed(2)).join(',');
+check('Naisargika = 60/7 × rank (Su 60 … Sa 8.57)', nais === '60.00,51.43,17.14,25.71,34.29,42.86,8.57', nais);
+check('Mumbai 1990: Mercury gets 60 Natonnata; Jupiter 60 Tribhaga', sb.planets.Me.rows.find((r) => r.key === 'Natonnata').value === 60 && sb.planets.Ju.rows.find((r) => r.key === 'Tribhaga').value === 60);
+check('Mumbai 1990: birth before sunrise is a night birth, last third → Mars', sb.solar && !sb.solar.isDay && sb.planets.Ma.rows.find((r) => r.key === 'Tribhaga').value === 60);
+check('Mumbai 1990: ahargana weekday = Thursday (Jupiter), as the calendar (15 Jun 1990 was a Friday, birth before sunrise)', sb.planets.Ju.rows.find((r) => r.key.startsWith('Dina')).value === 45);
+const kalaLords = (p) => sb.planets[p].rows.filter((r) => /Varsha|Masa|Dina|Hora/.test(r.key)).reduce((a, r) => a + r.value, 0);
+check('Year/month/day/hour lords hand out exactly 15+30+45+60 = 150', SEVEN.reduce((a, p) => a + kalaLords(p), 0) === 150);
+// 10. Ashtakavarga (BPHS 66): totals are fixed whatever the chart.
+const av = computeAshtakavarga(mumbai);
+const bavTot = AV_PLANETS.map((p) => av.bav[p].reduce((a, b) => a + b, 0)).join(',');
+check('BAV totals 48, 49, 39, 54, 56, 52, 39', bavTot === '48,49,39,54,56,52,39', bavTot);
+check('SAV total = 337', av.total === 337);
+check('Mumbai 1990 SAV from Aries', av.sav.join(',') === '29,26,22,28,24,26,31,25,29,28,30,39', av.sav.join(','));
+check('Trikona shodhana: [3,5,2] → [1,3,0]; a group with 0 is untouched; equal → 0',
+  trikonaShodhana([3, 4, 0, 6, 5, 4, 1, 6, 2, 4, 1, 6]).join(',') === '1,0,0,0,3,0,1,0,0,0,1,0');
+// 11. Stress: Shadbala/Ashtakavarga on random charts never throw, stay finite, and the weekday check holds.
+let sErr = 0; let sMsg = '';
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+for (let i = 0; i < 150; i++) {
+  const y = 1900 + Math.floor(rnd() * 130);
+  const ch = computeChart({ year: y, month: 1 + Math.floor(rnd() * 12), day: 1 + Math.floor(rnd() * 28), hour: Math.floor(rnd() * 24), minute: Math.floor(rnd() * 60), second: 0, latitude: -50 + rnd() * 110, longitude: -180 + rnd() * 360, tzMode: 'offset', offsetMinutes: 0 });
+  try {
+    const s = computeStrength(ch); const a = computeAshtakavarga(ch);
+    const bad = SEVEN.find((p) => !Number.isFinite(s.planets[p].total)) || (a.total !== 337 && 'sav') || s.notes.find((n) => n[0].startsWith('Check failed'));
+    const lords = SEVEN.reduce((t, p) => t + s.planets[p].rows.filter((r) => /Varsha|Masa|Dina|Hora/.test(r.key)).reduce((x, r) => x + r.value, 0), 0);
+    if (bad || (s.solar && lords !== 150)) { sErr++; sMsg = `${y}: ${bad || 'lords ' + lords}`; }
+  } catch (e) { sErr++; sMsg = String(e); }
+}
+check('150 random charts: Shadbala and Ashtakavarga finite, SAV 337, weekday check passes', sErr === 0, sMsg);
 
 console.log(results.join('\n'));
 console.log(`\n${pass} passed, ${fail} failed`);
