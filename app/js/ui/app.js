@@ -6,11 +6,14 @@ import { lordships, BPHS34 } from '../core/jyotish.js';
 import { dms, dm } from '../core/math.js';
 import { northChart, southChart } from './charts.js';
 import { PLACES, TIME_ZONES } from '../data/places.js';
+import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
+import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const badge = (l) => `<span class="badge ${l}">${l}</span>`;
+const badgeClass = (l) => (l.startsWith('CLASSICAL') ? 'CLASSICAL' : l.startsWith('MODERN') || l.startsWith('TR-NOTE') ? 'MODERN' : l.startsWith('DERIVED') ? 'DERIVED' : l.startsWith('UNVERIFIED') ? 'UNVERIFIED' : l.startsWith('STANDARD') ? 'STANDARD' : 'DERIVED');
+const badge = (l) => `<span class="badge ${badgeClass(l)}">${esc(l)}</span>`;
 
 const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north' };
 const form = $('#birthForm');
@@ -62,6 +65,7 @@ function readForm() {
     settings: {
       ayanamsa: form.ayanamsa.value, node: form.node.value, d60: form.d60.value,
       yearDays: parseFloat(form.yearDays.value),
+      nodeAspects: form.nodeAspects.value,
     },
   };
 }
@@ -79,6 +83,7 @@ function fillForm(input, settings) {
   if (settings) {
     form.ayanamsa.value = settings.ayanamsa; form.node.value = settings.node;
     form.d60.value = settings.d60; form.yearDays.value = String(settings.yearDays);
+    form.nodeAspects.value = settings.nodeAspects || 'seventh';
   }
 }
 
@@ -103,6 +108,8 @@ function build() {
     const { input, settings } = readForm();
     if (Number.isNaN(input.latitude) || Number.isNaN(input.longitude)) throw new Error('Enter latitude and longitude (or pick a place).');
     state.chart = computeChart(input, settings);
+    state.rel = chartRelations(state.chart, settings.nodeAspects);
+    state.yogas = detectYogas(state.chart, settings.nodeAspects);
     $('#empty').hidden = true;
     renderAll();
   } catch (err) {
@@ -160,6 +167,8 @@ function renderAll() {
   renderDasha();
   renderSteps();
   renderAccuracy();
+  renderAspects();
+  renderYogas();
 }
 
 // ---------- chart tab ----------
@@ -215,12 +224,13 @@ function renderPlanets() {
       <td class="num">${p.chalit.house} <span class="muted">(${Math.round(p.chalit.weight * 100)}%)</span></td>
       <td>${esc(p.dignity.label)}</td>
       <td class="num">${k === 'As' ? '' : (p.speed >= 0 ? '+' : '') + p.speed.toFixed(3) + '°'}</td>
+      <td>${combustCell(k)}</td>
     </tr>`;
   }).join('');
   $('[data-panel=planets]').innerHTML = `
     <div class="tablewrap"><table>
       <thead><tr><th>Graha</th><th class="num">Sidereal longitude</th><th>Sign</th><th>Nakshatra, pada</th><th>Nakshatra lord</th>
-      <th class="num">House (whole sign)</th><th class="num">Bhava chalit (strength)</th><th>Dignity</th><th class="num">Speed/day</th></tr></thead>
+      <th class="num">House (whole sign)</th><th class="num">Bhava chalit (strength)</th><th>Dignity</th><th class="num">Speed/day</th><th>Combust</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
     <p class="note">Whole-sign house carries lordship. Bhava chalit (Sripati) shows where the planet falls by house mid-points; the percentage is its distance from the junction (100% at the mid-point, 0% at the sandhi), following Phaladeepika 15.13–14 ${badge('CLASSICAL')}. Dignity zones: BPHS 3.49–54 ${badge('CLASSICAL')}. Click a row for the working.</p>`;
   $$('[data-panel=planets] tr.click').forEach((r) => r.addEventListener('click', () => openPoint(r.dataset.point, 9)));
@@ -388,3 +398,99 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#drawer
 renderSaved();
 form.place.value = 'Ujjain, India';
 form.place.dispatchEvent(new Event('change'));
+
+// ---------- combustion cell ----------
+function combustCell(k) {
+  const cb = state.rel?.combust[k];
+  if (!cb) return k === 'Ra' || k === 'Ke' ? '<span class="muted small">never</span>' : '';
+  return `<span class="${cb.combust ? 'bad' : 'muted'}" title="${esc(cb.why)}">${cb.combust ? 'yes' : 'no'} <span class="small">(${cb.sep.toFixed(1)}° / ${cb.orb}°)</span></span>`;
+}
+
+// ---------- aspects & relations ----------
+const FRAC = { 0.25: '¼', 0.5: '½', 0.75: '¾', 1: '1' };
+const REL_SHORT = { 2: 'AM', 1: 'M', 0: 'S', '-1': 'Sh', '-2': 'AS' };
+function renderAspects() {
+  const c = state.chart; const r = state.rel;
+  const houseHead = Array.from({ length: 12 }, (_, i) => `<th class="num">${i + 1}<div class="small muted">${SIGNS[(c.lagnaSign + i) % 12].slice(0, 3)}</div></th>`).join('');
+  const aspRows = PLANETS.map((p) => `<tr><td><b>${PLANET_NAMES[p]}</b> <span class="muted small">in ${c.points[p].house}</span></td>${Array.from({ length: 12 }, (_, i) => {
+    const f = r.aspectsOnHouse[p][i + 1];
+    return `<td class="num ${f === 1 ? 'full' : ''}">${f ? FRAC[f] : ''}</td>`;
+  }).join('')}</tr>`).join('');
+  const paRows = r.planetAspects.filter((a) => a.fraction === 1).map((a) => `<tr>
+      <td>${PLANET_NAMES[a.from]} → ${PLANET_NAMES[a.to]}</td>
+      <td class="num">${a.virupa === null ? '—' : a.virupa.toFixed(1)}</td>
+      <td class="small">${esc(a.why)}</td></tr>`).join('');
+  const relHead = PLANETS.map((q) => `<th class="num">${q}</th>`).join('');
+  const relRows = PLANETS.map((p) => `<tr><td><b>${PLANET_NAMES[p]}</b></td>${PLANETS.map((q) => {
+    if (p === q) return '<td class="num muted">—</td>';
+    const x = r.rel[p][q];
+    if (!x) return '<td class="num muted">·</td>';
+    return `<td class="num rel${x.compound}" title="${esc(x.why)}">${REL_SHORT[x.compound]}</td>`;
+  }).join('')}</tr>`).join('');
+  const rashiRows = PLANETS.map((p) => {
+    const s = c.points[p].sign;
+    const targets = Array.from({ length: 12 }, (_, t) => t).filter((t) => rashiAspects(s, t));
+    return `<tr><td><b>${PLANET_NAMES[p]}</b> (${SIGNS[s]})</td><td>${targets.map((t) => SIGNS[t]).join(', ')}</td></tr>`;
+  }).join('');
+  const comb = PLANETS.map((p) => r.combust[p]).filter(Boolean).filter((x) => x.combust);
+  $('[data-panel=aspects]').innerHTML = `
+    <div class="card small">
+      <h3>Graha drishti (planetary aspects) ${badge('CLASSICAL')}</h3>
+      Counting houses from the aspecting planet (its own house is the 1st): every planet aspects the 7th fully; the 3rd/10th, 5th/9th and 4th/8th get ¼, ½ and ¾; Mars has full aspects on the 4th and 8th, Jupiter on the 5th and 9th, Saturn on the 3rd and 10th (${ASPECT_SOURCE}).
+      Rahu and Ketu: BPHS lists no node aspects. The setting is <b>${r.nodeMode === '579' ? '5th, 7th and 9th — a modern convention' : '7th only'}</b> ${badge(r.nodeMode === '579' ? 'MODERN' : 'DERIVED')}.
+    </div>
+    <h3>Aspects on each house (fraction of a full aspect)</h3>
+    <div class="tablewrap"><table class="grid"><thead><tr><th>Planet</th>${houseHead}</tr></thead><tbody>${aspRows}</tbody></table></div>
+    <h3>Full aspects between planets, with exact strength</h3>
+    <p class="small muted">Virupas (60 = full) come from the degree-based curve in BPHS (Santhanam) 26.6–8 with Santhanam's simplified rules: the sign-based aspect can be full while the degree-based strength is lower.</p>
+    <div class="tablewrap"><table><thead><tr><th>Aspect</th><th class="num">Virupas</th><th>Why</th></tr></thead><tbody>${paRows || '<tr><td colspan="3" class="muted">No full aspects between planets.</td></tr>'}</tbody></table></div>
+    <h3>Rashi drishti (sign aspects) ${badge('CLASSICAL')}</h3>
+    <p class="small muted">${RASHI_ASPECT_SOURCE}: movable signs aspect the fixed signs except the adjacent one, fixed signs aspect the movable signs except the adjacent one, dual signs aspect the other dual signs. A planet aspects as its sign does. Used mainly in the Jaimini system — kept separate from graha drishti.</p>
+    <div class="tablewrap"><table><thead><tr><th>Planet (sign)</th><th>Signs aspected</th></tr></thead><tbody>${rashiRows}</tbody></table></div>
+    <h3>Friendship (panchadha maitri) ${badge('CLASSICAL')}</h3>
+    <p class="small muted">Row planet's view of the column planet. AM great friend · M friend · S neutral · Sh enemy · AS great enemy. Natural friendship from Santhanam's table under BPHS 3.55; temporal from BPHS 3.56 (2nd, 3rd, 4th, 10th, 11th, 12th from each other are friends); compound from BPHS 3.57–58. Natural friendship is one-directional (the Moon counts Mercury a friend; Mercury counts the Moon an enemy). Rahu and Ketu rows are Santhanam's commentary only. Hover a cell for the working.</p>
+    <div class="tablewrap"><table class="grid"><thead><tr><th>Planet</th>${relHead}</tr></thead><tbody>${relRows}</tbody></table></div>
+    <h3>Combustion and planetary war</h3>
+    <div class="card small">
+      ${comb.length ? comb.map((x) => `<div class="bad">${esc(x.why)}</div>`).join('') : 'No planet is combust.'}
+      <p class="note">Orbs: ${COMBUST_SOURCE}. Saturn's orb is 15° in Surya Siddhanta and 16° in Santhanam's table (the app uses 15° direct, 16° retrograde as in that table). Santhanam's note scales the effect by distance from the Sun (none at 0°, full at 180°). Rahu and Ketu are never combust.</p>
+      ${r.wars.length ? r.wars.map((w) => `<div class="bad">Planetary war: ${PLANET_NAMES[w.a]} and ${PLANET_NAMES[w.b]} are ${w.sep.toFixed(2)}° apart.</div>`).join('') : '<div>No planetary war (Mars, Mercury, Jupiter, Venus or Saturn within 1° of each other).</div>'}
+      <p class="note">Planetary war: Surya Siddhanta ch. 7 (only the five star-planets, within 1°). The rules for the winner are not computed yet.</p>
+    </div>`;
+}
+
+// ---------- yogas ----------
+function yogaCard(y) {
+  const status = y.present ? (y.cancelled ? '<span class="status warn">Condition met — a cancellation rule also applies</span>' : '<span class="status ok">Condition met</span>') : '<span class="status no">Not met</span>';
+  const v = y.variants.map((x) => `<div class="variant ${x.met ? 'met' : ''}">
+      <div>${badge(x.label)} <b>${esc(x.source)}</b> — ${x.met ? '<span class="good">met</span>' : '<span class="muted">not met</span>'}</div>
+      <div class="small">${esc(x.rule)}</div>
+      <ul class="checks">${x.checks.map((k) => `<li class="${k.ok ? 'ok' : 'fail'}">${k.ok ? '✓' : '✗'} ${esc(k.t)}</li>`).join('')}</ul></div>`).join('');
+  const canc = (y.cancellations || []).length ? `<h4>Cancellation rules</h4><ul class="checks">${y.cancellations.map((k) => `<li class="${k.met ? 'warnc' : 'fail'}">${k.met ? '⚑ applies' : '— does not apply'}: ${esc(k.rule)} ${badge(k.label)} <span class="muted">${esc(k.source)}</span><div class="small muted">${esc(k.detail)}</div></li>`).join('')}</ul>` : '';
+  const notes = (y.notes || []).length ? `<h4>Notes</h4><ul class="small">${y.notes.map(([t, s]) => `<li>${esc(t)} <span class="muted">(${esc(s)})</span></li>`).join('')}</ul>` : '';
+  const toCheck = (y.toCheck || []).length ? `<h4>Still for you to judge</h4><ul class="small">${y.toCheck.map(([t, s]) => `<li>${esc(t)} <span class="muted">(${esc(s)})</span></li>`).join('')}</ul>` : '';
+  let del = '';
+  if (y.delivery && (y.delivery.planets.length || y.delivery.periods.length)) {
+    del = `<h4>Delivery checks (computed)</h4><ul class="small">${y.delivery.planets.map((d) => `<li class="${d.warn ? 'bad' : ''}">${esc(d.text)}</li>`).join('')}</ul>
+      ${y.delivery.periods.length ? `<div class="small">Mahadashas of the planets involved: ${y.delivery.periods.map((d) => `${PLANET_NAMES[d.lord]} ${fmtDate(d.start)} → ${fmtDate(d.end)}`).join('; ')}</div>` : ''}`;
+  }
+  return `<details class="yoga ${y.present ? 'present' : ''}" ${y.present ? 'open' : ''}><summary><span>${esc(y.name)} <span class="muted small">· ${esc(y.family)}</span></span>${status}</summary>
+    <div class="body">${v}${canc}${notes}${toCheck}${del}</div></details>`;
+}
+function renderYogas() {
+  const ys = state.yogas;
+  const present = ys.filter((y) => y.present);
+  const absent = ys.filter((y) => !y.present);
+  $('[data-panel=yogas]').innerHTML = `
+    <div class="card small">
+      <h3>Yogas: which classical conditions this chart meets</h3>
+      Each yoga shows every version of its rule that the texts give, checked one condition at a time against this chart. A met condition is not a prediction: the classics themselves say a yoga's results depend on strength, cancellations and timing. Those rules are listed here, and the computable ones are checked under each yoga.
+      <ul>${DELIVERY_RULES.map(([t, s, l]) => `<li>${esc(t)} — <span class="muted">${esc(s)}</span> ${badge(l)}</li>`).join('')}</ul>
+      <p class="note">App policies ${badge('DERIVED')}: conjunction = same sign; "aspected" = a full graha drishti by sign; Rahu and Ketu are left out of the Moon/Sun flanking yogas; benefic/malefic is the chart's natural nature (BPHS 3.11). Not yet detected: the other 25 Nabhasa yogas, Dhana yogas, Parvata/Kahala (definitions differ between texts), arishta yogas. Verse numbers come from unproofread OCR.</p>
+    </div>
+    <h3>Conditions met (${present.length})</h3>
+    ${present.map(yogaCard).join('') || '<p class="muted">None of the detected yogas is present.</p>'}
+    <details class="absent-list"><summary><b>Checked and not met (${absent.length})</b> — open to see which condition failed</summary>
+      ${absent.map(yogaCard).join('')}
+    </details>`;
+}

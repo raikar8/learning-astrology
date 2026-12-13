@@ -68,6 +68,12 @@
               <option value="aries">Aries (other reading of BPHS 6.33–41)</option>
             </select>
           </label>
+          <label>Rahu / Ketu aspects
+            <select name="nodeAspects">
+              <option value="seventh">7th only (BPHS lists no node aspects)</option>
+              <option value="579">5th, 7th, 9th (modern convention)</option>
+            </select>
+          </label>
           <label>Dasha year length
             <select name="yearDays">
               <option value="365.25">365.25 days (Julian year; most software)</option>
@@ -92,6 +98,8 @@
         <button data-tab="chart" class="active">Chart</button>
         <button data-tab="planets">Planets</button>
         <button data-tab="nature">Benefic / malefic</button>
+        <button data-tab="aspects">Aspects &amp; relations</button>
+        <button data-tab="yogas">Yogas</button>
         <button data-tab="vargas">Divisional charts</button>
         <button data-tab="dasha">Vimshottari</button>
         <button data-tab="steps">How it's calculated</button>
@@ -101,6 +109,8 @@
       <section data-panel="chart" class="tabpanel active"></section>
       <section data-panel="planets" class="tabpanel"></section>
       <section data-panel="nature" class="tabpanel"></section>
+      <section data-panel="aspects" class="tabpanel"></section>
+      <section data-panel="yogas" class="tabpanel"></section>
       <section data-panel="vargas" class="tabpanel"></section>
       <section data-panel="dasha" class="tabpanel"></section>
       <section data-panel="steps" class="tabpanel"></section>

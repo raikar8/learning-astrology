@@ -5,6 +5,8 @@ import { computeChart } from '../app/js/core/chart.js';
 import { varga } from '../app/js/core/vargas.js';
 import { nakshatraOf, vimshottari, lordships } from '../app/js/core/jyotish.js';
 import { julianDay, localToUtc } from '../app/js/core/time.js';
+import { aspectFraction, aspectVirupa, rashiAspects, relationship, NATURAL_REL } from '../app/js/core/relations.js';
+import { detectYogas } from '../app/js/core/yogas.js';
 
 let pass = 0;
 let fail = 0;
@@ -97,6 +99,34 @@ const war = localToUtc({ year: 1943, month: 6, day: 1, hour: 12, minute: 0, seco
 check('Asia/Kolkata 1943 offset = +390 min (war time)', war.offsetMinutes === 390, String(war.offsetMinutes));
 const ny = localToUtc({ year: 2021, month: 7, day: 4, hour: 12, minute: 0, second: 0, tzMode: 'zone', timeZone: 'America/New_York' });
 check('America/New_York July (DST) offset = −240 min', ny.offsetMinutes === -240, String(ny.offsetMinutes));
+
+// 7. Aspects (BPHS 26.2–5) and the virupa curve checks from research note §5.
+check('Every planet aspects the 7th fully', aspectFraction('Ve', 0, 6) === 1 && aspectFraction('Su', 3, 9) === 1);
+check('Mars special 4th/8th, Jupiter 5th/9th, Saturn 3rd/10th are full',
+  aspectFraction('Ma', 0, 3) === 1 && aspectFraction('Ma', 0, 7) === 1 && aspectFraction('Ju', 0, 4) === 1 && aspectFraction('Ju', 0, 8) === 1 && aspectFraction('Sa', 0, 2) === 1 && aspectFraction('Sa', 0, 9) === 1);
+check('Ordinary planet: 4th = ¾, 5th = ½, 3rd = ¼, 2nd = 0', aspectFraction('Ve', 0, 3) === 0.75 && aspectFraction('Ve', 0, 4) === 0.5 && aspectFraction('Ve', 0, 2) === 0.25 && aspectFraction('Ve', 0, 1) === 0);
+check('Nodes: 7th only by default; 5th/9th only in modern mode', aspectFraction('Ra', 0, 4) === 0 && aspectFraction('Ra', 0, 6) === 1 && aspectFraction('Ra', 0, 4, '579') === 1);
+check('Virupa: 180° = 60; 90° = 45; 120° = 30; 60° = 15', aspectVirupa('Ve', 180) === 60 && aspectVirupa('Ve', 90) === 45 && aspectVirupa('Ve', 120) === 30 && aspectVirupa('Ve', 60) === 15);
+check('Virupa specials: Mars 90°, Jupiter 120°, Saturn 60° and 270° = 60', aspectVirupa('Ma', 90) === 60 && aspectVirupa('Ju', 120) === 60 && aspectVirupa('Sa', 60) === 60 && aspectVirupa('Sa', 270) === 60);
+// Rashi drishti (BPHS 8.1–3): Aries → Leo, Scorpio, Aquarius; Taurus → Cancer, Libra, Capricorn; Gemini → Virgo, Sagittarius, Pisces.
+const rd = (a) => Array.from({ length: 12 }, (_, t) => t).filter((t) => rashiAspects(a, t)).join();
+check('Rashi drishti Aries → Le, Sc, Aq', rd(0) === '4,7,10', rd(0));
+check('Rashi drishti Taurus → Cn, Li, Cp', rd(1) === '3,6,9', rd(1));
+check('Rashi drishti Gemini → Vi, Sg, Pi', rd(2) === '5,8,11', rd(2));
+// Friendship (BPHS 3.55–58). Santhanam's example: Saturn is neutral to Mars by nature.
+check('Natural: Saturn is neutral to Mars (Santhanam\'s example)', NATURAL_REL.Ma.Sa === 0);
+const signs = { Su: 0, Mo: 1, Ve: 6 };
+check('Compound: Moon 2nd from Sun → friend + temporal friend = Adhimitra', relationship('Su', 'Mo', signs).compound === 2);
+check('Compound: Venus 7th from Sun → enemy + temporal enemy = Adhishatru', relationship('Su', 'Ve', signs).compound === -2);
+
+// 8. Yogas on the Mumbai 1990 test chart (Taurus Lagna), each checked by hand.
+const mumbai = computeChart({ year: 1990, month: 6, day: 15, hour: 5, minute: 30, second: 0, latitude: 19.076, longitude: 72.8777, tzMode: 'offset', offsetMinutes: 330 });
+const ys = detectYogas(mumbai);
+const presentIds = ys.filter((y) => y.present).map((y) => y.id).sort().join(',');
+const expectIds = ['budhaditya', 'durudhara', 'moon_from_sun', 'raja_Me-Su', 'sankhya', 'shubha_kartari', 'ubhayachari', 'vasumati', 'viparita_6', 'yogakaraka_Sa'].sort().join(',');
+check('Mumbai 1990: yoga set matches hand check', presentIds === expectIds, presentIds);
+check('Mumbai 1990: no Gajakesari (Jupiter 2nd from Lagna, 5th from Moon)', !ys.find((y) => y.id === 'gajakesari').present);
+check('Mumbai 1990: Sankhya = Dama (6 signs)', ys.find((y) => y.id === 'sankhya').name.includes('Dama'));
 
 console.log(results.join('\n'));
 console.log(`\n${pass} passed, ${fail} failed`);
