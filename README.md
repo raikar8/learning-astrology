@@ -34,6 +34,8 @@ research/
   report.md                          Combined syllabus, concept map, math reference and app spec
   bhava-lords-rashis-nakshatras.md   Companion: 144 lord-in-house placements, rashis and Lagnas,
                                      Lagna vs Moon, 27 nakshatras, house systems, karakas
+  life-areas-dasha-analysis.md       Life-area "what to check" cards; 10-step mahadasha /
+                                     antardasha examination with worked calculations
   notes/     Research notes per topic, with sources
 ```
 
@@ -41,4 +43,4 @@ Start with [research/report.md](research/report.md): the three direct answers (D
 
 ## Status
 
-Research phase complete for the main syllabus. The companion study is complete. A study on judging each life area and reading mahadashas and sub-periods is in progress. App code will follow.
+Research phase complete for the main syllabus. The companion study and the life-areas and dasha study are complete. Next: build the app from these specs.
