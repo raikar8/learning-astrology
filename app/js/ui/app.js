@@ -7,6 +7,7 @@ import { dms, dm } from '../core/math.js';
 import { northChart, southChart } from './charts.js';
 import { PLACES, TIME_ZONES } from '../data/places.js';
 import { parseCoordinates, mapsUrl } from './coords.js';
+import { parseCities, searchCities, cityLabel } from './cities.js';
 import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
 import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
 import { computeStrength, SEVEN, VIMSHOPAKA_SCHEMES } from '../core/strength.js';
@@ -26,14 +27,45 @@ $('#placeList').innerHTML = PLACES.map((p) => `<option value="${esc(p[0])}">`).j
 $('#tzSelect').innerHTML = TIME_ZONES.map((z) => `<option>${z}</option>`).join('');
 $('#style').value = state.style;
 
-form.place.addEventListener('change', () => {
-  const p = PLACES.find((x) => x[0] === form.place.value);
-  if (p) {
-    form.lat.value = p[1];
-    form.lon.value = p[2];
-    form.timeZone.value = p[3];
+// Birthplace search: built-in list at first, then GeoNames (about 70,000 places), loaded on first keystroke.
+const regionNames = (() => { try { const d = new Intl.DisplayNames(['en'], { type: 'region' }); return (cc) => { try { return d.of(cc) || cc; } catch { return cc; } }; } catch { return (cc) => cc; } })();
+let cityDb = null; let cityLoading = null; let suggested = new Map();
+function ensureZone(tz) {
+  if (![...form.timeZone.options].some((o) => o.value === tz)) form.timeZone.add(new Option(tz, tz));
+  form.timeZone.value = tz;
+}
+function usePlace(lat, lon, tz, text) {
+  form.lat.value = lat; form.lon.value = lon;
+  if (tz) { ensureZone(tz); form.tzMode.value = 'zone'; form.timeZone.hidden = false; form.offset.hidden = true; form.offset.required = false; }
+  const msg = $('#coordsMsg'); msg.textContent = text; msg.className = 'small good';
+}
+function loadCities() {
+  if (!cityLoading) {
+    cityLoading = fetch('data/cities.tsv').then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((t) => { cityDb = parseCities(t); })
+      .catch(() => { cityDb = null; $('#coordsMsg').textContent = 'The place list could not be loaded; use Google Maps or type the coordinates.'; });
   }
-});
+  return cityLoading;
+}
+async function suggestPlaces() {
+  const v = form.place.value;
+  if (suggested.has(v)) return;
+  await loadCities();
+  if (!cityDb || form.place.value !== v) return;
+  const hits = searchCities(cityDb, v, 12, regionNames);
+  suggested = new Map(hits.map((p) => [cityLabel(p, regionNames), p]));
+  $('#placeList').innerHTML = [...suggested.keys()].map((l) => `<option value="${esc(l)}">`).join('');
+}
+function pickPlace() {
+  const v = form.place.value;
+  const p = suggested.get(v);
+  if (p) { usePlace(p.lat.toFixed(4), p.lon.toFixed(4), p.tz, `✓ ${p.name}, ${regionNames(p.cc)}: latitude ${p.lat.toFixed(4)}, longitude ${p.lon.toFixed(4)}, time zone ${p.tz} (GeoNames). Check it is the right place.`); return true; }
+  const b = PLACES.find((x) => x[0] === v);
+  if (b) { usePlace(b[1], b[2], b[3], `✓ ${b[0]}: latitude ${b[1]}, longitude ${b[2]}, time zone ${b[3]}.`); return true; }
+  return false;
+}
+form.place.addEventListener('input', () => { if (!pickPlace()) suggestPlaces(); });
+form.place.addEventListener('change', pickPlace);
 $('#mapsBtn').addEventListener('click', () => {
   window.open(mapsUrl(form.place.value, parseFloat(form.lat.value), parseFloat(form.lon.value)), '_blank', 'noopener');
 });
@@ -101,7 +133,7 @@ function fillForm(input, settings) {
   form.lat.value = input.latitude;
   form.lon.value = input.longitude;
   $$('input[name=tzMode]').forEach((r) => { r.checked = r.value === input.tzMode; r.dispatchEvent(new Event('change')); });
-  form.timeZone.value = input.timeZone || 'Asia/Kolkata';
+  ensureZone(input.timeZone || 'Asia/Kolkata');
   form.offset.value = input.offsetText || '';
   if (settings) {
     form.ayanamsa.value = settings.ayanamsa; form.node.value = settings.node;

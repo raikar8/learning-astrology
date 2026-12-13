@@ -32,7 +32,7 @@
           <label>Time<input name="time" type="time" step="1" required></label>
         </div>
         <label>Place
-          <input name="place" list="placeList" placeholder="Type a city, or find it on Google Maps">
+          <input name="place" list="placeList" placeholder="Type a town or city (about 70,000 places)">
           <datalist id="placeList"></datalist>
         </label>
         <div class="maps">
@@ -139,7 +139,7 @@
   </div>
 
   <footer>
-    Positions: <a href="https://github.com/cosinekitty/astronomy">astronomy-engine</a> (MIT), checked against Swiss Ephemeris in the test suite.
+    Positions: <a href="https://github.com/cosinekitty/astronomy">astronomy-engine</a> (MIT), checked against Swiss Ephemeris in the test suite. Places: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).
     Rules cite their classical source; labels: <span class="badge CLASSICAL">CLASSICAL</span> <span class="badge DERIVED">DERIVED</span> <span class="badge MODERN">MODERN</span> <span class="badge STANDARD">STANDARD</span> (astronomy).
   </footer>
   <script type="module" src="js/ui/app.js"></script>

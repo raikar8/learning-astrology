@@ -10,6 +10,7 @@ import { detectYogas } from '../app/js/core/yogas.js';
 import { computeStrength, uchchaBala, SEVEN } from '../app/js/core/strength.js';
 import { computeAshtakavarga, trikonaShodhana, AV_PLANETS } from '../app/js/core/ashtakavarga.js';
 import { parseCoordinates } from '../app/js/ui/coords.js';
+import { parseCities, searchCities, cityLabel } from '../app/js/ui/cities.js';
 
 let pass = 0;
 let fail = 0;
@@ -259,6 +260,16 @@ check('Paste: southern/western hemispheres', pc('33°52\'07.7"S 151°12\'33.5"E'
 check('Paste: place link uses the pin (!3d/!4d), not the map centre', pc('https://www.google.com/maps/place/Mumbai/@19.08,72.74,11z/data=!4m6!3m5!1s0x0:0x0!8m2!3d19.0760!4d72.8777') === '19.0760,72.8777');
 check('Paste: map view link (@lat,lon)', pc('https://www.google.com/maps/@12.9716,77.5946,12z') === '12.9716,77.5946');
 check('Paste: short link and nonsense are rejected', pc('https://maps.app.goo.gl/abc123') === 'null' && pc('Mumbai') === 'null' && pc('95, 200') === 'null');
+// 14. Offline birthplace search (GeoNames cities5000).
+const cdb = parseCities(readFileSync(new URL('../app/data/cities.tsv', import.meta.url), 'utf8'));
+const rn = new Intl.DisplayNames(['en'], { type: 'region' }); const cn = (cc) => rn.of(cc) || cc;
+const top = (q) => { const h = searchCities(cdb, q, 12, cn)[0]; return h ? `${h.name}|${h.cc}|${h.tz}` : 'none'; };
+check(`Place list: ${cdb.places.length} places, every time zone known to Intl`, cdb.places.length > 60000 && cdb.zones.every((t) => { try { new Intl.DateTimeFormat('en', { timeZone: t }); return true; } catch { return false; } }));
+check('Place search: "mumbai" → Mumbai, IN, Asia/Kolkata', top('mumbai') === 'Mumbai|IN|Asia/Kolkata', top('mumbai'));
+check('Place search: old names "Bombay", "Madras", "Calcutta", "Poona" find today\'s cities', top('bombay').startsWith('Mumbai|') && top('madras').startsWith('Chennai|') && top('calcutta').startsWith('Kolkata|') && top('poona').startsWith('Pune|'));
+check('Place search: small towns (Ratnagiri, Udupi) and accents ("aurangabad" → both Aurangabads)', top('ratnagiri').startsWith('Ratnagiri|IN') && top('udupi').startsWith('Udupi|IN') && searchCities(cdb, 'aurangabad', 12, cn).filter((p) => p.cc === 'IN' && /^Aurang/.test(p.name)).length >= 2);
+check('Place search: ", country" narrows ("london, canada" → London, CA, America/Toronto)', top('london, canada') === 'London|CA|America/Toronto', top('london, canada'));
+check('Place search: label carries coordinates to tell same-named places apart', cityLabel(searchCities(cdb, 'mumbai', 1, cn)[0], cn) === 'Mumbai, India (19.07, 72.88)');
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));
 check('Hora bala: Sunday 06:30 Bengaluru (first hora) → Sun', part(sun1, 'Su', 'Hora (hour lord)') === 60);

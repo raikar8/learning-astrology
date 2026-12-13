@@ -29,7 +29,7 @@ It reads a birth chart (North or South Indian style), finds the yogas and planet
 
 ## Using the app
 
-The app is a static web page: no build step and no server-side code. Birth data stays in your browser. For the birthplace, type one of the built-in cities, or press **Find on Google Maps**, right-click the place on the map, click the coordinates at the top of the menu, and paste them (or the Maps link) into the box below; only then is the place name sent, to Google.
+The app is a static web page: no build step and no server-side code. Birth data stays in your browser. For the birthplace, type a town or city: about 70,000 places of 5,000+ people from [GeoNames](https://www.geonames.org/) (CC BY 4.0) are searched offline, including older names such as Bombay or Madras, and choosing one fills in the latitude, longitude and time zone. For a smaller place, press **Find on Google Maps**, right-click the place on the map, click the coordinates at the top of the menu, and paste them (or the Maps link) into the box below; only then is the place name sent, to Google.
 
 ```
 npm install          # once: fetches astronomy-engine for the tests
@@ -55,7 +55,7 @@ What it does today:
 - **Birth-time sensitivity.** How many minutes of birth-time error each divisional Lagna can take before it changes sign.
 - **Settings.** Ayanamsa (Lahiri, True Chitra, KP, Raman), mean or true node, D60 method, and dasha year length. Each setting where the texts disagree is shown as a choice, not hidden.
 
-Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass, as do the aspect, friendship, yoga, Shadbala and Ashtakavarga checks, including Santhanam's uchcha bala example and a 150-chart stress test (243 checks in all). The whole pipeline is also cross-checked against PyJHora 5.0.6 on eight charts: all 16 vargas, nakshatras and padas, Ashtakavarga, Vimshopaka, sunrise and Vimshottari dates agree, and Shadbala is compared part by part. See [research/shadbala-crosscheck.md](research/shadbala-crosscheck.md) for what agrees, what differs, and why.
+Accuracy: positions come from [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT). The test suite compares 7 charts from 1920 to 2026, on both hemispheres, across all four ayanamsas, with Swiss Ephemeris. Planets agree within about 6″, the Lagna and MC within 1″, and the nodes within 11″. The varga, nakshatra, dasha, Julian Day and time-zone worked examples from the research notes also pass, as do the aspect, friendship, yoga, Shadbala and Ashtakavarga checks, including Santhanam's uchcha bala example and a 150-chart stress test (249 checks in all, including the place search). The whole pipeline is also cross-checked against PyJHora 5.0.6 on eight charts: all 16 vargas, nakshatras and padas, Ashtakavarga, Vimshopaka, sunrise and Vimshottari dates agree, and Shadbala is compared part by part. See [research/shadbala-crosscheck.md](research/shadbala-crosscheck.md) for what agrees, what differs, and why.
 
 ## Repository layout
 
@@ -92,3 +92,8 @@ Start with [research/report.md](research/report.md): the three direct answers (D
 Research: main syllabus, companion study, life-areas and dasha study, dusthana / dual-lordship study, and placements / vargas / weighing study complete.
 App: calculation engine, charts, vargas, natural/functional nature, aspects and relationships, yoga detection, Shadbala, Vimshopaka, Bhava bala, Ashtakavarga, Vimshottari, birth-time sensitivity.
 Next: Ishta/Kashta (BPHS 28), ekadhipatya shodhana, house-by-house placement readings text by text, the remaining Nabhasa and Dhana yogas, and the life-area checklists.
+
+## Credits
+
+- Planetary positions: [astronomy-engine](https://github.com/cosinekitty/astronomy), MIT licence.
+- Places and time zones: [GeoNames](https://www.geonames.org/) `cities5000`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). `app/data/cities.tsv` is a trimmed copy (name, country, coordinates, time zone, population, a few older names) built by `tools/build_cities.py`.
