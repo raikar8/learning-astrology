@@ -31,7 +31,9 @@ It reads a birth chart (North or South Indian style), finds the yogas and planet
 
 ```
 research/
-  report.md  Combined syllabus, concept map, math reference and app spec
+  report.md                          Combined syllabus, concept map, math reference and app spec
+  bhava-lords-rashis-nakshatras.md   Companion: 144 lord-in-house placements, rashis and Lagnas,
+                                     Lagna vs Moon, 27 nakshatras, house systems, karakas
   notes/     Research notes per topic, with sources
 ```
 
@@ -39,4 +41,4 @@ Start with [research/report.md](research/report.md): the three direct answers (D
 
 ## Status
 
-Research phase complete for the main syllabus. A companion study (house lords in houses, rashis and Lagnas, nakshatras, karakas, cusp chart) is in progress. App code will follow.
+Research phase complete for the main syllabus. The companion study is complete. A study on judging each life area and reading mahadashas and sub-periods is in progress. App code will follow.
