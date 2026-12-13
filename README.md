@@ -31,10 +31,12 @@ It reads a birth chart (North or South Indian style), finds the yogas and planet
 
 ```
 research/
-  notes/     Research notes per topic, with sources (in progress)
-  report.md  Combined syllabus and app spec (coming)
+  report.md  Combined syllabus, concept map, math reference and app spec
+  notes/     Research notes per topic, with sources
 ```
+
+Start with [research/report.md](research/report.md): the three direct answers (D1 vs vargas, Lagna/Moon/Sun, bhavat bhavam), the concept map, the four-level syllabus, the mathematics reference, the 81-item "where the texts disagree" table, and the app spec.
 
 ## Status
 
-Research phase. Notes are added as each research track completes. App code will follow the final report.
+Research phase complete for the main syllabus. A companion study (house lords in houses, rashis and Lagnas, nakshatras, karakas, cusp chart) is in progress. App code will follow.
