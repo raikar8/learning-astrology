@@ -11,7 +11,9 @@ import { parseCities, searchCities, cityLabel } from './cities.js';
 import { loadCases, renderLibrary, renderCaseStudy, caseInput } from './cases-ui.js';
 import { renderLifeAreas } from './lifeareas-ui.js';
 import { renderTransits } from './transits-ui.js';
+import { loadBacktest, renderBacktest } from './backtest-ui.js';
 import { starTiming, taraOf, risingPhase } from '../core/gochara.js';
+import { gradeDashas } from '../core/dashagrade.js';
 import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
 import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
 import { computeStrength, SEVEN, VIMSHOPAKA_SCHEMES } from '../core/strength.js';
@@ -23,7 +25,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const badgeClass = (l) => (l.startsWith('CLASSICAL') ? 'CLASSICAL' : l.startsWith('MODERN') || l.startsWith('TR-NOTE') ? 'MODERN' : l.startsWith('DERIVED') ? 'DERIVED' : l.startsWith('UNVERIFIED') ? 'UNVERIFIED' : l.startsWith('STANDARD') ? 'STANDARD' : 'DERIVED');
 const badge = (l) => `<span class="badge ${badgeClass(l)}">${esc(l)}</span>`;
 
-const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null, trDate: null, trDone: false };
+const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null, trDate: null, trDone: false, bt: null, btArea: 'marriage' };
 const form = $('#birthForm');
 
 // ---------- form setup ----------
@@ -223,6 +225,7 @@ $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.tab === 'cases' && !$('#caseLib .casegrid')) renderCaseLibrary();
   if (b.dataset.tab === 'lifeareas') renderLifeTab();
   if (b.dataset.tab === 'transits') renderTransitTab();
+  if (b.dataset.tab === 'ruletests') renderBacktestTab();
 }));
 
 function renderAll() {
@@ -242,6 +245,14 @@ function renderAll() {
   if ($('[data-panel=lifeareas]').classList.contains('active')) renderLifeTab();
   state.trDone = false;
   if ($('[data-panel=transits]').classList.contains('active')) renderTransitTab();
+}
+
+// ---------- rule tests (independent of the chart) ----------
+async function renderBacktestTab() {
+  const el = $('[data-panel=ruletests]');
+  try { if (!state.bt) { el.innerHTML = '<p class="small">Loading the test results…</p>'; state.bt = await loadBacktest(); } }
+  catch (e) { el.innerHTML = `<p class="small">Could not load the test results: ${esc(e.message)}</p>`; return; }
+  renderBacktest(el, state.bt, { area: state.btArea, onArea: (a) => { state.btArea = a; renderBacktestTab(); } }, { esc, badge });
 }
 
 // ---------- transits ----------
@@ -417,25 +428,36 @@ function fmtDate(ms) {
   const d = new Date(ms);
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
 }
+const GRADE_UI = { good: ['● Good', 'g-good'], bad: ['▼ Bad', 'g-bad'], mixed: ['◆ Mixed', 'g-mixed'], na: ['— No reading', 'g-na'] };
+function gradeCell(r) {
+  const [lab, cls] = GRADE_UI[r.overall];
+  const rows = r.methods.map((x) => `<tr><td>${esc(x.name)}<br><span class="muted">${esc(x.verse)}</span></td><td><span class="gpill ${GRADE_UI[x.grade][1]}">${GRADE_UI[x.grade][0].replace('— No reading', 'n/a')}</span></td><td>${esc(x.why)}</td></tr>`).join('');
+  return `<details class="grade"><summary><span class="gpill ${cls}">${lab}</span> <span class="small muted">${r.good}–${r.bad}–${r.mixed}</span></summary>
+    <p class="small">${esc(r.text)}</p><table class="checks small"><tbody>${rows}</tbody></table></details>`;
+}
+
 function renderDasha() {
   const c = state.chart;
   const d = c.dasha;
   const now = Date.now();
+  const G = gradeDashas(c);
   const rows = d.periods.map((p, i) => {
     const cur = now >= p.start && now < p.end;
     const ad = p.antar.map((a) => `<tr class="dasha-ad${now >= a.start && now < a.end ? ' current' : ''}" data-md="${i}" hidden>
         <td>${PLANET_NAMES[p.lord]} – ${PLANET_NAMES[a.lord]}</td><td class="num">${fmtDate(a.start)}</td><td class="num">${fmtDate(a.end)}</td>
-        <td class="num">${a.years.toFixed(4)} y</td><td class="small muted">${DASHA_YEARS[p.lord]} × ${DASHA_YEARS[a.lord]} ÷ 120<br>Tara of ${PLANET_NAMES[a.lord]}: ${esc(taraOf(c, a.lord).text)}</td></tr>`).join('');
+        <td class="num">${a.years.toFixed(4)} y</td><td>${gradeCell(G.ad(p.lord, a.lord))}</td><td class="small muted">${DASHA_YEARS[p.lord]} × ${DASHA_YEARS[a.lord]} ÷ 120<br>Tara of ${PLANET_NAMES[a.lord]}: ${esc(taraOf(c, a.lord).text)}</td></tr>`).join('');
     return `<tr class="dasha-md ${cur ? 'current' : ''}" data-md="${i}"><td>${PLANET_NAMES[p.lord]} mahadasha${i === 0 ? ' (balance at birth shown from its true start)' : ''}</td>
-      <td class="num">${fmtDate(p.start)}</td><td class="num">${fmtDate(p.end)}</td><td class="num">${p.years} y</td><td class="small muted">Star ${starTiming(c, p.lord).n} from the birth star (${starTiming(c, p.lord).group}): ${esc(starTiming(c, p.lord).text)} (JP 18.23). ${esc(risingPhase(c, p.lord).text)} (Phal. 20.33; JP 18.24).</td></tr>${ad}`;
+      <td class="num">${fmtDate(p.start)}</td><td class="num">${fmtDate(p.end)}</td><td class="num">${p.years} y</td><td>${gradeCell(G.md(p.lord))}</td><td class="small muted">Star ${starTiming(c, p.lord).n} from the birth star (${starTiming(c, p.lord).group}): ${esc(starTiming(c, p.lord).text)} (JP 18.23). ${esc(risingPhase(c, p.lord).text)} (Phal. 20.33; JP 18.24).</td></tr>${ad}`;
   }).join('');
   $('[data-panel=dasha]').innerHTML = `
     <div class="card">
       <h3>Vimshottari dasha: how the dates are worked out ${badge('CLASSICAL')}</h3>
       <div class="explain">${d.explain.map((x) => `<div>${esc(x)}</div>`).join('')}</div>
-      <p class="note">Order and years: BPHS (Santhanam) 46.12–15. Antardasha formula: BPHS 51.1. The balance here uses the Moon's arc remaining in its nakshatra, as most software does; BPHS 46 strictly uses the time the Moon takes to cross the nakshatra, which can shift dates slightly. The year length is a setting (Phaladeepika 19.4 defines the dasha year as the Sun's return to its birth position). These are time periods for study — the app does not say what they will bring. Click a mahadasha to see its antardashas.</p>
+      <p class="note">Order and years: BPHS (Santhanam) 46.12–15. Antardasha formula: BPHS 51.1. The balance here uses the Moon's arc remaining in its nakshatra, as most software does; BPHS 46 strictly uses the time the Moon takes to cross the nakshatra, which can shift dates slightly. The year length is a setting (Phaladeepika 19.4 defines the dasha year as the Sun's return to its birth position). Click a mahadasha to see its antardashas.</p>
+      <p class="note"><b>Reading</b> ${badge('CLASSICAL')}: each period lord is judged by up to seven classical methods (functional nature for the Lagna, BPHS 34; placement, BPHS 47.5–6; the dignity scale, Phal. 20.30; the dasha type, Phal. 20.56–57; vargottama, Phal. 20.22; kendra–trikona relation, BPHS 48.9–17; for Rahu and Ketu, the planet joined, Phal. 20.39). An antardasha also gets three: its lord counted from the mahadasha lord (Phal. 20.29), its tara (JP 18.25; Phal. 20.23) and enmity (Phal. 20.28). The overall reading is the majority of good against bad, the one combining rule the texts give (BPHS 74.11–13, stated in the Sudarshana chapter; whether it applies beyond it is an open reading). A tie shows as mixed. Open a reading to see every method, its verse and why. The numbers beside it are good–bad–mixed. These describe how the verses characterise the period; they do not say what events it will bring, and they ignore the matter asked about (see Life areas for that).</p>
     </div>
-    <div class="tablewrap"><table><thead><tr><th>Period</th><th class="num">Start</th><th class="num">End</th><th class="num">Length</th><th>Working</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="tablewrap"><table><thead><tr><th>Period</th><th class="num">Start</th><th class="num">End</th><th class="num">Length</th><th>Reading</th><th>Working</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  $$('[data-panel=dasha] details.grade').forEach((d) => d.addEventListener('click', (e) => e.stopPropagation()));
   $$('[data-panel=dasha] tr.dasha-md').forEach((tr) => tr.addEventListener('click', () => {
     tr.classList.toggle('open');
     $$(`[data-panel=dasha] tr.dasha-ad[data-md="${tr.dataset.md}"]`).forEach((r) => { r.hidden = !tr.classList.contains('open'); });

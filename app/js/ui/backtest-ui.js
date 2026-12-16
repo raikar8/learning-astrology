@@ -1,0 +1,81 @@
+// Rule tests tab: do events fall inside each timing rule's windows more often than chance?
+// Data: data/backtest.json, built by tools/build_backtest.mjs over the AA/A case charts.
+
+const OBS = '#257de0'; const CHANCE = '#8a8178';
+const AREA_NAME = { career: 'Career', marriage: 'Marriage', study: 'Study', travel: 'Travel' };
+const pct = (x) => `${Math.round(x * 100)}%`;
+
+export async function loadBacktest() {
+  const r = await fetch('data/backtest.json');
+  if (!r.ok) throw new Error(`backtest.json: ${r.status}`);
+  return r.json();
+}
+
+function verdict(r, alpha) {
+  if (!r.nEvents) return 'no events to test';
+  if (r.nEvents < 20) return 'too few events to judge';
+  if (r.p <= alpha) return 'above chance, survives the correction';
+  if (r.p <= 0.05) return 'above chance at 5%, but not after correcting for the number of rules tested';
+  if (r.lift !== null && r.lift < 1) return 'below chance';
+  return 'no better than chance';
+}
+
+function dotPlot(rows, esc) {
+  const W = 760; const L = 300; const R = 40; const rh = 26; const top = 30;
+  const x = (v) => L + v * (W - L - R);
+  let svg = '';
+  for (let v = 0; v <= 1.0001; v += 0.25) svg += `<line x1="${x(v)}" x2="${x(v)}" y1="${top - 8}" y2="${top + rows.length * rh}" stroke="var(--line)" stroke-width="1"/><text x="${x(v)}" y="${top - 12}" class="tl-yr" text-anchor="middle">${pct(v)}</text>`;
+  rows.forEach((r, i) => {
+    const y = top + i * rh + rh / 2;
+    const o = r.nEvents ? r.observed / r.nEvents : 0; const e = r.nEvents ? r.expected / r.nEvents : 0;
+    svg += `<text x="${L - 10}" y="${y + 4}" class="tl-lab" text-anchor="end">${esc(r.short)}</text>`;
+    if (!r.nEvents) return;
+    svg += `<line x1="${x(Math.min(o, e))}" x2="${x(Math.max(o, e))}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="2"/>`;
+    svg += `<circle cx="${x(e)}" cy="${y}" r="6" fill="var(--panel)" stroke="${CHANCE}" stroke-width="2"><title>${esc(r.name)} — chance (same ages, other charts): ${pct(e)} of events</title></circle>`;
+    svg += `<circle cx="${x(o)}" cy="${y}" r="6" fill="${OBS}" stroke="var(--panel)" stroke-width="2"><title>${esc(r.name)} — observed: ${r.observed.toFixed(1)} of ${r.nEvents} events (${pct(o)}) inside its windows; p = ${r.p.toFixed(3)}</title></circle>`;
+    // invisible wider hit target
+    svg += `<rect x="${L}" y="${y - rh / 2}" width="${W - L - R}" height="${rh}" fill="transparent"><title>${esc(r.name)}: observed ${pct(o)} vs chance ${pct(e)} of events in window; window open ${pct(r.coverage)} of the record; p = ${r.p.toFixed(3)}</title></rect>`;
+  });
+  const h = top + rows.length * rh + 8;
+  return `<div class="tlwrap"><svg viewBox="0 0 ${W} ${h}" class="timeline bt" style="min-width:640px" role="img" aria-label="Share of events inside each rule's windows, observed versus chance">${svg}</svg></div>
+    <p class="small legend"><span style="color:${OBS}">●</span> observed: share of events inside the rule's windows &nbsp; <span style="color:${CHANCE}">○</span> chance: the same event ages on the other charts</p>`;
+}
+
+export function renderBacktest(el, bt, ui, { esc, badge }) {
+  const area = ui.area || 'marriage';
+  const k = bt.rules.length; const alpha = 0.05 / k;
+  const rows = bt.rules.filter((r) => r.area === area).map((r) => ({ ...r, short: `${r.source.split(';')[0]}: ${r.name}`.slice(0, 58) }));
+  const n = rows[0]?.nEvents ?? 0;
+  const table = rows.map((r) => `<tr>
+      <td>${esc(r.name)}<br><span class="small muted">${esc(r.source)}</span></td><td>${badge(r.label)}</td>
+      <td class="num">${pct(r.coverage)}</td><td class="num">${r.nEvents}</td>
+      <td class="num">${r.nEvents ? `${r.observed.toFixed(1)} (${pct(r.observed / r.nEvents)})` : '—'}</td>
+      <td class="num">${r.nEvents ? `${r.expected.toFixed(1)} (${pct(r.expected / r.nEvents)})` : '—'}</td>
+      <td class="num">${r.lift === null ? '—' : r.lift.toFixed(2)}</td><td class="num">${r.p === null ? '—' : r.p.toFixed(3)}</td>
+      <td class="small">${verdict(r, alpha)}</td></tr>`).join('');
+  const details = rows.filter((r) => r.nEvents).map((r) => `<details class="small"><summary>${esc(r.name)} — the ${r.nEvents} events</summary><table class="checks"><thead><tr><th>Person</th><th>Date</th><th>Event</th><th>Window open</th><th>Chance</th></tr></thead><tbody>${r.events.map((e) => `<tr><td>${esc(e.name)}</td><td class="num">${esc(e.date)}</td><td>${esc(e.event)}</td><td class="num">${pct(e.open)}</td><td class="num">${pct(e.expected)}</td></tr>`).join('')}</tbody></table></details>`).join('');
+  el.innerHTML = `
+    <div class="card small">
+      <h3>Rule tests: do events fall inside the windows more often than chance? ${badge('DERIVED')}</h3>
+      <p>A timing rule is only useful if events fall inside its windows more often than they would by luck. A rule whose window is open most of a life will "catch" most events and still tell you nothing. This tab tests every timing rule the app draws against the dated events of the ${bt.people} case charts with AA or A birth times.</p>
+      <ol>
+        <li>Each rule becomes a week-by-week open/closed series for each chart, from age 14 to death, today or age 80.</li>
+        <li>An event dated to the day counts 1 if the window is open that week, 0 if not. An event known only to the month or year counts the share of its weeks that are open.</li>
+        <li><b>Chance</b> is age-matched: the same event ages laid on the other ${bt.people - 1} charts. Most marriages fall in the twenties, so a plain "any date" baseline would flatter rules that happen to favour those years.</li>
+        <li><b>p</b>: each event is moved to a random other chart at the same age, ${bt.draws.toLocaleString()} times. p is the share of these shuffles that catch at least as many events as the rule did. <b>Lift</b> = observed ÷ chance.</li>
+        <li>${k} rules are tested, so about one in twenty will look "significant" at 5% by luck alone. A rule needs p below 0.05 ÷ ${k} = ${alpha.toFixed(4)} (Bonferroni correction) to count.</li>
+      </ol>
+      <div class="chips">${['career', 'marriage', 'study', 'travel'].map((a) => `<button type="button" class="chip${a === area ? ' on' : ''}" data-bt="${a}">${AREA_NAME[a]}</button>`).join('')}</div>
+    </div>
+    <div class="card">
+      <h3>${AREA_NAME[area]}: ${n} dated events</h3>
+      ${dotPlot(rows, esc)}
+    </div>
+    <div class="tablewrap"><table class="checks"><thead><tr><th>Rule</th><th>Label</th><th>Window open (share of life)</th><th>Events</th><th>Inside windows</th><th>Chance</th><th>Lift</th><th>p</th><th>Reading</th></tr></thead><tbody>${table}</tbody></table></div>
+    <div class="card">${details}</div>
+    <div class="card small muted">
+      <p><b>Limits.</b> ${bt.people} charts is a small sample, and these are famous people whose biographers chose which events to record. The area of an event is a keyword match on its wording. Career events include falls as well as rises, so the test asks only "does something career-related happen inside the window". Several events of one person share that person's chart, which makes the p-values somewhat too optimistic. Year-only dates blur the test. Settings: ${esc(bt.settings)}; built ${esc(bt.generated)} by <code>tools/build_backtest.mjs</code>.</p>
+      <p>A rule that fails here is not disproved, and one that passes is not proved: the texts give these rules with conditions (strength, the promise in the birth chart) that a bare window ignores. What this does show is how much a window, taken alone, narrows the time.</p>
+    </div>`;
+  el.querySelectorAll('[data-bt]').forEach((b) => b.addEventListener('click', () => ui.onArea(b.dataset.bt)));
+}

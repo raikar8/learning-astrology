@@ -6,6 +6,8 @@ import { caseInput, eventContext, eventSpan, offsetText } from '../app/js/core/c
 import { pratyantars, siderealAt } from '../app/js/core/timing.js';
 import { lifeArea, charaKarakas, arudha, WEIGHT } from '../app/js/core/lifeareas.js';
 import { NAKSHATRAS } from '../app/js/core/constants.js';
+import { gradeDashas, majority } from '../app/js/core/dashagrade.js';
+import { scoreRules, RULES as BT_RULES } from '../app/js/core/backtest.js';
 import { marriageTiming, gocharaAt, starTransits, SAPTASHALAKA, vedhaStar, starTiming, taraOf, GOOD_HOUSES as GOCHARA_GOOD, VEDHA as GOCHARA_VEDHA } from '../app/js/core/gochara.js';
 import { SIGN_LORDS, PLANET_NAMES } from '../app/js/core/constants.js';
 import { varga } from '../app/js/core/vargas.js';
@@ -335,6 +337,27 @@ check('Event dates: year, month and day precision', eventSpan('1933').precision 
   const sumLon = (ein.points.Me.lon + ein.points.Ju.lon) % 360; // Gemini Lagna: Lagna lord Mercury, 7th lord Jupiter
   check('JP 14.27: Lagna lord + 7th lord longitudes, whole circles dropped (Einstein: Capricorn 16°16′)', Math.abs(mt27.sums.a.lon - sumLon) < 1e-9 && mt27.sums.a.sign === 9 && Math.floor(sumLon % 30) === 16);
   check('Phal. 26.28 stars: 19, 10, 3, 1, 23, 5, 7 from the birth star', lt.stars.every((x) => x.listed === [19, 10, 3, 1, 23, 5, 7].includes(x.n)));
+}
+// 18. Dasha readings (dashagrade.js) and the rule backtest (backtest.js).
+{
+  const G = gradeDashas(ein);
+  const ve = G.md('Ve');
+  check('Dasha reading: Einstein Venus MD — exalted (BPHS 47.5–6 good), trikona lord in a kendra (BPHS 48 good) → good by majority', ve.overall === 'good' && ve.methods.find((x) => x.id === 'place').grade === 'good' && ve.methods.find((x) => x.id === 'kt').grade === 'good', ve.text);
+  const vr = G.ad('Ve', 'Ra');
+  const n = ((ein.points.Ra.sign - ein.points.Ve.sign + 12) % 12) + 1;
+  check(`Phal. 20.29: Rahu is ${n}th from Venus → ${[6, 8, 12].includes(n) ? 'bad' : 'good'}`, vr.methods.find((x) => x.id === 'admd').grade === ([6, 8, 12].includes(n) ? 'bad' : 'good'));
+  check('Majority rule (BPHS 74.11–13): 2 good 1 bad → good; 1–1 → mixed; none → no reading', majority([{ grade: 'good' }, { grade: 'good' }, { grade: 'bad' }]).overall === 'good' && majority([{ grade: 'good' }, { grade: 'bad' }]).overall === 'mixed' && majority([{ grade: 'na' }]).overall === 'na');
+  // Backtest statistics on synthetic data: 30 people, one event each at a different age.
+  const Y = 365.25 * 864e5; const mk = (fn) => Array.from({ length: 30 }, (_, i) => {
+    const birth = Date.UTC(1900 + i, 0, 1); const from = birth + 14 * Y; const nW = Math.floor(50 * Y / (7 * 864e5));
+    const ev = from + (5 + (i % 20)) * Y; const arr = new Uint8Array(nW).map((_, k) => fn(from + k * 7 * 864e5, ev));
+    const series = Object.fromEntries(BT_RULES.map((r) => [r.id, arr]));
+    return { id: `p${i}`, name: `p${i}`, birth, s: { from, step: 7 * 864e5, n: nW, series }, events: [{ date: '', event: '', area: 'marriage', from: ev, to: ev + 864e5 }] };
+  });
+  const hit = scoreRules(mk((t, ev) => (Math.abs(t - ev) < 60 * 864e5 ? 1 : 0)), { draws: 2000 }).find((r) => r.id === 'marriage.R12');
+  check('Backtest: a rule open only around each event scores far above age-matched chance (p < 0.01)', hit.observed === 30 && hit.lift > 5 && hit.p < 0.01, `lift ${hit.lift?.toFixed(1)} p ${hit.p}`);
+  const always = scoreRules(mk(() => 1), { draws: 500 }).find((r) => r.id === 'marriage.R12');
+  check('Backtest: a rule open all the time catches every event but has lift 1 and p = 1', always.observed === 30 && Math.abs(always.lift - 1) < 1e-9 && always.p > 0.99);
 }
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));
