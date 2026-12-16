@@ -4,6 +4,11 @@
 const OBS = '#257de0'; const CHANCE = '#8a8178';
 const AREA_NAME = { career: 'Career', marriage: 'Marriage', study: 'Study', travel: 'Travel' };
 const pct = (x) => `${Math.round(x * 100)}%`;
+const SHORT = {
+  dasha2: 'Antardasha of an area planet', dasha1: 'Any dasha lord an area planet', dt: 'Jupiter–Saturn double transit', win: 'Window (antardasha + double transit)',
+  R14: 'Phal. 10.14 / JP 14.28', R14b: 'JP 14.28 fallback (Venus/Moon)', R13: 'Phal. 10.13 dasha', R13t: 'Phal. 10.13 Lagna-lord transit',
+  R12: 'Phal. 10.12 Venus/7th-lord transit', R29: 'JP 14.29 (7th lord with Venus)', R27a: 'JP 14.27 (Lagna + 7th lords)', R27b: 'JP 14.27 (star lord + 7th lord)',
+};
 
 export async function loadBacktest() {
   const r = await fetch('data/backtest.json');
@@ -21,7 +26,7 @@ function verdict(r, alpha) {
 }
 
 function dotPlot(rows, esc) {
-  const W = 760; const L = 300; const R = 40; const rh = 26; const top = 30;
+  const W = 760; const L = 250; const R = 24; const rh = 26; const top = 30;
   const x = (v) => L + v * (W - L - R);
   let svg = '';
   for (let v = 0; v <= 1.0001; v += 0.25) svg += `<line x1="${x(v)}" x2="${x(v)}" y1="${top - 8}" y2="${top + rows.length * rh}" stroke="var(--line)" stroke-width="1"/><text x="${x(v)}" y="${top - 12}" class="tl-yr" text-anchor="middle">${pct(v)}</text>`;
@@ -37,14 +42,14 @@ function dotPlot(rows, esc) {
     svg += `<rect x="${L}" y="${y - rh / 2}" width="${W - L - R}" height="${rh}" fill="transparent"><title>${esc(r.name)}: observed ${pct(o)} vs chance ${pct(e)} of events in window; window open ${pct(r.coverage)} of the record; p = ${r.p.toFixed(3)}</title></rect>`;
   });
   const h = top + rows.length * rh + 8;
-  return `<div class="tlwrap"><svg viewBox="0 0 ${W} ${h}" class="timeline bt" style="min-width:640px" role="img" aria-label="Share of events inside each rule's windows, observed versus chance">${svg}</svg></div>
+  return `<div class="tlwrap"><svg viewBox="0 0 ${W} ${h}" class="btplot" role="img" aria-label="Share of events inside each rule's windows, observed versus chance">${svg}</svg></div>
     <p class="small legend"><span style="color:${OBS}">●</span> observed: share of events inside the rule's windows &nbsp; <span style="color:${CHANCE}">○</span> chance: the same event ages on the other charts</p>`;
 }
 
 export function renderBacktest(el, bt, ui, { esc, badge }) {
   const area = ui.area || 'marriage';
   const k = bt.rules.length; const alpha = 0.05 / k;
-  const rows = bt.rules.filter((r) => r.area === area).map((r) => ({ ...r, short: `${r.source.split(';')[0]}: ${r.name}`.slice(0, 58) }));
+  const rows = bt.rules.filter((r) => r.area === area).map((r) => ({ ...r, short: SHORT[r.id.split('.')[1]] || r.name }));
   const n = rows[0]?.nEvents ?? 0;
   const table = rows.map((r) => `<tr>
       <td>${esc(r.name)}<br><span class="small muted">${esc(r.source)}</span></td><td>${badge(r.label)}</td>
@@ -71,7 +76,7 @@ export function renderBacktest(el, bt, ui, { esc, badge }) {
       <h3>${AREA_NAME[area]}: ${n} dated events</h3>
       ${dotPlot(rows, esc)}
     </div>
-    <div class="tablewrap"><table class="checks"><thead><tr><th>Rule</th><th>Label</th><th>Window open (share of life)</th><th>Events</th><th>Inside windows</th><th>Chance</th><th>Lift</th><th>p</th><th>Reading</th></tr></thead><tbody>${table}</tbody></table></div>
+    <div class="tablewrap"><table class="checks bttable"><thead><tr><th>Rule</th><th>Label</th><th>Window open (share of life)</th><th>Events</th><th>Inside windows</th><th>Chance</th><th>Lift</th><th>p</th><th>Reading</th></tr></thead><tbody>${table}</tbody></table></div>
     <div class="card">${details}</div>
     <div class="card small muted">
       <p><b>Limits.</b> ${bt.people} charts is a small sample, and these are famous people whose biographers chose which events to record. The area of an event is a keyword match on its wording. Career events include falls as well as rises, so the test asks only "does something career-related happen inside the window". Several events of one person share that person's chart, which makes the p-values somewhat too optimistic. Year-only dates blur the test. Settings: ${esc(bt.settings)}; built ${esc(bt.generated)} by <code>tools/build_backtest.mjs</code>.</p>

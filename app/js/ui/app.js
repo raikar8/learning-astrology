@@ -222,6 +222,7 @@ $('#savedList').addEventListener('click', (e) => {
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
   $$('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
   $$('.tabpanel').forEach((p) => p.classList.toggle('active', p.dataset.panel === b.dataset.tab));
+  $('#empty').hidden = !!state.chart || ['cases', 'ruletests'].includes(b.dataset.tab); // these two need no chart
   if (b.dataset.tab === 'cases' && !$('#caseLib .casegrid')) renderCaseLibrary();
   if (b.dataset.tab === 'lifeareas') renderLifeTab();
   if (b.dataset.tab === 'transits') renderTransitTab();
@@ -429,25 +430,30 @@ function fmtDate(ms) {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
 }
 const GRADE_UI = { good: ['● Good', 'g-good'], bad: ['▼ Bad', 'g-bad'], mixed: ['◆ Mixed', 'g-mixed'], na: ['— No reading', 'g-na'] };
+let gradeSeq = 0;
+/** The reading pill (a button) and, separately, the full-width breakdown row it opens. */
 function gradeCell(r) {
-  const [lab, cls] = GRADE_UI[r.overall];
+  const id = `gd${gradeSeq++}`; const [lab, cls] = GRADE_UI[r.overall];
   const rows = r.methods.map((x) => `<tr><td>${esc(x.name)}<br><span class="muted">${esc(x.verse)}</span></td><td><span class="gpill ${GRADE_UI[x.grade][1]}">${GRADE_UI[x.grade][0].replace('— No reading', 'n/a')}</span></td><td>${esc(x.why)}</td></tr>`).join('');
-  return `<details class="grade"><summary><span class="gpill ${cls}">${lab}</span> <span class="small muted">${r.good}–${r.bad}–${r.mixed}</span></summary>
-    <p class="small">${esc(r.text)}</p><table class="checks small"><tbody>${rows}</tbody></table></details>`;
+  return {
+    cell: `<button type="button" class="gbtn" data-gd="${id}" aria-expanded="false" title="Show the methods"><span class="gpill ${cls}">${lab}</span> <span class="small muted">${r.good}–${r.bad}–${r.mixed}</span></button>`,
+    row: (hidden) => `<tr class="grade-detail" id="${id}" hidden data-keep="${hidden ? 1 : 0}"><td colspan="6"><p class="small"><b>${esc(r.text)}</b></p><table class="checks small gtable"><thead><tr><th>Method</th><th>Reading</th><th>Why</th></tr></thead><tbody>${rows}</tbody></table></td></tr>`,
+  };
 }
 
 function renderDasha() {
   const c = state.chart;
   const d = c.dasha;
   const now = Date.now();
-  const G = gradeDashas(c);
+  const G = gradeDashas(c); gradeSeq = 0;
   const rows = d.periods.map((p, i) => {
     const cur = now >= p.start && now < p.end;
-    const ad = p.antar.map((a) => `<tr class="dasha-ad${now >= a.start && now < a.end ? ' current' : ''}" data-md="${i}" hidden>
+    const gm = gradeCell(G.md(p.lord));
+    const ad = p.antar.map((a) => { const ga = gradeCell(G.ad(p.lord, a.lord)); return `<tr class="dasha-ad${now >= a.start && now < a.end ? ' current' : ''}" data-md="${i}" hidden>
         <td>${PLANET_NAMES[p.lord]} – ${PLANET_NAMES[a.lord]}</td><td class="num">${fmtDate(a.start)}</td><td class="num">${fmtDate(a.end)}</td>
-        <td class="num">${a.years.toFixed(4)} y</td><td>${gradeCell(G.ad(p.lord, a.lord))}</td><td class="small muted">${DASHA_YEARS[p.lord]} × ${DASHA_YEARS[a.lord]} ÷ 120<br>Tara of ${PLANET_NAMES[a.lord]}: ${esc(taraOf(c, a.lord).text)}</td></tr>`).join('');
+        <td class="num">${a.years.toFixed(4)} y</td><td>${ga.cell}</td><td class="small muted">${DASHA_YEARS[p.lord]} × ${DASHA_YEARS[a.lord]} ÷ 120<br>Tara of ${PLANET_NAMES[a.lord]}: ${esc(taraOf(c, a.lord).text)}</td></tr>${ga.row(true).replace('class="grade-detail"', `class="grade-detail ad-detail" data-md="${i}"`)}`; }).join('');
     return `<tr class="dasha-md ${cur ? 'current' : ''}" data-md="${i}"><td>${PLANET_NAMES[p.lord]} mahadasha${i === 0 ? ' (balance at birth shown from its true start)' : ''}</td>
-      <td class="num">${fmtDate(p.start)}</td><td class="num">${fmtDate(p.end)}</td><td class="num">${p.years} y</td><td>${gradeCell(G.md(p.lord))}</td><td class="small muted">Star ${starTiming(c, p.lord).n} from the birth star (${starTiming(c, p.lord).group}): ${esc(starTiming(c, p.lord).text)} (JP 18.23). ${esc(risingPhase(c, p.lord).text)} (Phal. 20.33; JP 18.24).</td></tr>${ad}`;
+      <td class="num">${fmtDate(p.start)}</td><td class="num">${fmtDate(p.end)}</td><td class="num">${p.years} y</td><td>${gm.cell}</td><td class="small muted">Star ${starTiming(c, p.lord).n} from the birth star (${starTiming(c, p.lord).group}): ${esc(starTiming(c, p.lord).text)} (JP 18.23). ${esc(risingPhase(c, p.lord).text)}.</td></tr>${gm.row(false)}${ad}`;
   }).join('');
   $('[data-panel=dasha]').innerHTML = `
     <div class="card">
@@ -457,10 +463,15 @@ function renderDasha() {
       <p class="note"><b>Reading</b> ${badge('CLASSICAL')}: each period lord is judged by up to seven classical methods (functional nature for the Lagna, BPHS 34; placement, BPHS 47.5–6; the dignity scale, Phal. 20.30; the dasha type, Phal. 20.56–57; vargottama, Phal. 20.22; kendra–trikona relation, BPHS 48.9–17; for Rahu and Ketu, the planet joined, Phal. 20.39). An antardasha also gets three: its lord counted from the mahadasha lord (Phal. 20.29), its tara (JP 18.25; Phal. 20.23) and enmity (Phal. 20.28). The overall reading is the majority of good against bad, the one combining rule the texts give (BPHS 74.11–13, stated in the Sudarshana chapter; whether it applies beyond it is an open reading). A tie shows as mixed. Open a reading to see every method, its verse and why. The numbers beside it are good–bad–mixed. These describe how the verses characterise the period; they do not say what events it will bring, and they ignore the matter asked about (see Life areas for that).</p>
     </div>
     <div class="tablewrap"><table><thead><tr><th>Period</th><th class="num">Start</th><th class="num">End</th><th class="num">Length</th><th>Reading</th><th>Working</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  $$('[data-panel=dasha] details.grade').forEach((d) => d.addEventListener('click', (e) => e.stopPropagation()));
+  $$('[data-panel=dasha] .gbtn').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const row = document.getElementById(b.dataset.gd); row.hidden = !row.hidden; b.setAttribute('aria-expanded', String(!row.hidden));
+  }));
   $$('[data-panel=dasha] tr.dasha-md').forEach((tr) => tr.addEventListener('click', () => {
     tr.classList.toggle('open');
     $$(`[data-panel=dasha] tr.dasha-ad[data-md="${tr.dataset.md}"]`).forEach((r) => { r.hidden = !tr.classList.contains('open'); });
+    // closing a mahadasha also closes any antardasha breakdowns under it
+    if (!tr.classList.contains('open')) $$(`[data-panel=dasha] tr.ad-detail[data-md="${tr.dataset.md}"]`).forEach((r) => { r.hidden = true; });
   }));
 }
 
