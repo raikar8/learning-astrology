@@ -391,3 +391,28 @@ table.bttable td:last-child { min-width: 200px; }
 .maps input { width: 100%; padding: .45rem .55rem; }
 @media (max-width: 900px) { .top { position: static; } .tag { font-size: .72rem; } }
 form input, form select { font-size: .9rem; }
+
+/* ---------- KP tab ---------- */
+:root { --kp-0: #12152c; --kp-1: #c4b5fd; --kp-2: #8b7cf0; --kp-3: #5b4fb8; --kp-4: #3a3478; --kp-agent: #2f5560; --kp-inv: #070814; }
+:root.light { --kp-0: #f3f0fb; --kp-1: #4c1d95; --kp-2: #7c3aed; --kp-3: #b9a4f5; --kp-4: #e2d9fb; --kp-agent: #cfe7ea; --kp-inv: #ffffff; }
+.kpwrap { overflow-x: auto; }
+svg.kpgrid { width: 100%; max-width: 560px; display: block; font-family: var(--mono); }
+svg.kpgrid .ax { font-size: 11px; fill: var(--muted); }
+svg.kpgrid .ax.on { fill: var(--amber); font-weight: 700; }
+svg.kpgrid .cv { font-size: 11px; fill: var(--ink); }
+svg.kpgrid .cv.inv { fill: var(--kp-inv); font-weight: 700; }
+svg.kpgrid .frame { stroke: var(--line-strong); }
+.kplegend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .78rem; color: var(--muted); margin-top: .4rem; }
+.kplegend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; border: 1px solid var(--line); }
+svg.kptl { width: 100%; min-width: 520px; display: block; font-family: var(--mono); }
+svg.kptl .base { stroke: var(--line-strong); }
+svg.kptl .ax { font-size: 10px; fill: var(--muted); }
+svg.kptl .now { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+details.src { display: inline-block; margin: 0 0 .3rem .4rem; font-size: .78rem; color: var(--muted); }
+details.src summary { cursor: pointer; }
+details.src[open] { display: block; margin-left: 0; }
+details.src p { margin: .3rem 0 .5rem; padding: .4rem .6rem; border-left: 2px solid var(--violet); background: var(--elev); border-radius: 0 8px 8px 0; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin: .4rem 0 .6rem; }
+.warn { color: var(--bad); font-weight: 600; }
+ul.kplist { margin: .3rem 0 .6rem; padding-left: 1.2rem; }
+ul.kplist li { margin: .2rem 0; }

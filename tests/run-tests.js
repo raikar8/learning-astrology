@@ -21,6 +21,7 @@ import { parseCoordinates } from '../app/js/ui/coords.js';
 import { parseCities, searchCities, cityLabel } from '../app/js/ui/cities.js';
 import { LESSONS, buildLesson, schoolsIn } from '../app/js/core/lesson.js';
 import { groupOf, chartScores, comparePromise } from '../app/js/core/promise.js';
+import { subTable, kpLords, placidus, kpChart, kpArea, rulingPlanets } from '../app/js/core/kp.js';
 
 let pass = 0;
 let fail = 0;
@@ -392,6 +393,34 @@ check('Event dates: year, month and day precision', eventSpan('1933').precision 
   const pc = comparePromise(rows, { draws: 1000 }).study;
   const fake = pc.checks.find((x) => x.id === 'FAKE');
   check('Chart promise: a planted difference is found (p < 0.01) when both groups have 3+ charts', pc.nYes < 3 || pc.nNo < 3 || (fake.diff === 1 && fake.p < 0.01), `with ${pc.nYes}, without ${pc.nNo}, p ${fake?.p}`);
+}
+// ---------- 20. KP (Krishnamurti Paddhati) ----------
+{
+  const t = subTable();
+  const contiguous = t.every((r, i) => i === 0 || Math.abs(r.start - t[i - 1].end) < 1e-9) && Math.abs(t.at(-1).end - 360) < 1e-9;
+  const firstIsStarLord = Array.from({ length: 27 }, (_, s) => t.find((r) => r.star === s)).every((r) => r.subLord === r.starLord);
+  check('KP subs: 249 divisions covering 0–360° without gaps, each star starting with its own lord (Reader VI p. 77)', t.length === 249 && contiguous && firstIsStarLord, `${t.length}`);
+  const a = kpLords(0.5), b = kpLords(29.9), c2 = kpLords(30.1);
+  check('KP lords: 0°30′ Aries → Mars sign, Ketu star, Ketu sub, Jupiter sub-sub', a.signLord === 'Ma' && a.starLord === 'Ke' && a.subLord === 'Ke' && a.subSub === 'Ju');
+  check('KP lords: Krittika\'s Rahu sub straddles Aries/Taurus (one of the six extra subs)', b.subLord === 'Ra' && c2.subLord === 'Ra' && b.signLord === 'Ma' && c2.signLord === 'Ve');
+  // Reader I pp. 128–129 (Guna example): Raphael's table for 24°27′ N, sidereal times 20:08:45 and 20:12:54; birth at 20:10:09.
+  const eps = 23 + 27 / 60, lat = 24 + 27 / 60, T = (h, m, s) => (h + m / 60 + s / 3600) * 15;
+  const r1 = placidus(T(20, 8, 45), eps, lat), r2 = placidus(T(20, 12, 54), eps, lat), rb = placidus(T(20, 10, 9), eps, lat);
+  const near = (x, deg, tol) => Math.abs(x - deg) <= tol;
+  check('Placidus = Reader I\'s table: Ascendant Taurus 11°49′ and 13°03′ on the two rows, 12°14′ at birth (±1′)', near(r1[1], 41 + 49 / 60, 1 / 60) && near(r2[1], 43 + 3 / 60, 1 / 60) && near(rb[1], 42 + 14 / 60, 1 / 60), `${r1[1].toFixed(3)} ${r2[1].toFixed(3)} ${rb[1].toFixed(3)}`);
+  check('Placidus = Reader I\'s table (whole degrees): row 2 cusps 10 Aq 1°, 11 Aq 29°, 12 Ar 4°, 2 Ge 12°, 3 Cn 6°', near(r2[10], 301, 0.6) && near(r2[11], 329, 0.6) && near(r2[12], 4, 0.6) && near(r2[2], 72, 0.6) && near(r2[3], 96, 0.6), [10, 11, 12, 2, 3].map((h) => r2[h].toFixed(2)).join(' '));
+  // Semi-arc identity: the 11th cusp's hour angle is one third of its diurnal semi-arc.
+  const d2r = Math.PI / 180, ramc = 123.4, la = 51.5, ep = 23.44, c11 = placidus(ramc, ep, la)[11];
+  const ra = Math.atan2(Math.sin(c11 * d2r) * Math.cos(ep * d2r), Math.cos(c11 * d2r)) / d2r, dec = Math.asin(Math.sin(ep * d2r) * Math.sin(c11 * d2r)) / d2r;
+  const sa = 90 + Math.asin(Math.tan(la * d2r) * Math.tan(dec * d2r)) / d2r, ha = ((ra - ramc) % 360 + 540) % 360 - 180;
+  check('Placidus: the 11th cusp sits one third of its own diurnal semi-arc from the meridian (London latitude)', Math.abs(ha - sa / 3) < 1e-6, `${ha.toFixed(6)} vs ${(sa / 3).toFixed(6)}`);
+  const kE = kpChart(ein);
+  check('KP: Krishnamurti ayanamsa is 5–7′ less than Lahiri for Einstein (Reader I)', (ein.ayanamsa.true - kE.ayanamsa) * 60 > 5 && (ein.ayanamsa.true - kE.ayanamsa) * 60 < 7, ((ein.ayanamsa.true - kE.ayanamsa) * 60).toFixed(2));
+  check('KP Einstein: Moon in Jyeshtha (Mercury\'s star), Mercury in the 10th → Moon a level-1 significator of 10', kE.planets.Mo.starLord === 'Me' && kE.planets.Me.house === 10 && kE.sig.byHouse[10].L1.includes('Mo'));
+  check('KP Einstein: house lord = lord of the sign on the cusp (Reader VI p. 276); 10th cusp in Aquarius → Saturn', kE.sig.byHouse[10].L4[0] === 'Sa' && Math.floor(kE.cusps[10] / 30) === 10);
+  const rp = rulingPlanets(Date.UTC(2026, 11, 16, 6), 48.4, 10, 60);
+  check('KP ruling planets: 16 Dec 2026 is a Wednesday → weekday lord Mercury; five rulers listed (Reader VI p. 125)', rp.list[0].p === 'Me' && rp.list.length === 5);
+  check('KP areas: each of the four builds with its house group and tests', ['career', 'study', 'travel', 'marriage'].every((x) => { const A = kpArea(kE, x); return A.houses.length === 3 && A.tests.length > 0; }));
 }
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));

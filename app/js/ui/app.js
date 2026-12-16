@@ -14,6 +14,7 @@ import { renderTransits } from './transits-ui.js';
 import { loadBacktest, renderBacktest } from './backtest-ui.js';
 import { starTiming, taraOf, risingPhase } from '../core/gochara.js';
 import { gradeDashas } from '../core/dashagrade.js';
+import { renderKP } from './kp-ui.js';
 import { renderTeacher } from './teacher-ui.js';
 import { loadPromise, renderPromise } from './backtest-ui.js';
 import { eventSpan } from '../core/cases.js';
@@ -28,7 +29,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const badgeClass = (l) => (l.startsWith('CLASSICAL') ? 'CLASSICAL' : l.startsWith('MODERN') || l.startsWith('TR-NOTE') ? 'MODERN' : l.startsWith('DERIVED') ? 'DERIVED' : l.startsWith('UNVERIFIED') ? 'UNVERIFIED' : l.startsWith('STANDARD') ? 'STANDARD' : 'DERIVED');
 const badge = (l) => `<span class="badge ${badgeClass(l)}">${esc(l)}</span>`;
 
-const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null, trDate: null, trDone: false, bt: null, btArea: 'marriage', pr: null, prComp: 'marriage-quality', teach: { lesson: null, step: 0 } };
+const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null, trDate: null, trDone: false, bt: null, btArea: 'marriage', pr: null, prComp: 'marriage-quality', teach: { lesson: null, step: 0 }, kpArea: 'career', kpDate: null, kpRp: null, kpDone: false };
 const form = $('#birthForm');
 
 // ---------- form setup ----------
@@ -241,6 +242,7 @@ $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
   if (b.dataset.tab === 'cases' && !$('#caseLib .casegrid')) renderCaseLibrary();
   if (b.dataset.tab === 'lifeareas') renderLifeTab();
   if (b.dataset.tab === 'transits') renderTransitTab();
+  if (b.dataset.tab === 'kp') renderKPTab();
   if (b.dataset.tab === 'ruletests') renderBacktestTab();
   if (b.dataset.tab === 'teacher') renderTeacherTab();
 }));
@@ -261,7 +263,9 @@ function renderAll() {
   state.laDone = null;
   if ($('[data-panel=lifeareas]').classList.contains('active')) renderLifeTab();
   state.trDone = false;
+  state.kpDone = false;
   if ($('[data-panel=transits]').classList.contains('active')) renderTransitTab();
+  if ($('[data-panel=kp]').classList.contains('active')) renderKPTab();
 }
 
 // ---------- rule tests (independent of the chart) ----------
@@ -311,6 +315,19 @@ function renderTransitTab() {
     onDate: (t) => { state.trDate = t; state.trDone = false; renderTransitTab(); },
   }, { esc, badge });
   state.trDone = true;
+}
+
+// ---------- KP (its own method; rendered when its tab is open) ----------
+function renderKPTab() {
+  if (!state.chart || state.kpDone) return;
+  const again = () => { state.kpDone = false; renderKPTab(); };
+  renderKP($('[data-panel=kp]'), state.chart, {
+    area: state.kpArea, dateMs: state.kpDate ?? Date.now(), rpMs: state.kpRp ?? Date.now(), caseRec: state.caseRec,
+    onArea: (a) => { state.kpArea = a; again(); },
+    onDate: (t) => { state.kpDate = t; again(); },
+    onRp: (t) => { state.kpRp = t; again(); },
+  }, { esc, badge });
+  state.kpDone = true;
 }
 
 // ---------- life areas (rendered when its tab is open: the transit path takes a moment) ----------
