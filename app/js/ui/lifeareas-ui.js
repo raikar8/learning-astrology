@@ -4,6 +4,7 @@
 import { PLANET_NAMES, SIGNS } from '../core/constants.js';
 import { lifeArea, STEPS, WEIGHT_LABEL, AREA_META, doubleTransit, jupiterSaturnPath, signOfHouse } from '../core/lifeareas.js';
 import { eventContext } from '../core/cases.js';
+import { marriageTiming } from '../core/gochara.js';
 
 const AREAS = ['career', 'study', 'travel', 'marriage'];
 const COL = { career: '#2b6cb0', study: '#2f855a', travel: '#c05621', marriage: '#b83280' };
@@ -77,6 +78,37 @@ function timingChart(c, results, rec) {
   return `<div class="tlwrap"><svg viewBox="0 0 ${W} ${y + 12}" class="timeline" role="img" aria-label="Timing windows">${svg}</svg></div>`;
 }
 
+function marriageChart(c, strength, rec, esc) {
+  const Y = 365.25 * 864e5; const from = c.utcMs + 14 * Y; const to = c.utcMs + 50 * Y;
+  const mt = marriageTiming(c, strength, from, to, 7);
+  const W = 1000; const L = 150; const R = 10; const x = (ms) => L + ((ms - from) / (to - from)) * (W - L - R);
+  const names = { R14: 'Phal. 10.14 / JP 14.28', R14b: 'JP 14.28 fallback', R13: 'Phal. 10.13 dasha', R13t: 'Phal. 10.13 transit', R12: 'Phal. 10.12 transit', R29: 'JP 14.29' };
+  let svg = ''; let y = 14;
+  for (const k of Object.keys(mt.rows)) {
+    svg += `<text x="4" y="${y + 10}" class="tl-lab">${names[k]}</text>`;
+    const arr = mt.rows[k]; let i = 0;
+    while (i < arr.length) {
+      if (!arr[i]) { i++; continue; }
+      let j = i; while (j < arr.length && arr[j]) j++;
+      svg += `<rect x="${x(from + i * mt.step)}" y="${y}" width="${Math.max(0.8, x(from + j * mt.step) - x(from + i * mt.step))}" height="12" fill="#b83280" opacity="${k === 'R14' || k === 'R14b' ? 0.9 : 0.5}"><title>${esc(mt.explain[k])}</title></rect>`;
+      i = j;
+    }
+    y += 18;
+  }
+  for (let a = 15; a <= 50; a += 5) { const xx = x(c.utcMs + a * Y); svg += `<line x1="${xx}" x2="${xx}" y1="10" y2="${y}" class="tl-tick"/><text x="${xx}" y="${y + 10}" class="tl-yr">age ${a}</text>`; }
+  if (rec) rec.events.forEach((ev, i) => {
+    const ctx = eventContext(c, ev); if (!ctx || ctx.area !== 'marriage' || ctx.span.from < from || ctx.span.from > to) return;
+    const xm = (x(ctx.span.from) + x(ctx.span.to)) / 2;
+    svg += `<line x1="${xm}" x2="${xm}" y1="8" y2="${y}" stroke="#111" stroke-width="1.5"/><circle cx="${xm}" cy="7" r="5.5" fill="#111"/><text x="${xm}" y="9.5" class="tl-num">${i + 1}</text><title>${esc(ev.date)}: ${esc(ev.event)}</title>`;
+  });
+  return `<div class="card">
+      <h3>Classical marriage timing, rule by rule (ages 14–50)</h3>
+      <div class="tlwrap"><svg viewBox="0 0 ${W} ${y + 16}" class="timeline" role="img" aria-label="Marriage timing">${svg}</svg></div>
+      <ul class="small">${Object.keys(mt.rows).map((k) => `<li><b>${names[k]}:</b> ${esc(mt.explain[k])}</li>`).join('')}<li><b>JP 14.30 (when in the dasha):</b> ${esc(mt.phase)}</li></ul>
+      <p class="small muted">Each row is one verse, computed separately (sampled weekly); the texts give alternatives, not a combined rule, so the rows are not merged. Phal. 10.14 / JP 14.28 is the most specific (a dasha AND a Jupiter transit) and is drawn darker. "Stronger" = higher Shadbala ratio (DERIVED reading). JP 14.27's sum rule is not computed: the scan does not define the "figures" to add. ${rec ? 'Black markers: this person\'s marriage-type events.' : ''}</p>
+    </div>`;
+}
+
 export function renderLifeAreas(el, c, strength, yogas, ui, { esc, badge }) {
   const results = Object.fromEntries(AREAS.map((a) => [a, lifeArea(c, strength, a, { yogas })]));
   const r = results[ui.area];
@@ -113,7 +145,8 @@ export function renderLifeAreas(el, c, strength, yogas, ui, { esc, badge }) {
       <h3>Timing windows across the life (all four areas)</h3>
       ${timingChart(c, results, ui.caseRec)}
       <p class="small muted">For each area: <b>dasha</b> — sub-periods whose lords time the area, darker for stronger grading (Raman, MODERN); travel adds the classical flag of an antardasha lord 6/8/12 from the mahadasha lord (BPHS 52–60). <b>Ju+Sa</b> — Jupiter and Saturn both occupying or aspecting the area's house from the Lagna, or the sign of its lord (double transit, MODERN: K.N. Rao, popular formulation; not counted when Jupiter is 8th/12th from Saturn). <b>window</b> — both together (DERIVED). The running period outranks the transit (BPHS 70.12–14 in structure). ${ui.caseRec ? 'Black markers: this person\'s dated events, on the row of their life area — check whether they fall in windows, and how often windows pass with no event.' : 'Load a case study to see real events on these rows.'} Hover any band for details.</p>
-    </div>`;
+    </div>
+    ${ui.area === 'marriage' ? marriageChart(c, strength, ui.caseRec, esc) : ''}`;
   el.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => ui.onArea(b.dataset.area)));
 }
 

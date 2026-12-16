@@ -10,6 +10,8 @@ import { parseCoordinates, mapsUrl } from './coords.js';
 import { parseCities, searchCities, cityLabel } from './cities.js';
 import { loadCases, renderLibrary, renderCaseStudy, caseInput } from './cases-ui.js';
 import { renderLifeAreas } from './lifeareas-ui.js';
+import { renderTransits } from './transits-ui.js';
+import { starTiming, taraOf, risingPhase } from '../core/gochara.js';
 import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
 import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
 import { computeStrength, SEVEN, VIMSHOPAKA_SCHEMES } from '../core/strength.js';
@@ -21,7 +23,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const badgeClass = (l) => (l.startsWith('CLASSICAL') ? 'CLASSICAL' : l.startsWith('MODERN') || l.startsWith('TR-NOTE') ? 'MODERN' : l.startsWith('DERIVED') ? 'DERIVED' : l.startsWith('UNVERIFIED') ? 'UNVERIFIED' : l.startsWith('STANDARD') ? 'STANDARD' : 'DERIVED');
 const badge = (l) => `<span class="badge ${badgeClass(l)}">${esc(l)}</span>`;
 
-const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null };
+const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null, trDate: null, trDone: false };
 const form = $('#birthForm');
 
 // ---------- form setup ----------
@@ -220,6 +222,7 @@ $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
   $$('.tabpanel').forEach((p) => p.classList.toggle('active', p.dataset.panel === b.dataset.tab));
   if (b.dataset.tab === 'cases' && !$('#caseLib .casegrid')) renderCaseLibrary();
   if (b.dataset.tab === 'lifeareas') renderLifeTab();
+  if (b.dataset.tab === 'transits') renderTransitTab();
 }));
 
 function renderAll() {
@@ -237,6 +240,18 @@ function renderAll() {
   renderCases();
   state.laDone = null;
   if ($('[data-panel=lifeareas]').classList.contains('active')) renderLifeTab();
+  state.trDone = false;
+  if ($('[data-panel=transits]').classList.contains('active')) renderTransitTab();
+}
+
+// ---------- transits ----------
+function renderTransitTab() {
+  if (!state.chart || state.trDone) return;
+  renderTransits($('[data-panel=transits]'), state.chart, state.av, {
+    dateMs: state.trDate ?? Date.now(), caseRec: state.caseRec,
+    onDate: (t) => { state.trDate = t; state.trDone = false; renderTransitTab(); },
+  }, { esc, badge });
+  state.trDone = true;
 }
 
 // ---------- life areas (rendered when its tab is open: the transit path takes a moment) ----------
@@ -410,9 +425,9 @@ function renderDasha() {
     const cur = now >= p.start && now < p.end;
     const ad = p.antar.map((a) => `<tr class="dasha-ad${now >= a.start && now < a.end ? ' current' : ''}" data-md="${i}" hidden>
         <td>${PLANET_NAMES[p.lord]} – ${PLANET_NAMES[a.lord]}</td><td class="num">${fmtDate(a.start)}</td><td class="num">${fmtDate(a.end)}</td>
-        <td class="num">${a.years.toFixed(4)} y</td><td class="small muted">${DASHA_YEARS[p.lord]} × ${DASHA_YEARS[a.lord]} ÷ 120</td></tr>`).join('');
+        <td class="num">${a.years.toFixed(4)} y</td><td class="small muted">${DASHA_YEARS[p.lord]} × ${DASHA_YEARS[a.lord]} ÷ 120<br>Tara of ${PLANET_NAMES[a.lord]}: ${esc(taraOf(c, a.lord).text)}</td></tr>`).join('');
     return `<tr class="dasha-md ${cur ? 'current' : ''}" data-md="${i}"><td>${PLANET_NAMES[p.lord]} mahadasha${i === 0 ? ' (balance at birth shown from its true start)' : ''}</td>
-      <td class="num">${fmtDate(p.start)}</td><td class="num">${fmtDate(p.end)}</td><td class="num">${p.years} y</td><td></td></tr>${ad}`;
+      <td class="num">${fmtDate(p.start)}</td><td class="num">${fmtDate(p.end)}</td><td class="num">${p.years} y</td><td class="small muted">Star ${starTiming(c, p.lord).n} from the birth star (${starTiming(c, p.lord).group}): ${esc(starTiming(c, p.lord).text)} (JP 18.23). ${esc(risingPhase(c, p.lord).text)} (Phal. 20.33; JP 18.24).</td></tr>${ad}`;
   }).join('');
   $('[data-panel=dasha]').innerHTML = `
     <div class="card">

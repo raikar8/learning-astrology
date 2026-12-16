@@ -1,0 +1,77 @@
+// Transits tab: Phaladeepika 26 and 23 applied to any date, verse by verse, plus a two-year grid.
+
+import { PLANET_NAMES, SIGNS, PLANETS } from '../core/constants.js';
+import { gocharaAt, KAKSHYA, THIRD } from '../core/gochara.js';
+import { dashaAt } from '../core/timing.js';
+import { eventArea } from '../core/cases.js';
+
+const STATUS = {
+  good: ['good', '#2f855a'], 'full good': ['full good', '#1c6b3e'], 'no harm': ['no harm', '#8fb39a'],
+  cancelled: ['cancelled by vedha', '#b7a77a'], void: ['void', '#b0b7c0'], bad: ['unfavourable', '#d08a7d'], aggravated: ['aggravated', '#b33b2e'],
+};
+const N = (p) => PLANET_NAMES[p];
+const ord = (n) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+function grid(c, av, centerMs) {
+  const from = centerMs - 365 * 864e5; const to = centerMs + 365 * 864e5; const step = 7 * 864e5;
+  const ps = PLANETS.filter((p) => p !== 'Mo');
+  const cols = []; for (let t = from; t <= to; t += step) cols.push({ t, g: Object.fromEntries(gocharaAt(c, t, av).map((r) => [r.p, r])) });
+  const W = 1000; const L = 70; const cw = (W - L - 10) / cols.length; const rh = 16;
+  let svg = '';
+  ps.forEach((p, i) => {
+    const y = 14 + i * (rh + 3);
+    svg += `<text x="4" y="${y + 12}" class="tl-lab">${N(p)}</text>`;
+    cols.forEach((col, j) => {
+      const r = col.g[p]; const [lab, colr] = STATUS[r.status];
+      svg += `<rect x="${L + j * cw}" y="${y}" width="${cw + 0.3}" height="${rh}" fill="${colr}"><title>${iso(col.t)}: ${N(p)} ${ord(r.house)} from the Moon (${SIGNS[r.sign]}) — ${lab}${r.av ? `; ${r.av.bindus} bindus` : ''}</title></rect>`;
+    });
+  });
+  const y = 14 + ps.length * (rh + 3);
+  cols.forEach((col, j) => { const d = new Date(col.t); if (d.getUTCDate() <= 7 && d.getUTCMonth() % 3 === 0) svg += `<text x="${L + j * cw}" y="${y + 10}" class="tl-yr" text-anchor="start">${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}</text>`; });
+  const xc = L + ((centerMs - from) / (to - from)) * (W - L - 10);
+  svg += `<line x1="${xc}" x2="${xc}" y1="8" y2="${y}" stroke="#111" stroke-width="1.5"/>`;
+  return `<div class="tlwrap"><svg viewBox="0 0 ${W} ${y + 16}" class="timeline" role="img" aria-label="Transit grid">${svg}</svg></div>`;
+}
+
+export function renderTransits(el, c, av, ui, { esc, badge }) {
+  const ms = ui.dateMs;
+  const rows = gocharaAt(c, ms, av);
+  const d = dashaAt(c.dasha, ms);
+  const evOpts = ui.caseRec ? ui.caseRec.events.filter((e) => /^\d{4}-\d{2}-\d{2}/.test(e.date) && eventArea(e.event) !== 'death').map((e) => `<option value="${esc(e.date)}">${esc(e.date)} — ${esc(e.event.slice(0, 60))}</option>`).join('') : '';
+  const tr = rows.map((r) => {
+    const [lab, col] = STATUS[r.status];
+    const third = THIRD[r.p] === undefined ? '—' : THIRD[r.p] === 'all' ? 'whole sign' : `${['first', 'middle', 'last'][THIRD[r.p]]} 10° — ${r.inThird ? '<b>now in it</b>' : 'not now'}`;
+    return `<tr>
+      <td><b>${N(r.p)}</b>${r.retro && r.p !== 'Ra' && r.p !== 'Ke' ? ' ℞' : ''}<br><span class="small muted">${SIGNS[r.sign]} ${r.deg.toFixed(1)}°</span></td>
+      <td class="num">${ord(r.house)}</td>
+      <td class="small">${r.chain.map((x) => `<div>${esc(x.step)}: ${esc(x.text)} <span class="muted">(${esc(x.verse)})</span></div>`).join('')}</td>
+      <td><span class="stat" style="background:${col}">${lab}</span></td>
+      <td class="small">${r.av ? `${r.av.bindus} bindus: ${esc(r.av.binduText)}${r.av.tension ? '<br><b>6/8/12 with 5+ bindus:</b> Phal. 26.41 says good, 24.40 excludes 6/8/12' : ''}<br>SAV ${r.av.sav}: ${esc(r.av.savPD)}; ${esc(r.av.savBPHS)}<br>Kakshya ${r.av.kakshya.n} (${r.av.kakshya.lord === 'As' ? 'Lagna' : N(r.av.kakshya.lord)}) — ${r.av.kakshya.gave ? 'this contributor gave a bindu: it fructifies now' : 'no bindu from this contributor'}` : '<span class="muted">nodes have no Ashtakavarga</span>'}</td>
+      <td class="small">${third}</td></tr>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="card small">
+      <h3>Transits (gochara) on a date ${badge('CLASSICAL')}</h3>
+      <p>Each planet's transit is judged from the natal Moon (Phaladeepika 26.1: "only the Moon's Lagna" for transits), then passed through the verses in turn: good houses (26.2) → vedha, a planet in the obstructing place cancels a good result (26.3–8) → dignity: own or exalted means no harm or full good, debilitated, enemy's sign or combust voids the good or aggravates the bad (26.31–32) → aspect: a contrary aspect voids the result (26.30). The order of the steps is DERIVED; each step's verse is shown. Ashtakavarga: the planet's own bindus in the sign on the 1–8 scale of Phal. 23.11 (5 is the first favourable count), the sign's total on both scales (Phal. 23.20; 24.37 and BPHS 72), and the kakshya — the eighth of the sign the planet is in, and whether its lord gave a bindu there (Phal. 23.16–19). Last column: the part of the sign in which the planet gives its result (Phal. 26.25; Saravali 53.10 agrees except that it omits Rahu).</p>
+      <p class="muted">Simplifications, labelled: Rahu and Ketu use the Sun's vedha row ("similar to the Sun", 26.2 — DERIVED); in transit, Jupiter, Venus and Mercury count as benefic, the Moon by its phase, the rest malefic (Mercury's association rule is not applied — DERIVED). Transit house from the Moon is by whole signs.</p>
+      <div class="trbar">
+        <label>Date <input type="date" id="trDate" value="${iso(ms)}"></label>
+        <button type="button" id="trToday">Today</button>
+        ${evOpts ? `<label>Event <select id="trEvent"><option value="">— ${esc(ui.caseRec.name)}'s events —</option>${evOpts}</select></label>` : ''}
+        <span class="small">Running: <b>${d ? `${N(d.md.lord)}–${N(d.ad.lord)}–${N(d.pd.lord)}` : 'outside the 120-year Vimshottari span'}</b> · natal Moon in ${SIGNS[c.points.Mo.sign]}</span>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="checks transits"><thead><tr><th>Planet</th><th>From Moon</th><th>Verse chain</th><th>Result</th><th>Ashtakavarga</th><th>Sign part (26.25)</th></tr></thead><tbody>${tr}</tbody></table></div>
+    <div class="card">
+      <h3>Two years around this date</h3>
+      ${grid(c, av, ms)}
+      <p class="small muted">One column per week; colour = the result after the verse chain: ${Object.values(STATUS).map(([l, col]) => `<span style="color:${col}">■</span> ${l}`).join(' · ')}. The Moon is left out (it changes sign every 2½ days). The black line is the chosen date. Transits act within the running dasha: BPHS 70.12–14 lets a favourable dasha soften an adverse transit, so read this grid with the dasha, not alone.</p>
+    </div>`;
+  const go = (v) => { const t = Date.parse(`${v}T12:00:00Z`); if (!Number.isNaN(t)) ui.onDate(t); };
+  el.querySelector('#trDate').addEventListener('change', (e) => go(e.target.value));
+  el.querySelector('#trToday').addEventListener('click', () => ui.onDate(Date.now()));
+  el.querySelector('#trEvent')?.addEventListener('change', (e) => e.target.value && go(e.target.value.slice(0, 10)));
+}
+
+export { KAKSHYA };

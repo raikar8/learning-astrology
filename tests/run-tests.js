@@ -5,6 +5,7 @@ import { computeChart, DEFAULT_SETTINGS } from '../app/js/core/chart.js';
 import { caseInput, eventContext, eventSpan, offsetText } from '../app/js/core/cases.js';
 import { pratyantars, siderealAt } from '../app/js/core/timing.js';
 import { lifeArea, charaKarakas, arudha, WEIGHT } from '../app/js/core/lifeareas.js';
+import { gocharaAt, starTiming, taraOf, GOOD_HOUSES as GOCHARA_GOOD, VEDHA as GOCHARA_VEDHA } from '../app/js/core/gochara.js';
 import { SIGN_LORDS, PLANET_NAMES } from '../app/js/core/constants.js';
 import { varga } from '../app/js/core/vargas.js';
 import { nakshatraOf, vimshottari, lordships } from '../app/js/core/jyotish.js';
@@ -305,6 +306,21 @@ check('Event dates: year, month and day precision', eventSpan('1933').precision 
   // 10th from Gemini = Pisces, lord Jupiter; Jupiter's navamsa sign lord = profession planet from the Lagna.
   const navLord = SIGN_LORDS[ein.points.Ju.vargas[9].sign];
   check(`Profession planet (Phal. 5.1) from the Lagna = lord of the 10th lord's navamsa sign (${navLord})`, prof.title.includes(`Lagna → ${PLANET_NAMES[navLord]}`));
+}
+// 17. Gochara (Phaladeepika 26, 23) and nakshatra timing (JP 18.23–25).
+{
+  check('Phal. 26.2 good houses: Sun 3/6/10/11, Jupiter 2/5/7/9/11, Saturn 3/6/11, Venus all but 6/7/10', GOCHARA_GOOD.Su.join() === '3,6,10,11' && GOCHARA_GOOD.Ju.join() === '2,5,7,9,11' && GOCHARA_GOOD.Sa.join() === '3,6,11' && [6, 7, 10].every((h) => !GOCHARA_GOOD.Ve.includes(h)) && GOCHARA_GOOD.Ve.length === 9);
+  check('Phal. 26.3–8 vedha: every vedha row starts from a good house of 26.2', Object.entries(GOCHARA_VEDHA).every(([p, row]) => Object.keys(row).every((h) => GOCHARA_GOOD[p].includes(+h))));
+  check('Phal. 26.8 Venus row as read: 1–8, 2–7, 3–1, 4–10, 5–9, 8–5, 9–11, 12–6, 11–3', Object.entries(GOCHARA_VEDHA.Ve).map(([a, b]) => `${a}-${b}`).sort().join() === ['1-8', '2-7', '3-1', '4-10', '5-9', '8-5', '9-11', '12-6', '11-3'].sort().join());
+  const av = computeAshtakavarga(ein);
+  const g = gocharaAt(ein, Date.UTC(1905, 8, 26), av);
+  const ra = g.find((r) => r.p === 'Ra'); const sa = g.find((r) => r.p === 'Sa');
+  // Einstein's Moon: Scorpio. 1905-09-26: Rahu in Leo (10th from the Moon, good), Saturn in Aquarius (4th = the Sun-row vedha place for the 10th).
+  check('Gochara: Einstein 1905-09-26 — Rahu 10th from the Moon is cancelled by Saturn in the 4th (vedha)', ra.house === 10 && sa.house === 4 && ra.status === 'cancelled', `${ra.house} ${ra.status}`);
+  check('Kakshya: 8 parts of 3°45′, lords Saturn → Lagna (Phal. 23.16–19)', g.filter((r) => r.av).every((r) => r.av.kakshya.n === Math.min(8, Math.floor(r.deg / 3.75) + 1)));
+  const st = starTiming(ein, 'Ju'); const nExp = ((ein.points.Ju.nak.index - ein.points.Mo.nak.index + 27) % 27) + 1;
+  check('JP 18.23: star of the dasha lord counted from the birth star, in groups of nine', st.n === nExp && st.group.startsWith(nExp <= 9 ? 'Janma' : nExp <= 18 ? 'Karma' : 'Adhana'));
+  check('Tara by ruled stars: the Moon\'s own star lord is always tara 1 (Janma)', taraOf(ein, ein.points.Mo.nak.lord).ruled === 1);
 }
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));

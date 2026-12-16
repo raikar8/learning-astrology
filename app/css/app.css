@@ -216,3 +216,9 @@ table.checks td:last-child { width: 32%; }
 .pol { display: inline-block; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; border-radius: 50%; font-weight: 700; color: #fff; }
 .pol.plus { background: #2f855a; } .pol.minus { background: #c53030; } .pol.zero { background: #a0aec0; }
 .wt { font-size: .72rem; font-weight: 700; padding: 0 .3rem; border: 1px solid var(--line); border-radius: 4px; }
+
+/* Transits */
+.trbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .4rem; }
+.trbar input, .trbar select { font: inherit; padding: .2rem .3rem; }
+.stat { display: inline-block; padding: .1rem .45rem; border-radius: 5px; color: #fff; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+table.transits td:nth-child(3) { width: 38%; }
