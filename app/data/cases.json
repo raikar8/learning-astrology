@@ -1,0 +1,4968 @@
+{
+ "built": "2026-12-13",
+ "note": "Birth data and Rodden ratings: Astro-Databank (astro.com) or Astrotheme as stated per record; events: encyclopaedias, sources per event. Ratings: AA birth record, A from memory/quoted, B biography, C caution, DD conflicting, X no time.",
+ "cases": [
+  {
+   "id": "swami-vivekananda",
+   "name": "Swami Vivekananda",
+   "category": "spiritual",
+   "date": "1863-01-12",
+   "time": "06:33",
+   "timeBasis": "zone",
+   "place": "Calcutta (Kolkata), India",
+   "lat": 22.5333,
+   "lon": 88.3667,
+   "utcOffset": 5.88889,
+   "tzName": "Asia/Kolkata",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "https://www.astro.com/astro-databank/Vivekananda,_Swami (Modern Astrology 11/1908, F.C. Dutt quoting B.R.; HMT/Calcutta time; alt 06:45, 06:49)",
+   "events": [
+    {
+     "date": "1881-11",
+     "event": "Probable first meeting with Ramakrishna",
+     "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda"
+    },
+    {
+     "date": "1886-08-16",
+     "event": "Death of guru Ramakrishna",
+     "source": "https://www.astro.com/astro-databank/Vivekananda,_Swami"
+    },
+    {
+     "date": "1893-05-31",
+     "event": "Departs Bombay for Chicago",
+     "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda"
+    },
+    {
+     "date": "1893-09-11",
+     "event": "Parliament of the World's Religions speech, world recognition",
+     "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda"
+    },
+    {
+     "date": "1897-01-15",
+     "event": "Returns to Asia, lands at Colombo",
+     "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda"
+    },
+    {
+     "date": "1897-05-01",
+     "event": "Founds Ramakrishna Mission",
+     "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda"
+    },
+    {
+     "date": "1898-12-09",
+     "event": "First monastery at Belur Math inaugurated",
+     "source": "https://www.astro.com/astro-databank/Vivekananda,_Swami"
+    },
+    {
+     "date": "1902-07-04",
+     "event": "Death at 21:20 in meditation",
+     "source": "https://en.wikipedia.org/wiki/Swami_Vivekananda"
+    }
+   ]
+  },
+  {
+   "id": "bhagwan-shree-rajneesh-osho",
+   "name": "Bhagwan Shree Rajneesh (Osho)",
+   "category": "spiritual",
+   "date": "1931-12-11",
+   "time": "17:13",
+   "timeBasis": "zone",
+   "place": "Kuchwada, Madhya Pradesh, India",
+   "lat": 23.1447,
+   "lon": 78.3492,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "https://www.astro.com/astro-databank/Rajneesh,_Bhagwan_Shree (Steinbrecher via ashram, mother's memory; other times in circulation)",
+   "events": [
+    {
+     "date": "1953-03-21",
+     "event": "Enlightenment experience",
+     "source": "https://en.wikipedia.org/wiki/Rajneesh"
+    },
+    {
+     "date": "1957",
+     "event": "MA in philosophy",
+     "source": "https://en.wikipedia.org/wiki/Rajneesh"
+    },
+    {
+     "date": "1958",
+     "event": "Lecturer at Jabalpur University",
+     "source": "https://en.wikipedia.org/wiki/Rajneesh"
+    },
+    {
+     "date": "1970-09-26",
+     "event": "Initiates first sannyasins",
+     "source": "https://en.wikipedia.org/wiki/Rajneesh"
+    },
+    {
+     "date": "1974",
+     "event": "Moves to Pune ashram",
+     "source": "https://en.wikipedia.org/wiki/Rajneesh"
+    },
+    {
+     "date": "1981-06-01",
+     "event": "Travels to USA (Oregon commune)",
+     "source": "https://en.wikipedia.org/wiki/Rajneesh"
+    },
+    {
+     "date": "1985-10-28",
+     "event": "Arrested (crisis/fall)",
+     "source": "https://www.astro.com/astro-databank/Rajneesh,_Bhagwan_Shree"
+    },
+    {
+     "date": "1990-01-19",
+     "event": "Death in Pune",
+     "source": "https://en.wikipedia.org/wiki/Rajneesh"
+    }
+   ]
+  },
+  {
+   "id": "meher-baba",
+   "name": "Meher Baba",
+   "category": "spiritual",
+   "date": "1894-02-25",
+   "time": "05:00",
+   "timeBasis": "zone",
+   "place": "Poona (Pune), India",
+   "lat": 18.5333,
+   "lon": 73.8667,
+   "utcOffset": 5.35278,
+   "tzName": "Asia/Kolkata",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "https://www.astro.com/astro-databank/Meher_Baba,_Sri (Bob Mulligan from family and disciples, 1976: 5:00 AM Madras time)",
+   "events": [
+    {
+     "date": "1914-01",
+     "event": "Meets Hazrat Babajan; spiritual awakening",
+     "source": "https://www.astro.com/astro-databank/Meher_Baba,_Sri"
+    },
+    {
+     "date": "1922",
+     "event": "Begins gathering own disciples (Manzil-e-Meem)",
+     "source": "https://en.wikipedia.org/wiki/Meher_Baba"
+    },
+    {
+     "date": "1925-07-10",
+     "event": "Begins lifelong silence",
+     "source": "https://en.wikipedia.org/wiki/Meher_Baba"
+    },
+    {
+     "date": "1931",
+     "event": "First journey to the West",
+     "source": "https://en.wikipedia.org/wiki/Meher_Baba"
+    },
+    {
+     "date": "1952-05-24",
+     "event": "Car accident near Prague, Oklahoma",
+     "source": "https://en.wikipedia.org/wiki/Meher_Baba"
+    },
+    {
+     "date": "1956-12-02",
+     "event": "Car accident near Satara, India",
+     "source": "https://en.wikipedia.org/wiki/Meher_Baba"
+    },
+    {
+     "date": "1969-01-31",
+     "event": "Death at 12:15, Meherabad",
+     "source": "https://en.wikipedia.org/wiki/Meher_Baba"
+    }
+   ]
+  },
+  {
+   "id": "jiddu-krishnamurti",
+   "name": "Jiddu Krishnamurti",
+   "category": "spiritual",
+   "date": "1895-05-12",
+   "time": "00:30",
+   "timeBasis": "zone",
+   "place": "Madanapalle, India",
+   "lat": 13.55,
+   "lon": 78.5,
+   "utcOffset": 5.35278,
+   "tzName": "Asia/Kolkata",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Krishnamurti,_Jiddu (Blau bio; Theosophist Apr 1932 horoscope 12:30 a.m. Madras time; ghatika count implies 00:54; KFA: 11 May by Hindu day; claim of 25 May 1896)",
+   "events": [
+    {
+     "date": "1909-04",
+     "event": "Discovered by Leadbeater at Adyar",
+     "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti"
+    },
+    {
+     "date": "1911-01-11",
+     "event": "Made head of Order of the Star in the East",
+     "source": "https://www.astro.com/astro-databank/Krishnamurti,_Jiddu"
+    },
+    {
+     "date": "1911-04",
+     "event": "Taken to England",
+     "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti"
+    },
+    {
+     "date": "1922-08-17",
+     "event": "'The process' begins at Ojai",
+     "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti"
+    },
+    {
+     "date": "1925-11-13",
+     "event": "Brother Nitya dies",
+     "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti"
+    },
+    {
+     "date": "1929-08-03",
+     "event": "Dissolves Order of the Star at Ommen (ADB: 2 Aug)",
+     "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti"
+    },
+    {
+     "date": "1986-02-17",
+     "event": "Death at 00:10, Ojai",
+     "source": "https://en.wikipedia.org/wiki/Jiddu_Krishnamurti"
+    }
+   ]
+  },
+  {
+   "id": "ramakrishna",
+   "name": "Ramakrishna",
+   "category": "spiritual",
+   "date": "1836-02-18",
+   "time": "05:15",
+   "timeBasis": "LMT",
+   "place": "Kamarpukur, West Bengal, India",
+   "lat": 22.91,
+   "lon": 87.65,
+   "utcOffset": 5.84333,
+   "tzName": "Asia/Kolkata",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Ramakrishna (Mehrotra bio: 18 Feb 1836 5:15 a.m., Bengali calendar 17 Feb; ADB displays 17 Feb)",
+   "events": [
+    {
+     "date": "1852",
+     "event": "Moves to Calcutta",
+     "source": "https://en.wikipedia.org/wiki/Ramakrishna"
+    },
+    {
+     "date": "1855-05-31",
+     "event": "Dakshineswar temple opens",
+     "source": "https://en.wikipedia.org/wiki/Ramakrishna"
+    },
+    {
+     "date": "1856",
+     "event": "Brother dies; becomes priest of Kali",
+     "source": "https://www.astro.com/astro-databank/Ramakrishna"
+    },
+    {
+     "date": "1859",
+     "event": "Marriage to Sarada Devi",
+     "source": "https://en.wikipedia.org/wiki/Ramakrishna"
+    },
+    {
+     "date": "1861",
+     "event": "Bhairavi Brahmani becomes tantric guru",
+     "source": "https://www.astro.com/astro-databank/Ramakrishna"
+    },
+    {
+     "date": "1865",
+     "event": "Sannyasa initiation by Totapuri",
+     "source": "https://en.wikipedia.org/wiki/Ramakrishna"
+    },
+    {
+     "date": "1886-08-16",
+     "event": "Death about 01:30 (throat cancer)",
+     "source": "https://www.astro.com/astro-databank/Ramakrishna"
+    }
+   ]
+  },
+  {
+   "id": "ramana-maharshi",
+   "name": "Ramana Maharshi",
+   "category": "spiritual",
+   "date": "1879-12-30",
+   "time": "01:00",
+   "timeBasis": "LMT",
+   "place": "Tiruchuzhi near Aruppukkottai, Tamil Nadu, India (ADB uses Aruppukkottai coordinates)",
+   "lat": 9.5167,
+   "lon": 78.1,
+   "utcOffset": 5.20667,
+   "tzName": "Asia/Kolkata",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Ramana_Maharishi (A.R. Natarajan bio: 1 a.m.; Frawley 1:15 no source)",
+   "events": [
+    {
+     "date": "1892-02-18",
+     "event": "Father dies",
+     "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+    },
+    {
+     "date": "1896-07",
+     "event": "Death experience / awakening",
+     "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+    },
+    {
+     "date": "1896-08-29",
+     "event": "Leaves home",
+     "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+    },
+    {
+     "date": "1896-09-01",
+     "event": "Arrives at Tiruvannamalai",
+     "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+    },
+    {
+     "date": "1916",
+     "event": "Moves to Skandashram; mother joins",
+     "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+    },
+    {
+     "date": "1922-05-19",
+     "event": "Mother dies",
+     "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+    },
+    {
+     "date": "1922-12",
+     "event": "Settles at foot of hill (Sri Ramanasramam)",
+     "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+    },
+    {
+     "date": "1950-04-14",
+     "event": "Death",
+     "source": "https://en.wikipedia.org/wiki/Ramana_Maharshi"
+    }
+   ]
+  },
+  {
+   "id": "sri-aurobindo",
+   "name": "Sri Aurobindo",
+   "category": "spiritual",
+   "date": "1872-08-15",
+   "time": "05:00",
+   "timeBasis": "zone",
+   "place": "Calcutta (Kolkata), India",
+   "lat": 22.5333,
+   "lon": 88.3667,
+   "utcOffset": 5.35278,
+   "tzName": "Asia/Kolkata",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Aurobindo,_Sri (March quoting 'Auroville'; alt: Nolini Kanta Gupta note 05:16 local = 04:52 IST, one danda before sunrise)",
+   "events": [
+    {
+     "date": "1879",
+     "event": "Family moves to England",
+     "source": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+     "date": "1890",
+     "event": "Enters King's College, Cambridge",
+     "source": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+     "date": "1893-02",
+     "event": "Returns to India; Baroda service",
+     "source": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+     "date": "1901",
+     "event": "Marries Mrinalini",
+     "source": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+     "date": "1908-05",
+     "event": "Arrested in Alipore Bomb Case",
+     "source": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+     "date": "1909-05-06",
+     "event": "Acquitted",
+     "source": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+     "date": "1910-04-04",
+     "event": "Reaches Pondicherry",
+     "source": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    },
+    {
+     "date": "1926-11-24",
+     "event": "Retires into seclusion",
+     "source": "https://en.wikipedia.org/wiki/Sri_Aurobindo"
+    }
+   ]
+  },
+  {
+   "id": "anandamayi-ma",
+   "name": "Anandamayi Ma",
+   "category": "spiritual",
+   "date": "1896-04-30",
+   "time": "03:45",
+   "timeBasis": "zone",
+   "place": "Kheora, Brahmanbaria, Bangladesh",
+   "lat": 23.7833,
+   "lon": 91.0833,
+   "utcOffset": 5.88889,
+   "tzName": "Asia/Dhaka",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Ma,_Anandamayi (Bhattacharya bio: 'around 3.45 a.m.'; ADB stores Calcutta time m88e20; Kheora LMT would be +6:04:20)",
+   "events": [
+    {
+     "date": "1908",
+     "event": "Marriage to Ramani Mohan Chakrabarti",
+     "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma"
+    },
+    {
+     "date": "1918",
+     "event": "Moves to Bajitpur",
+     "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma"
+    },
+    {
+     "date": "1922-08-03",
+     "event": "Self-initiation at midnight",
+     "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma"
+    },
+    {
+     "date": "1924",
+     "event": "Moves to Shahbag, Dhaka",
+     "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma"
+    },
+    {
+     "date": "1929",
+     "event": "First ashram at Ramna",
+     "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma"
+    },
+    {
+     "date": "1982-08-27",
+     "event": "Death at Dehradun",
+     "source": "https://en.wikipedia.org/wiki/Anandamayi_Ma"
+    }
+   ]
+  },
+  {
+   "id": "paramahansa-yogananda",
+   "name": "Paramahansa Yogananda",
+   "category": "spiritual",
+   "date": "1893-01-05",
+   "time": "20:59",
+   "timeBasis": "zone",
+   "place": "Gorakhpur, India",
+   "lat": 26.75,
+   "lon": 83.3667,
+   "utcOffset": 5.35278,
+   "tzName": "Asia/Kolkata",
+   "rodden": "C",
+   "trust": "unsafe",
+   "source": "https://www.astro.com/astro-databank/Yogananda,_Paramahansa (Mercury Hour 7/1976 quoting SRF ashram; ADB displays 20:59 MMT but its notes imply an original clock time of about 20:38; UNRESOLVED)",
+   "events": [
+    {
+     "date": "1910",
+     "event": "Meets guru Sri Yukteswar",
+     "source": "https://www.astro.com/astro-databank/Yogananda,_Paramahansa"
+    },
+    {
+     "date": "1915-07",
+     "event": "Takes monastic vows",
+     "source": "https://en.wikipedia.org/wiki/Paramahansa_Yogananda"
+    },
+    {
+     "date": "1917",
+     "event": "Founds boys' school",
+     "source": "https://en.wikipedia.org/wiki/Paramahansa_Yogananda"
+    },
+    {
+     "date": "1920-08",
+     "event": "Sails for the USA",
+     "source": "https://en.wikipedia.org/wiki/Paramahansa_Yogananda"
+    },
+    {
+     "date": "1920-10-06",
+     "event": "Boston religious congress lecture",
+     "source": "https://www.astro.com/astro-databank/Yogananda,_Paramahansa"
+    },
+    {
+     "date": "1936-03-09",
+     "event": "Guru dies",
+     "source": "https://www.astro.com/astro-databank/Yogananda,_Paramahansa"
+    },
+    {
+     "date": "1946",
+     "event": "Autobiography of a Yogi published (ADB: Dec 1945)",
+     "source": "https://en.wikipedia.org/wiki/Paramahansa_Yogananda"
+    },
+    {
+     "date": "1952-03-07",
+     "event": "Death in Los Angeles",
+     "source": "https://en.wikipedia.org/wiki/Paramahansa_Yogananda"
+    }
+   ]
+  },
+  {
+   "id": "dalai-lama-xiv-tenzin-gyatso",
+   "name": "Dalai Lama XIV (Tenzin Gyatso)",
+   "category": "spiritual",
+   "date": "1935-07-06",
+   "time": "04:38",
+   "timeBasis": "LMT",
+   "place": "Taktser, Amdo (Qinghai), China/Tibet",
+   "lat": 36.3833,
+   "lon": 101.8667,
+   "utcOffset": 6.79111,
+   "tzName": "Asia/Shanghai",
+   "rodden": "C",
+   "trust": "unsafe",
+   "source": "https://www.astro.com/astro-databank/Dalai_Lama_XIV (rectified by J. Shaneman; alternatives: 'before sunrise', 'sunrise', 05:30-06:30, 'middle of the night', 11:45 unsourced)",
+   "events": [
+    {
+     "date": "1937",
+     "event": "Identified by search party",
+     "source": "https://www.astro.com/astro-databank/Dalai_Lama_XIV"
+    },
+    {
+     "date": "1940-02-22",
+     "event": "Enthroned in Lhasa",
+     "source": "https://en.wikipedia.org/wiki/14th_Dalai_Lama"
+    },
+    {
+     "date": "1950-11-17",
+     "event": "Assumes full temporal power",
+     "source": "https://en.wikipedia.org/wiki/14th_Dalai_Lama"
+    },
+    {
+     "date": "1959-03-30",
+     "event": "Crosses into India, exile",
+     "source": "https://www.astro.com/astro-databank/Dalai_Lama_XIV"
+    },
+    {
+     "date": "1989-10-05",
+     "event": "Nobel Peace Prize announced",
+     "source": "https://www.astro.com/astro-databank/Dalai_Lama_XIV"
+    },
+    {
+     "date": "2002-01-27",
+     "event": "Hospitalised in Mumbai",
+     "source": "https://www.astro.com/astro-databank/Dalai_Lama_XIV"
+    },
+    {
+     "date": "2011-05",
+     "event": "Retires from political role",
+     "source": "https://en.wikipedia.org/wiki/14th_Dalai_Lama"
+    }
+   ]
+  },
+  {
+   "id": "mother-teresa",
+   "name": "Mother Teresa",
+   "category": "spiritual",
+   "date": "1910-08-26",
+   "time": "14:25",
+   "timeBasis": "zone",
+   "place": "Skopje, North Macedonia",
+   "lat": 41.9833,
+   "lon": 21.4333,
+   "utcOffset": 1,
+   "tzName": "Europe/Skopje",
+   "rodden": "DD",
+   "trust": "unsafe",
+   "source": "https://www.astro.com/astro-databank/Teresa,_Mother (14:25 MET was given for 27 Aug; alt 04:58 MET 26 Aug unsourced; OS/NS question; DO NOT use for precise timing)",
+   "events": [
+    {
+     "date": "1928-09-25",
+     "event": "Decides to become a nun; leaves for Loreto, Ireland (1928)",
+     "source": "https://www.astro.com/astro-databank/Teresa,_Mother"
+    },
+    {
+     "date": "1929",
+     "event": "Arrives in India",
+     "source": "https://en.wikipedia.org/wiki/Mother_Teresa"
+    },
+    {
+     "date": "1931-05-24",
+     "event": "First vows",
+     "source": "https://en.wikipedia.org/wiki/Mother_Teresa"
+    },
+    {
+     "date": "1937-05-14",
+     "event": "Solemn vows",
+     "source": "https://en.wikipedia.org/wiki/Mother_Teresa"
+    },
+    {
+     "date": "1946-09-10",
+     "event": "'Call within the call'",
+     "source": "https://en.wikipedia.org/wiki/Mother_Teresa"
+    },
+    {
+     "date": "1950-10-07",
+     "event": "Missionaries of Charity approved",
+     "source": "https://en.wikipedia.org/wiki/Mother_Teresa"
+    },
+    {
+     "date": "1979",
+     "event": "Nobel Peace Prize",
+     "source": "https://en.wikipedia.org/wiki/Mother_Teresa"
+    },
+    {
+     "date": "1997-09-05",
+     "event": "Death at 21:30, Kolkata",
+     "source": "https://www.astro.com/astro-databank/Teresa,_Mother"
+    }
+   ]
+  },
+  {
+   "id": "albert-einstein",
+   "name": "Albert Einstein",
+   "category": "scientist",
+   "date": "1879-03-14",
+   "time": "11:30",
+   "timeBasis": "LMT",
+   "place": "Ulm, Germany",
+   "lat": 48.4,
+   "lon": 10,
+   "utcOffset": 0.66667,
+   "tzName": "Europe/Berlin",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "https://www.astro.com/astro-databank/Einstein,_Albert (birth certificate from Einstein Archive)",
+   "events": [
+    {
+     "date": "1900",
+     "event": "Graduates Zurich Polytechnic",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    },
+    {
+     "date": "1902",
+     "event": "Joins Swiss patent office",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    },
+    {
+     "date": "1903",
+     "event": "Marries Mileva Maric",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    },
+    {
+     "date": "1905-09-26",
+     "event": "Special relativity paper published",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    },
+    {
+     "date": "1916",
+     "event": "General theory of relativity",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    },
+    {
+     "date": "1919-02-14",
+     "event": "Divorce from Mileva",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    },
+    {
+     "date": "1922",
+     "event": "Nobel Prize in Physics",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    },
+    {
+     "date": "1933",
+     "event": "Emigrates to USA (Princeton)",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    },
+    {
+     "date": "1955-04-18",
+     "event": "Death at 01:15, Princeton",
+     "source": "https://www.astro.com/astro-databank/Einstein,_Albert"
+    }
+   ]
+  },
+  {
+   "id": "marie-curie",
+   "name": "Marie Curie",
+   "category": "scientist",
+   "date": "1867-11-07",
+   "time": "12:00",
+   "timeBasis": "LMT",
+   "place": "Warsaw, Poland",
+   "lat": 52.25,
+   "lon": 21,
+   "utcOffset": 1.4,
+   "tzName": "Europe/Warsaw",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "https://www.astro.com/astro-databank/Curie,_Marie (baptism certificate, 12:00 Warsaw time; alt 'soon after sunrise')",
+   "events": [
+    {
+     "date": "1891",
+     "event": "Moves to Paris, enrols at Sorbonne",
+     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+     "date": "1895-07-26",
+     "event": "Marries Pierre Curie",
+     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+     "date": "1898-12-26",
+     "event": "Announces radium",
+     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+     "date": "1903-06",
+     "event": "Doctorate",
+     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+     "date": "1903-12",
+     "event": "Nobel Prize in Physics",
+     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+     "date": "1906-04-19",
+     "event": "Pierre killed in road accident",
+     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+     "date": "1911-11-04",
+     "event": "Langevin letters published (scandal)",
+     "source": "https://www.astro.com/astro-databank/Curie,_Marie"
+    },
+    {
+     "date": "1911",
+     "event": "Nobel Prize in Chemistry",
+     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+    },
+    {
+     "date": "1934-07-04",
+     "event": "Death at Sancellemoz, Passy",
+     "source": "https://en.wikipedia.org/wiki/Marie_Curie"
+    }
+   ]
+  },
+  {
+   "id": "nikola-tesla",
+   "name": "Nikola Tesla",
+   "category": "scientist",
+   "date": "1856-07-10",
+   "time": "00:00",
+   "timeBasis": "LMT",
+   "place": "Smiljan, Croatia",
+   "lat": 44.5833,
+   "lon": 15.3167,
+   "utcOffset": 1.02111,
+   "tzName": "Europe/Zagreb",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Tesla,_Nikola (O'Neill: 'midnight between July 9/10'; baptism record 28 Jun 1856 OS; converted to Gregorian)",
+   "events": [
+    {
+     "date": "1875",
+     "event": "Enrols at Graz Technical College",
+     "source": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    },
+    {
+     "date": "1882",
+     "event": "Continental Edison, Paris",
+     "source": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    },
+    {
+     "date": "1884-06",
+     "event": "Emigrates to New York",
+     "source": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    },
+    {
+     "date": "1886-03",
+     "event": "Worst period: manual labour",
+     "source": "https://www.astro.com/astro-databank/Tesla,_Nikola"
+    },
+    {
+     "date": "1888-05-16",
+     "event": "AIEE AC-motor lecture",
+     "source": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    },
+    {
+     "date": "1888-07",
+     "event": "Westinghouse licensing deal",
+     "source": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    },
+    {
+     "date": "1891-07-30",
+     "event": "US citizenship",
+     "source": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    },
+    {
+     "date": "1905",
+     "event": "Wardenclyffe project halted",
+     "source": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    },
+    {
+     "date": "1943-01-07",
+     "event": "Death, New York",
+     "source": "https://en.wikipedia.org/wiki/Nikola_Tesla"
+    }
+   ]
+  },
+  {
+   "id": "srinivasa-ramanujan",
+   "name": "Srinivasa Ramanujan",
+   "category": "scientist",
+   "date": "1887-12-22",
+   "time": "18:00",
+   "timeBasis": "zone",
+   "place": "Erode, Tamil Nadu, India",
+   "lat": 11.35,
+   "lon": 77.7333,
+   "utcOffset": 5.35278,
+   "tzName": "Asia/Kolkata",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Ramanujan,_Srinivasa (K. Srinivasa Rao: 6 p.m.; Kanigel: just after sunset, 17:48 Madras time)",
+   "events": [
+    {
+     "date": "1909-07-14",
+     "event": "Marries Janaki",
+     "source": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan"
+    },
+    {
+     "date": "1912-03-01",
+     "event": "Hired as Madras Port Trust clerk",
+     "source": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan"
+    },
+    {
+     "date": "1913-01-16",
+     "event": "Writes to G.H. Hardy",
+     "source": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan"
+    },
+    {
+     "date": "1914-03-17",
+     "event": "Sails from Madras (ADB wrongly says 1913)",
+     "source": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan"
+    },
+    {
+     "date": "1914-04-14",
+     "event": "Arrives in London",
+     "source": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan"
+    },
+    {
+     "date": "1918-02",
+     "event": "Illness; suicide attempt",
+     "source": "https://www.astro.com/astro-databank/Ramanujan,_Srinivasa"
+    },
+    {
+     "date": "1918-05-02",
+     "event": "Elected Fellow of the Royal Society",
+     "source": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan"
+    },
+    {
+     "date": "1920-04-26",
+     "event": "Death",
+     "source": "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan"
+    }
+   ]
+  },
+  {
+   "id": "c-v-raman",
+   "name": "C.V. Raman",
+   "category": "scientist",
+   "date": "1888-11-08",
+   "time": "04:25",
+   "timeBasis": "zone",
+   "place": "Tiruchirappalli, Tamil Nadu, India",
+   "lat": 10.8167,
+   "lon": 78.6833,
+   "utcOffset": 5.35278,
+   "tzName": "Asia/Kolkata",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Raman,_C_V (Tamil horoscope: 27 naligais after sunset; Koch computes 04:25 local solar time; ADB stores MMT; BV Raman gives 05:47 LMT)",
+   "events": [
+    {
+     "date": "1907",
+     "event": "MA; marriage to Lokasundari",
+     "source": "https://en.wikipedia.org/wiki/C._V._Raman"
+    },
+    {
+     "date": "1907-06",
+     "event": "Posted to Calcutta, Indian Finance Service",
+     "source": "https://en.wikipedia.org/wiki/C._V._Raman"
+    },
+    {
+     "date": "1917-07-02",
+     "event": "Joins as Palit Professor of Physics",
+     "source": "https://en.wikipedia.org/wiki/C._V._Raman"
+    },
+    {
+     "date": "1928-02-28",
+     "event": "Discovers the Raman effect",
+     "source": "https://en.wikipedia.org/wiki/C._V._Raman"
+    },
+    {
+     "date": "1929",
+     "event": "Knighted",
+     "source": "https://www.astro.com/astro-databank/Raman,_C_V"
+    },
+    {
+     "date": "1930-12-10",
+     "event": "Nobel Prize in Physics",
+     "source": "https://www.astro.com/astro-databank/Raman,_C_V"
+    },
+    {
+     "date": "1933",
+     "event": "Director, IISc Bangalore",
+     "source": "https://en.wikipedia.org/wiki/C._V._Raman"
+    },
+    {
+     "date": "1954",
+     "event": "Bharat Ratna",
+     "source": "https://en.wikipedia.org/wiki/C._V._Raman"
+    },
+    {
+     "date": "1970-11-21",
+     "event": "Death in Bangalore",
+     "source": "https://en.wikipedia.org/wiki/C._V._Raman"
+    }
+   ]
+  },
+  {
+   "id": "johannes-kepler",
+   "name": "Johannes Kepler",
+   "category": "scientist",
+   "date": "1572-01-06",
+   "time": "14:37",
+   "timeBasis": "LMT",
+   "place": "Weil der Stadt, Germany",
+   "lat": 48.75,
+   "lon": 8.8667,
+   "utcOffset": 0.59111,
+   "tzName": "Europe/Berlin",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "https://www.astro.com/astro-databank/Kepler,_Johannes (Kepler's Harmonices Mundi IV; 14:37 is Kepler's own rectification; his hand-drawn chart is for 13:00 LAT = 13:07 LMT)",
+   "events": [
+    {
+     "date": "1594-04",
+     "event": "Accepts mathematics post at Graz",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    },
+    {
+     "date": "1596",
+     "event": "Mysterium Cosmographicum published",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    },
+    {
+     "date": "1597-04-27",
+     "event": "Marries Barbara Muller",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    },
+    {
+     "date": "1600-02-04",
+     "event": "Meets Tycho Brahe",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    },
+    {
+     "date": "1601-10-26",
+     "event": "Appointed Imperial Mathematician (approx.)",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    },
+    {
+     "date": "1611",
+     "event": "First wife dies",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    },
+    {
+     "date": "1613-10-30",
+     "event": "Second marriage",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    },
+    {
+     "date": "1615-12",
+     "event": "Mother accused of witchcraft",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    },
+    {
+     "date": "1630-11-15",
+     "event": "Death at Regensburg",
+     "source": "https://en.wikipedia.org/wiki/Johannes_Kepler"
+    }
+   ]
+  },
+  {
+   "id": "isaac-newton",
+   "name": "Isaac Newton",
+   "category": "scientist",
+   "date": "1643-01-04",
+   "time": "01:38",
+   "timeBasis": "LMT",
+   "place": "Woolsthorpe Manor, Lincolnshire, England",
+   "lat": 52.8092,
+   "lon": -0.6306,
+   "utcOffset": -0.04204,
+   "tzName": "Europe/London",
+   "rodden": "C",
+   "trust": "unsafe",
+   "source": "https://www.astro.com/astro-databank/Newton,_Isaac (rectified by Blackwell from 'an hour or two after midnight'; White: 'soon after 2am')",
+   "events": [
+    {
+     "date": "1661-06",
+     "event": "Admitted to Trinity College, Cambridge (OS)",
+     "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
+    },
+    {
+     "date": "1665-08",
+     "event": "BA; plague closure follows (OS)",
+     "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
+    },
+    {
+     "date": "1669",
+     "event": "Lucasian Professor",
+     "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
+    },
+    {
+     "date": "1672",
+     "event": "Elected FRS; light paper",
+     "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
+    },
+    {
+     "date": "1687-07-15",
+     "event": "Principia published (5 Jul 1687 OS)",
+     "source": "https://www.astro.com/astro-databank/Newton,_Isaac"
+    },
+    {
+     "date": "1696",
+     "event": "Warden of the Mint",
+     "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
+    },
+    {
+     "date": "1705-04-27",
+     "event": "Knighted (16 Apr 1705 OS)",
+     "source": "https://www.astro.com/astro-databank/Newton,_Isaac"
+    },
+    {
+     "date": "1727-03-31",
+     "event": "Death (20 Mar 1726/7 OS)",
+     "source": "https://en.wikipedia.org/wiki/Isaac_Newton"
+    }
+   ]
+  },
+  {
+   "id": "niels-bohr",
+   "name": "Niels Bohr",
+   "category": "scientist",
+   "date": "1885-10-07",
+   "time": "13:15",
+   "timeBasis": "LMT",
+   "place": "Copenhagen, Denmark",
+   "lat": 55.6667,
+   "lon": 12.5833,
+   "utcOffset": 0.83889,
+   "tzName": "Europe/Copenhagen",
+   "rodden": "DD",
+   "trust": "unsafe",
+   "source": "https://www.astro.com/astro-databank/Bohr,_Niels (Lyndoe 1:15 PM LMT; Penfield speculative 10:00; Starkman rectified 08:35:08; DISPUTED)",
+   "events": [
+    {
+     "date": "1920",
+     "event": "Institute of Theoretical Physics opens",
+     "source": "https://www.astro.com/astro-databank/Bohr,_Niels"
+    },
+    {
+     "date": "1922-06-19",
+     "event": "Son Aage born",
+     "source": "https://www.astro.com/astro-databank/Bohr,_Niels"
+    },
+    {
+     "date": "1922",
+     "event": "Nobel Prize in Physics",
+     "source": "https://www.astro.com/astro-databank/Bohr,_Niels"
+    },
+    {
+     "date": "1943",
+     "event": "Flees occupied Denmark to Sweden, then Britain",
+     "source": "https://www.astro.com/astro-databank/Bohr,_Niels"
+    },
+    {
+     "date": "1957",
+     "event": "First chairman of NORDITA",
+     "source": "https://www.astro.com/astro-databank/Bohr,_Niels"
+    },
+    {
+     "date": "1962-11-18",
+     "event": "Death",
+     "source": "https://www.astro.com/astro-databank/Bohr,_Niels"
+    }
+   ]
+  },
+  {
+   "id": "charles-darwin",
+   "name": "Charles Darwin",
+   "category": "scientist",
+   "date": "1809-02-12",
+   "time": "03:00",
+   "timeBasis": "LMT",
+   "place": "Shrewsbury, England",
+   "lat": 52.7167,
+   "lon": -2.75,
+   "utcOffset": -0.18333,
+   "tzName": "Europe/London",
+   "rodden": "DD",
+   "trust": "unsafe",
+   "source": "https://www.astro.com/astro-databank/Darwin,_Charles (Dell 4/49; PC speculative 06:00; Starkman rectified 18:06:12; DISPUTED)",
+   "events": [
+    {
+     "date": "1828-01",
+     "event": "Enters Christ's College, Cambridge",
+     "source": "https://en.wikipedia.org/wiki/Charles_Darwin"
+    },
+    {
+     "date": "1831-12-27",
+     "event": "Beagle voyage begins",
+     "source": "https://en.wikipedia.org/wiki/Charles_Darwin"
+    },
+    {
+     "date": "1836-10-02",
+     "event": "Beagle returns (Falmouth)",
+     "source": "https://en.wikipedia.org/wiki/Charles_Darwin"
+    },
+    {
+     "date": "1839-01-29",
+     "event": "Marries Emma Wedgwood",
+     "source": "https://en.wikipedia.org/wiki/Charles_Darwin"
+    },
+    {
+     "date": "1842-09",
+     "event": "Moves to Down House",
+     "source": "https://en.wikipedia.org/wiki/Charles_Darwin"
+    },
+    {
+     "date": "1859",
+     "event": "On the Origin of Species published",
+     "source": "https://en.wikipedia.org/wiki/Charles_Darwin"
+    },
+    {
+     "date": "1871",
+     "event": "The Descent of Man",
+     "source": "https://en.wikipedia.org/wiki/Charles_Darwin"
+    },
+    {
+     "date": "1882-04-19",
+     "event": "Death about 16:00, Downe",
+     "source": "https://www.astro.com/astro-databank/Darwin,_Charles"
+    }
+   ]
+  },
+  {
+   "id": "j-robert-oppenheimer",
+   "name": "J. Robert Oppenheimer",
+   "category": "scientist",
+   "date": "1904-04-22",
+   "time": "08:15",
+   "timeBasis": "zone",
+   "place": "New York City, USA",
+   "lat": 40.7167,
+   "lon": -74,
+   "utcOffset": -5,
+   "tzName": "America/New_York",
+   "rodden": "DD",
+   "trust": "unsafe",
+   "source": "https://www.astro.com/astro-databank/Oppenheimer,_J._Robert (Church of Light/Ibarra 8:15; Ebertin 12:00 PM or 8:00 PM; old file 7:45 PM; DISPUTED)",
+   "events": [
+    {
+     "date": "1925",
+     "event": "Harvard bachelor's degree",
+     "source": "https://www.astro.com/astro-databank/Oppenheimer,_J._Robert"
+    },
+    {
+     "date": "1927-03",
+     "event": "PhD, Gottingen",
+     "source": "https://www.astro.com/astro-databank/Oppenheimer,_J._Robert"
+    },
+    {
+     "date": "1940-11-01",
+     "event": "Marries Kitty Puening",
+     "source": "https://www.astro.com/astro-databank/Oppenheimer,_J._Robert"
+    },
+    {
+     "date": "1945-07-16",
+     "event": "Trinity atomic test",
+     "source": "https://www.astro.com/astro-databank/Oppenheimer,_J._Robert"
+    },
+    {
+     "date": "1954",
+     "event": "Security clearance revoked (fall)",
+     "source": "https://www.astro.com/astro-databank/Oppenheimer,_J._Robert"
+    },
+    {
+     "date": "1963",
+     "event": "Enrico Fermi Award",
+     "source": "https://www.astro.com/astro-databank/Oppenheimer,_J._Robert"
+    },
+    {
+     "date": "1967-02-18",
+     "event": "Death, Princeton",
+     "source": "https://www.astro.com/astro-databank/Oppenheimer,_J._Robert"
+    }
+   ]
+  },
+  {
+   "id": "stephen-hawking",
+   "name": "Stephen Hawking",
+   "category": "scientist",
+   "date": "1942-01-08",
+   "time": "",
+   "timeBasis": "zone",
+   "place": "Oxford, England",
+   "lat": 51.7667,
+   "lon": -1.25,
+   "utcOffset": 1,
+   "tzName": "Europe/London",
+   "rodden": "X",
+   "trust": "untimed",
+   "source": "https://www.astro.com/astro-databank/Hawking,_Stephen (time unknown; rectifications only: Tyl 10:00 BST, Starkman 13:48:04, de Jabrun 03:00)",
+   "events": [
+    {
+     "date": "1963",
+     "event": "ALS diagnosis",
+     "source": "https://www.astro.com/astro-databank/Hawking,_Stephen"
+    },
+    {
+     "date": "1965-07-14",
+     "event": "Marries Jane Wilde",
+     "source": "https://www.astro.com/astro-databank/Hawking,_Stephen"
+    },
+    {
+     "date": "1977",
+     "event": "Holds chair at Cambridge",
+     "source": "https://www.astro.com/astro-databank/Hawking,_Stephen"
+    },
+    {
+     "date": "1988",
+     "event": "A Brief History of Time published",
+     "source": "https://www.astro.com/astro-databank/Hawking,_Stephen"
+    },
+    {
+     "date": "1995-09-15",
+     "event": "Marries Elaine Mason",
+     "source": "https://www.astro.com/astro-databank/Hawking,_Stephen"
+    },
+    {
+     "date": "2004-07-21",
+     "event": "Announces revised black-hole information theory",
+     "source": "https://www.astro.com/astro-databank/Hawking,_Stephen"
+    },
+    {
+     "date": "2018-03-14",
+     "event": "Death, Cambridge",
+     "source": "https://www.astro.com/astro-databank/Hawking,_Stephen"
+    }
+   ]
+  },
+  {
+   "id": "richard-feynman",
+   "name": "Richard Feynman",
+   "category": "scientist",
+   "date": "1918-05-11",
+   "time": "",
+   "timeBasis": "zone",
+   "place": "New York City, USA",
+   "lat": 40.7167,
+   "lon": -74,
+   "utcOffset": -4,
+   "tzName": "America/New_York",
+   "rodden": "X",
+   "trust": "untimed",
+   "source": "https://www.astro.com/astro-databank/Feynman,_Richard (birth time unknown; Starkman rectified 11:23:56)",
+   "events": [
+    {
+     "date": "1965-12-10",
+     "event": "Nobel Prize in Physics",
+     "source": "https://www.astro.com/astro-databank/Feynman,_Richard"
+    },
+    {
+     "date": "1988-02-15",
+     "event": "Death",
+     "source": "https://www.astro.com/astro-databank/Feynman,_Richard"
+    }
+   ]
+  },
+  {
+   "id": "subrahmanyan-chandrasekhar",
+   "name": "Subrahmanyan Chandrasekhar",
+   "category": "scientist",
+   "date": "1910-10-19",
+   "time": "",
+   "timeBasis": "zone",
+   "place": "Lahore, Pakistan (British India)",
+   "lat": 31.5833,
+   "lon": 74.3,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Karachi",
+   "rodden": "X",
+   "trust": "untimed",
+   "source": "https://www.astro.com/astro-databank/Chandrasekhar,_Subrahmanyan (birth time unknown; Starkman rectified 20:02:56 IST)",
+   "events": [
+    {
+     "date": "1936-09-11",
+     "event": "Marriage",
+     "source": "https://www.astro.com/astro-databank/Chandrasekhar,_Subrahmanyan"
+    },
+    {
+     "date": "1937",
+     "event": "Joins University of Chicago faculty",
+     "source": "https://www.astro.com/astro-databank/Chandrasekhar,_Subrahmanyan"
+    },
+    {
+     "date": "1983-12-08",
+     "event": "Nobel Prize in Physics (date as given by ADB)",
+     "source": "https://www.astro.com/astro-databank/Chandrasekhar,_Subrahmanyan"
+    },
+    {
+     "date": "1995-08-21",
+     "event": "Death, Chicago",
+     "source": "https://www.astro.com/astro-databank/Chandrasekhar,_Subrahmanyan"
+    }
+   ]
+  },
+  {
+   "id": "franklin-d-roosevelt",
+   "name": "Franklin D. Roosevelt",
+   "category": "politician",
+   "date": "1882-01-30",
+   "time": "20:45",
+   "timeBasis": "LMT",
+   "place": "Hyde Park (Dutchess County), New York, USA",
+   "lat": 41.7833,
+   "lon": -73.9333,
+   "utcOffset": -4.9289,
+   "tzName": "America/New_York",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (Quoted BC/BR; collector Rodden) https://www.astro.com/astro-databank/Roosevelt,_Franklin_D.",
+   "events": [
+    {
+     "date": "1905-03-17",
+     "event": "Marriage to Eleanor Roosevelt, New York City",
+     "source": "https://www.astro.com/astro-databank/Roosevelt,_Franklin_D."
+    },
+    {
+     "date": "1910-11-08",
+     "event": "Elected to New York State Senate",
+     "source": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt"
+    },
+    {
+     "date": "1921-08-10",
+     "event": "Onset of paralytic illness (diagnosed as polio) at Campobello",
+     "source": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt"
+    },
+    {
+     "date": "1932-11-08",
+     "event": "Elected U.S. President",
+     "source": "https://www.astro.com/astro-databank/Roosevelt,_Franklin_D."
+    },
+    {
+     "date": "1933-03-04",
+     "event": "Inaugurated as 32nd U.S. President",
+     "source": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt"
+    },
+    {
+     "date": "1940-11-05",
+     "event": "Elected to an unprecedented third term",
+     "source": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt"
+    },
+    {
+     "date": "1945-04-12",
+     "event": "Died in office, Warm Springs, Georgia",
+     "source": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt"
+    }
+   ]
+  },
+  {
+   "id": "barack-obama",
+   "name": "Barack Obama",
+   "category": "politician",
+   "date": "1961-08-04",
+   "time": "19:24",
+   "timeBasis": "zone",
+   "place": "Honolulu, Hawaii, USA",
+   "lat": 21.3,
+   "lon": -157.8667,
+   "utcOffset": -10,
+   "tzName": "Pacific/Honolulu",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (BC/BR in hand; collector Taglilatelo) https://www.astro.com/astro-databank/Obama,_Barack",
+   "events": [
+    {
+     "date": "1992-10-03",
+     "event": "Marriage to Michelle Robinson",
+     "source": "https://en.wikipedia.org/wiki/Barack_Obama"
+    },
+    {
+     "date": "1996-11-05",
+     "event": "Elected to Illinois State Senate",
+     "source": "https://en.wikipedia.org/wiki/Barack_Obama"
+    },
+    {
+     "date": "2000-03-21",
+     "event": "Lost Democratic primary for U.S. House (IL-1) to Bobby Rush",
+     "source": "https://en.wikipedia.org/wiki/Barack_Obama"
+    },
+    {
+     "date": "2004-07-27",
+     "event": "Keynote address at Democratic National Convention (national prominence)",
+     "source": "https://en.wikipedia.org/wiki/Barack_Obama"
+    },
+    {
+     "date": "2004-11-02",
+     "event": "Elected U.S. Senator from Illinois",
+     "source": "https://en.wikipedia.org/wiki/Barack_Obama"
+    },
+    {
+     "date": "2008-11-04",
+     "event": "Elected U.S. President",
+     "source": "https://en.wikipedia.org/wiki/Barack_Obama"
+    },
+    {
+     "date": "2009-01-20",
+     "event": "Inaugurated as 44th U.S. President",
+     "source": "https://en.wikipedia.org/wiki/Barack_Obama"
+    },
+    {
+     "date": "2012-11-06",
+     "event": "Re-elected U.S. President",
+     "source": "https://en.wikipedia.org/wiki/Barack_Obama"
+    }
+   ]
+  },
+  {
+   "id": "charles-de-gaulle",
+   "name": "Charles de Gaulle",
+   "category": "politician",
+   "date": "1890-11-22",
+   "time": "04:00",
+   "timeBasis": "LMT",
+   "place": "Lille, France",
+   "lat": 50.6333,
+   "lon": 3.0667,
+   "utcOffset": 0.2044,
+   "tzName": "Europe/Paris",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (BC/BR in hand; collector Gauquelin) https://www.astro.com/astro-databank/De_Gaulle,_Charles",
+   "events": [
+    {
+     "date": "1909-10-01",
+     "event": "Entered Saint-Cyr military academy (1909; day approximate - year only per ADB)",
+     "source": "https://www.astro.com/astro-databank/De_Gaulle,_Charles"
+    },
+    {
+     "date": "1916-03-02",
+     "event": "Wounded and captured at Verdun; prisoner of war until 1918",
+     "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    {
+     "date": "1921-04-07",
+     "event": "Marriage to Yvonne Vendroux",
+     "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    {
+     "date": "1940-06-18",
+     "event": "Appeal of 18 June broadcast from London; leader of Free France in exile",
+     "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    {
+     "date": "1946-01-20",
+     "event": "Resigned as head of the Provisional Government",
+     "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    {
+     "date": "1958-06-01",
+     "event": "Returned to power as Prime Minister (comeback)",
+     "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    {
+     "date": "1959-01-08",
+     "event": "Took office as first President of the Fifth Republic",
+     "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    {
+     "date": "1969-04-28",
+     "event": "Resigned after losing the 27 April referendum",
+     "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    }
+   ]
+  },
+  {
+   "id": "rajiv-gandhi",
+   "name": "Rajiv Gandhi",
+   "category": "politician",
+   "date": "1944-08-20",
+   "time": "06:34",
+   "timeBasis": "LMT",
+   "place": "Bombay (Mumbai), India",
+   "lat": 18.9667,
+   "lon": 72.8333,
+   "utcOffset": 4.8556,
+   "tzName": "Asia/Kolkata",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (BC/BR in hand; collector Clifford) https://www.astro.com/astro-databank/Gandhi,_Rajiv",
+   "alternatives": [
+    {
+     "time": "08:11:13",
+     "timeBasis": "zone",
+     "utcOffset": 6.5,
+     "note": "Same birth record: 'NST' (Indian war time, UTC+6:30), equivalent to ~06:32:33 Bombay LMT"
+    }
+   ],
+   "events": [
+    {
+     "date": "1965-01-01",
+     "event": "Met Sonia Maino at Cambridge (January 1965; day not recorded)",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Rajiv"
+    },
+    {
+     "date": "1968-02-25",
+     "event": "Marriage to Sonia Maino",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Rajiv"
+    },
+    {
+     "date": "1980-06-23",
+     "event": "Brother Sanjay killed in plane crash; Rajiv drawn into politics",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Rajiv"
+    },
+    {
+     "date": "1984-10-31",
+     "event": "Sworn in as Prime Minister after mother's assassination",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Rajiv"
+    },
+    {
+     "date": "1987-04-16",
+     "event": "Bofors arms-deal kickback allegations broadcast by Swedish Radio",
+     "source": "https://en.wikipedia.org/wiki/Bofors_scandal"
+    },
+    {
+     "date": "1989-12-02",
+     "event": "Left office after Congress lost the 1989 general election (V. P. Singh sworn in)",
+     "source": "https://en.wikipedia.org/wiki/Rajiv_Gandhi"
+    },
+    {
+     "date": "1991-05-21",
+     "event": "Assassinated at Sriperumbudur, 10:20 PM",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Rajiv"
+    }
+   ]
+  },
+  {
+   "id": "winston-churchill",
+   "name": "Winston Churchill",
+   "category": "politician",
+   "date": "1874-11-30",
+   "time": "01:30",
+   "timeBasis": "zone",
+   "place": "Woodstock (Blenheim Palace), England",
+   "lat": 51.8667,
+   "lon": -1.35,
+   "utcOffset": 0,
+   "tzName": "Europe/London",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank (From memory; collector Rodden) https://www.astro.com/astro-databank/Churchill,_Winston",
+   "events": [
+    {
+     "date": "1899-11-15",
+     "event": "Captured by Boers in South Africa; escaped 12 Dec 1899 (fame)",
+     "source": "https://en.wikipedia.org/wiki/Winston_Churchill"
+    },
+    {
+     "date": "1900-10-01",
+     "event": "Elected MP for Oldham",
+     "source": "https://en.wikipedia.org/wiki/Winston_Churchill"
+    },
+    {
+     "date": "1908-09-12",
+     "event": "Marriage to Clementine Hozier",
+     "source": "https://en.wikipedia.org/wiki/Winston_Churchill"
+    },
+    {
+     "date": "1915-05-25",
+     "event": "Removed as First Lord of the Admiralty after Dardanelles failure (late May 1915)",
+     "source": "https://en.wikipedia.org/wiki/Winston_Churchill"
+    },
+    {
+     "date": "1940-05-10",
+     "event": "Became Prime Minister",
+     "source": "https://en.wikipedia.org/wiki/Winston_Churchill"
+    },
+    {
+     "date": "1945-07-26",
+     "event": "Lost general election; left office",
+     "source": "https://en.wikipedia.org/wiki/Winston_Churchill"
+    },
+    {
+     "date": "1951-10-26",
+     "event": "Returned as Prime Minister (comeback)",
+     "source": "https://en.wikipedia.org/wiki/Winston_Churchill"
+    },
+    {
+     "date": "1955-04-05",
+     "event": "Resigned as Prime Minister",
+     "source": "https://www.astro.com/astro-databank/Churchill,_Winston"
+    }
+   ]
+  },
+  {
+   "id": "john-f-kennedy",
+   "name": "John F. Kennedy",
+   "category": "politician",
+   "date": "1917-05-29",
+   "time": "15:00",
+   "timeBasis": "zone",
+   "place": "Brookline, Massachusetts, USA",
+   "lat": 42.3333,
+   "lon": -71.1167,
+   "utcOffset": -5,
+   "tzName": "America/New_York",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank (From memory; collector Rodden) https://www.astro.com/astro-databank/Kennedy,_John_F.",
+   "events": [
+    {
+     "date": "1943-08-02",
+     "event": "PT-109 sunk in the Pacific; rescue of crew (war hero)",
+     "source": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+    },
+    {
+     "date": "1946-11-05",
+     "event": "Elected to U.S. House of Representatives",
+     "source": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+    },
+    {
+     "date": "1952-11-04",
+     "event": "Elected U.S. Senator from Massachusetts",
+     "source": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+    },
+    {
+     "date": "1953-09-12",
+     "event": "Marriage to Jacqueline Bouvier",
+     "source": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+    },
+    {
+     "date": "1960-11-08",
+     "event": "Elected U.S. President",
+     "source": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+    },
+    {
+     "date": "1961-01-20",
+     "event": "Inaugurated as 35th U.S. President",
+     "source": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+    },
+    {
+     "date": "1961-04-17",
+     "event": "Bay of Pigs invasion fails",
+     "source": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+    },
+    {
+     "date": "1963-11-22",
+     "event": "Assassinated in Dallas, Texas",
+     "source": "https://en.wikipedia.org/wiki/John_F._Kennedy"
+    }
+   ]
+  },
+  {
+   "id": "margaret-thatcher",
+   "name": "Margaret Thatcher",
+   "category": "politician",
+   "date": "1925-10-13",
+   "time": "09:00",
+   "timeBasis": "zone",
+   "place": "Grantham, England",
+   "lat": 52.9167,
+   "lon": -0.65,
+   "utcOffset": 0,
+   "tzName": "Europe/London",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank (From memory; collector Rodden) https://www.astro.com/astro-databank/Thatcher,_Margaret",
+   "events": [
+    {
+     "date": "1951-12-13",
+     "event": "Marriage to Denis Thatcher",
+     "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    {
+     "date": "1959-10-08",
+     "event": "Elected MP for Finchley",
+     "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    {
+     "date": "1975-02-11",
+     "event": "Elected Leader of the Conservative Party",
+     "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    {
+     "date": "1979-05-04",
+     "event": "Became Prime Minister",
+     "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    {
+     "date": "1982-04-02",
+     "event": "Argentine invasion of the Falklands; war won by 14 June 1982",
+     "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    {
+     "date": "1990-11-22",
+     "event": "Announced resignation after leadership challenge",
+     "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    {
+     "date": "1990-11-28",
+     "event": "Left office as Prime Minister",
+     "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    }
+   ]
+  },
+  {
+   "id": "jawaharlal-nehru",
+   "name": "Jawaharlal Nehru",
+   "category": "politician",
+   "date": "1889-11-14",
+   "time": "23:30",
+   "timeBasis": "zone",
+   "place": "Allahabad (Prayagraj), India",
+   "lat": 25.45,
+   "lon": 81.85,
+   "utcOffset": 5.3528,
+   "tzName": "Asia/Kolkata",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank (From memory; collector Rodden; Madras time per secretary's letter quoted by Raman) https://www.astro.com/astro-databank/Nehru,_Jawaharlal",
+   "alternatives": [
+    {
+     "time": "23:36",
+     "timeBasis": "LMT",
+     "utcOffset": 5.4567,
+     "note": "Same moment expressed as Allahabad LMT per ADB source notes"
+    }
+   ],
+   "events": [
+    {
+     "date": "1907-10-01",
+     "event": "Entered Trinity College, Cambridge (1907; day approximate)",
+     "source": "https://www.astro.com/astro-databank/Nehru,_Jawaharlal"
+    },
+    {
+     "date": "1916-02-08",
+     "event": "Marriage to Kamala Kaul",
+     "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    {
+     "date": "1921-12-06",
+     "event": "First imprisonment by the British (Dec 1921); jailed nine times, ~10 years total",
+     "source": "https://www.astro.com/astro-databank/Nehru,_Jawaharlal"
+    },
+    {
+     "date": "1929-12-01",
+     "event": "President of Indian National Congress (Lahore session, Dec 1929)",
+     "source": "https://www.astro.com/astro-databank/Nehru,_Jawaharlal"
+    },
+    {
+     "date": "1936-02-28",
+     "event": "Death of wife Kamala",
+     "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    {
+     "date": "1947-08-15",
+     "event": "Became first Prime Minister of independent India",
+     "source": "https://www.astro.com/astro-databank/Nehru,_Jawaharlal"
+    },
+    {
+     "date": "1962-10-20",
+     "event": "Sino-Indian war begins; major political setback",
+     "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    {
+     "date": "1964-05-27",
+     "event": "Died in office, New Delhi (ADB gives 1:44 PM in bio, 01:44 AM in event list)",
+     "source": "https://www.astro.com/astro-databank/Nehru,_Jawaharlal"
+    }
+   ]
+  },
+  {
+   "id": "indira-gandhi",
+   "name": "Indira Gandhi",
+   "category": "politician",
+   "date": "1917-11-19",
+   "time": "23:11",
+   "timeBasis": "zone",
+   "place": "Allahabad (Prayagraj), India",
+   "lat": 25.45,
+   "lon": 81.85,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank (From memory; collector Jansky; private secretary: 41 ghatis 52 phals 23 viphas = 23:11:14 IST) https://www.astro.com/astro-databank/Gandhi,_Indira",
+   "alternatives": [
+    {
+     "time": "23:39",
+     "timeBasis": "zone",
+     "utcOffset": 5.5,
+     "note": "Zip Dobyns / Raman (Indian Astrology magazine)"
+    },
+    {
+     "time": "15:40",
+     "timeBasis": "zone",
+     "utcOffset": 5.5,
+     "note": "Cahiers Astrologiques 122, p.131"
+    },
+    {
+     "time": "about 23:00",
+     "note": "Katherine Frank biography, 'around 11 PM' (approximate)"
+    }
+   ],
+   "events": [
+    {
+     "date": "1942-03-26",
+     "event": "Marriage to Feroze Gandhi; both later imprisoned ~13 months",
+     "source": "https://en.wikipedia.org/wiki/Indira_Gandhi"
+    },
+    {
+     "date": "1960-09-08",
+     "event": "Death of husband Feroze",
+     "source": "https://en.wikipedia.org/wiki/Indira_Gandhi"
+    },
+    {
+     "date": "1966-01-24",
+     "event": "Sworn in as Prime Minister",
+     "source": "https://en.wikipedia.org/wiki/Indira_Gandhi"
+    },
+    {
+     "date": "1975-06-12",
+     "event": "Allahabad High Court voids her 1971 election",
+     "source": "https://en.wikipedia.org/wiki/The_Emergency_(India)"
+    },
+    {
+     "date": "1975-06-25",
+     "event": "National Emergency proclaimed",
+     "source": "https://en.wikipedia.org/wiki/The_Emergency_(India)"
+    },
+    {
+     "date": "1977-03-24",
+     "event": "Left office after election defeat (Morarji Desai sworn in)",
+     "source": "https://en.wikipedia.org/wiki/Indira_Gandhi"
+    },
+    {
+     "date": "1980-01-14",
+     "event": "Returned as Prime Minister (comeback)",
+     "source": "https://en.wikipedia.org/wiki/Indira_Gandhi"
+    },
+    {
+     "date": "1984-10-31",
+     "event": "Assassinated in New Delhi",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Indira"
+    }
+   ]
+  },
+  {
+   "id": "mahatma-mohandas-k-gandhi",
+   "name": "Mahatma (Mohandas K.) Gandhi",
+   "category": "politician",
+   "date": "1869-10-02",
+   "time": "07:08:12",
+   "timeBasis": "LMT",
+   "place": "Porbandar, Gujarat, India",
+   "lat": 21.6333,
+   "lon": 69.6,
+   "utcOffset": 4.64,
+   "tzName": "Asia/Kolkata",
+   "rodden": "C",
+   "trust": "unsafe",
+   "source": "Astro-Databank (Rectified from approx. time; collector Rodden) https://www.astro.com/astro-databank/Gandhi,_Mohandas - FLAG: rectified, not recorded",
+   "alternatives": [
+    {
+     "time": "07:02:27",
+     "timeBasis": "LMT",
+     "note": "Starkman rectification (ADB)"
+    },
+    {
+     "time": "07:45",
+     "timeBasis": "LMT",
+     "note": "Reportedly B. V. Raman, Notable Horoscopes no. 41, unsourced (PanchangBodh)"
+    },
+    {
+     "time": "07:12",
+     "timeBasis": "LMT",
+     "note": "Widely circulated in Indian sites; unsourced"
+    },
+    {
+     "time": "07:33",
+     "timeBasis": "LMT",
+     "note": "Circulating; unsourced"
+    }
+   ],
+   "events": [
+    {
+     "date": "1888-09-04",
+     "event": "Sailed to England to study law",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Mohandas"
+    },
+    {
+     "date": "1891-06-10",
+     "event": "Passed law examinations; enrolled in High Court 11 June 1891",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Mohandas"
+    },
+    {
+     "date": "1893-06-07",
+     "event": "Ejected from first-class train compartment at Pietermaritzburg, South Africa",
+     "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi"
+    },
+    {
+     "date": "1913-11-11",
+     "event": "Sentenced to nine months' hard labour after Natal march",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Mohandas"
+    },
+    {
+     "date": "1915-01-09",
+     "event": "Returned permanently to India",
+     "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi"
+    },
+    {
+     "date": "1922-03-18",
+     "event": "Sentenced to six years' imprisonment for sedition (arrested 10 March 1922)",
+     "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi"
+    },
+    {
+     "date": "1930-03-12",
+     "event": "Began Salt March to Dandi",
+     "source": "https://en.wikipedia.org/wiki/Mahatma_Gandhi"
+    },
+    {
+     "date": "1948-01-30",
+     "event": "Assassinated in Delhi, 5:12 PM",
+     "source": "https://www.astro.com/astro-databank/Gandhi,_Mohandas"
+    }
+   ]
+  },
+  {
+   "id": "atal-bihari-vajpayee",
+   "name": "Atal Bihari Vajpayee",
+   "category": "politician",
+   "date": "1924-12-25",
+   "time": "04:00",
+   "timeBasis": "zone",
+   "place": "Gwalior, Madhya Pradesh, India",
+   "lat": 26.2167,
+   "lon": 78.1667,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "C",
+   "trust": "unsafe",
+   "source": "Astro-Databank (Accuracy in question; collector Astrodienst) https://www.astro.com/astro-databank/Vajpayee,_Atal_Bihari - FLAG: 04:00 is ADB's speculative mid-range placeholder, not a recorded time",
+   "alternatives": [
+    {
+     "time": "02:30",
+     "note": "Neeraj & Prabhakar, Astrology: The Third Eye of the Vedas (2006), unsourced"
+    },
+    {
+     "time": "02:45",
+     "note": "The Astrological Magazine vol. 93 (2004), unsourced"
+    },
+    {
+     "time": "05:45",
+     "note": "AstroSage citing Times Select Horoscopes, unsourced"
+    }
+   ],
+   "events": [
+    {
+     "date": "1957-01-01",
+     "event": "First elected to Lok Sabha (Balrampur), 1957 general election (day approximate)",
+     "source": "https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee"
+    },
+    {
+     "date": "1977-03-26",
+     "event": "Minister of External Affairs in Morarji Desai government (March 1977)",
+     "source": "https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee"
+    },
+    {
+     "date": "1980-04-06",
+     "event": "Founding president of the Bharatiya Janata Party",
+     "source": "https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee"
+    },
+    {
+     "date": "1996-05-16",
+     "event": "Sworn in as Prime Minister; government lasted 13 days",
+     "source": "https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee"
+    },
+    {
+     "date": "1998-03-19",
+     "event": "Sworn in as Prime Minister for second time",
+     "source": "https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee"
+    },
+    {
+     "date": "1999-04-17",
+     "event": "Government lost confidence vote by one vote",
+     "source": "https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee"
+    },
+    {
+     "date": "1999-10-13",
+     "event": "Sworn in for third term (full five-year term)",
+     "source": "https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee"
+    },
+    {
+     "date": "2004-05-22",
+     "event": "Left office after NDA defeat in 2004 election",
+     "source": "https://en.wikipedia.org/wiki/Atal_Bihari_Vajpayee"
+    }
+   ]
+  },
+  {
+   "id": "narendra-modi",
+   "name": "Narendra Modi",
+   "category": "politician",
+   "date": "1950-09-17",
+   "time": "11:00",
+   "timeBasis": "zone",
+   "place": "Vadnagar, Gujarat, India",
+   "lat": 23.7833,
+   "lon": 72.6333,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "DD",
+   "trust": "unsafe",
+   "source": "Astro-Databank (Conflicting/unverified; collector astrosage; 11:00 from Lagna Phal (Garg)) https://www.astro.com/astro-databank/Modi,_Narendra - FLAG: disputed",
+   "alternatives": [
+    {
+     "time": "12:09",
+     "note": "K. N. Rao, source unknown (ADB alternative chart)"
+    },
+    {
+     "time": "09:35",
+     "note": "Attributed to elder brother Amrit Modi via Dr Chandramouli Upadhyaya (BHU), 2014; reported by Ashish Seth"
+    }
+   ],
+   "events": [
+    {
+     "date": "2001-10-07",
+     "event": "Sworn in as Chief Minister of Gujarat",
+     "source": "https://en.wikipedia.org/wiki/Narendra_Modi"
+    },
+    {
+     "date": "2002-02-27",
+     "event": "Godhra train fire, followed by 2002 Gujarat riots (major controversy)",
+     "source": "https://en.wikipedia.org/wiki/Narendra_Modi"
+    },
+    {
+     "date": "2013-09-13",
+     "event": "Named BJP prime-ministerial candidate",
+     "source": "https://en.wikipedia.org/wiki/Narendra_Modi"
+    },
+    {
+     "date": "2014-05-26",
+     "event": "Sworn in as Prime Minister",
+     "source": "https://en.wikipedia.org/wiki/Narendra_Modi"
+    },
+    {
+     "date": "2019-05-30",
+     "event": "Sworn in for second term",
+     "source": "https://en.wikipedia.org/wiki/Narendra_Modi"
+    },
+    {
+     "date": "2024-06-09",
+     "event": "Sworn in for third term (BJP short of single-party majority)",
+     "source": "https://en.wikipedia.org/wiki/Narendra_Modi"
+    }
+   ]
+  },
+  {
+   "id": "richard-nixon",
+   "name": "Richard Nixon",
+   "category": "rose-fall",
+   "date": "1913-01-09",
+   "time": "21:35",
+   "timeBasis": "zone",
+   "place": "Yorba Linda, California, USA",
+   "lat": 33.8833,
+   "lon": -117.8167,
+   "utcOffset": -8,
+   "tzName": "America/Los_Angeles",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (Quoted BC/BR; collector Rodden) https://www.astro.com/astro-databank/Nixon,_Richard",
+   "events": [
+    {
+     "date": "1934-06-09",
+     "event": "Graduated Whittier College",
+     "source": "https://www.astro.com/astro-databank/Nixon,_Richard"
+    },
+    {
+     "date": "1940-06-21",
+     "event": "Marriage to Pat Ryan, Riverside, CA",
+     "source": "https://www.astro.com/astro-databank/Nixon,_Richard"
+    },
+    {
+     "date": "1952-09-23",
+     "event": "'Checkers' speech over slush-fund allegations",
+     "source": "https://www.astro.com/astro-databank/Nixon,_Richard"
+    },
+    {
+     "date": "1952-11-04",
+     "event": "Elected Vice President",
+     "source": "https://www.astro.com/astro-databank/Nixon,_Richard"
+    },
+    {
+     "date": "1960-11-08",
+     "event": "Narrowly lost presidential election to Kennedy",
+     "source": "https://www.astro.com/astro-databank/Nixon,_Richard"
+    },
+    {
+     "date": "1968-11-05",
+     "event": "Elected President (comeback)",
+     "source": "https://www.astro.com/astro-databank/Nixon,_Richard"
+    },
+    {
+     "date": "1972-06-17",
+     "event": "Watergate break-in (night of 17 June)",
+     "source": "https://www.astro.com/astro-databank/Nixon,_Richard"
+    },
+    {
+     "date": "1974-08-09",
+     "event": "Resigned the presidency",
+     "source": "https://www.astro.com/astro-databank/Nixon,_Richard"
+    }
+   ]
+  },
+  {
+   "id": "adolf-hitler",
+   "name": "Adolf Hitler",
+   "category": "rose-fall",
+   "date": "1889-04-20",
+   "time": "18:30",
+   "timeBasis": "LMT",
+   "place": "Braunau am Inn, Austria",
+   "lat": 48.25,
+   "lon": 13.0667,
+   "utcOffset": 0.8711,
+   "tzName": "Europe/Vienna",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (BC/BR in hand; collector Scholfield) https://www.astro.com/astro-databank/Hitler,_Adolf - historical case study only",
+   "events": [
+    {
+     "date": "1923-11-09",
+     "event": "Failed Beer Hall Putsch in Munich (8-9 Nov)",
+     "source": "https://en.wikipedia.org/wiki/Adolf_Hitler"
+    },
+    {
+     "date": "1924-04-01",
+     "event": "Sentenced to five years' imprisonment; released 20 Dec 1924",
+     "source": "https://en.wikipedia.org/wiki/Adolf_Hitler"
+    },
+    {
+     "date": "1933-01-30",
+     "event": "Appointed Chancellor of Germany",
+     "source": "https://en.wikipedia.org/wiki/Adolf_Hitler"
+    },
+    {
+     "date": "1934-08-02",
+     "event": "Became head of state (Fuehrer) on Hindenburg's death",
+     "source": "https://en.wikipedia.org/wiki/Adolf_Hitler"
+    },
+    {
+     "date": "1939-09-01",
+     "event": "Invasion of Poland; start of World War II in Europe",
+     "source": "https://en.wikipedia.org/wiki/Adolf_Hitler"
+    },
+    {
+     "date": "1945-04-29",
+     "event": "Marriage to Eva Braun in Berlin bunker",
+     "source": "https://en.wikipedia.org/wiki/Adolf_Hitler"
+    },
+    {
+     "date": "1945-04-30",
+     "event": "Died by suicide in Berlin",
+     "source": "https://en.wikipedia.org/wiki/Adolf_Hitler"
+    }
+   ]
+  },
+  {
+   "id": "benito-mussolini",
+   "name": "Benito Mussolini",
+   "category": "rose-fall",
+   "date": "1883-07-29",
+   "time": "14:00",
+   "timeBasis": "zone",
+   "place": "Dovia di Predappio, Italy",
+   "lat": 44.1,
+   "lon": 11.9667,
+   "utcOffset": 0.8322,
+   "tzName": "Europe/Rome",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (BC/BR in hand; collector Scholfield; ADB zone 'LST m12e29' = Rome mean time) https://www.astro.com/astro-databank/Mussolini,_Benito",
+   "events": [
+    {
+     "date": "1915-12-17",
+     "event": "Civil marriage to Rachele Guidi",
+     "source": "https://en.wikipedia.org/wiki/Benito_Mussolini"
+    },
+    {
+     "date": "1919-03-23",
+     "event": "Founded the Fasci Italiani di Combattimento in Milan",
+     "source": "https://en.wikipedia.org/wiki/Benito_Mussolini"
+    },
+    {
+     "date": "1922-10-31",
+     "event": "Sworn in as Prime Minister after the March on Rome",
+     "source": "https://en.wikipedia.org/wiki/Benito_Mussolini"
+    },
+    {
+     "date": "1925-01-03",
+     "event": "Speech to Chamber marking the start of open dictatorship",
+     "source": "https://en.wikipedia.org/wiki/Benito_Mussolini"
+    },
+    {
+     "date": "1940-06-10",
+     "event": "Declared war on France and Britain",
+     "source": "https://en.wikipedia.org/wiki/Benito_Mussolini"
+    },
+    {
+     "date": "1943-07-25",
+     "event": "Deposed by Grand Council and King; arrested",
+     "source": "https://en.wikipedia.org/wiki/Benito_Mussolini"
+    },
+    {
+     "date": "1943-09-12",
+     "event": "Freed by German commandos at Gran Sasso",
+     "source": "https://en.wikipedia.org/wiki/Benito_Mussolini"
+    },
+    {
+     "date": "1945-04-28",
+     "event": "Executed by Italian partisans at Giulino di Mezzegra",
+     "source": "https://en.wikipedia.org/wiki/Benito_Mussolini"
+    }
+   ]
+  },
+  {
+   "id": "silvio-berlusconi",
+   "name": "Silvio Berlusconi",
+   "category": "rose-fall",
+   "date": "1936-09-29",
+   "time": "06:30",
+   "timeBasis": "zone",
+   "place": "Milan, Italy",
+   "lat": 45.4667,
+   "lon": 9.2,
+   "utcOffset": 1,
+   "tzName": "Europe/Rome",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (Quoted BC/BR; collector Bordoni) https://www.astro.com/astro-databank/Berlusconi,_Silvio",
+   "alternatives": [
+    {
+     "time": "05:40",
+     "timeBasis": "zone",
+     "utcOffset": 1,
+     "note": "From Berlusconi himself (ADB alternative)"
+    }
+   ],
+   "events": [
+    {
+     "date": "1994-01-26",
+     "event": "Announced entry into politics with Forza Italia",
+     "source": "https://en.wikipedia.org/wiki/Silvio_Berlusconi"
+    },
+    {
+     "date": "1994-05-10",
+     "event": "Sworn in as Prime Minister (first government)",
+     "source": "https://en.wikipedia.org/wiki/Silvio_Berlusconi"
+    },
+    {
+     "date": "1994-12-22",
+     "event": "Resigned as Prime Minister after coalition collapse",
+     "source": "https://en.wikipedia.org/wiki/Silvio_Berlusconi"
+    },
+    {
+     "date": "2001-06-11",
+     "event": "Returned as Prime Minister (comeback)",
+     "source": "https://en.wikipedia.org/wiki/Silvio_Berlusconi"
+    },
+    {
+     "date": "2008-05-08",
+     "event": "Sworn in as Prime Minister for third time",
+     "source": "https://en.wikipedia.org/wiki/Silvio_Berlusconi"
+    },
+    {
+     "date": "2011-11-12",
+     "event": "Resigned amid sovereign-debt crisis",
+     "source": "https://en.wikipedia.org/wiki/Silvio_Berlusconi"
+    },
+    {
+     "date": "2013-08-01",
+     "event": "Tax-fraud conviction upheld by Court of Cassation",
+     "source": "https://en.wikipedia.org/wiki/Silvio_Berlusconi"
+    },
+    {
+     "date": "2013-11-27",
+     "event": "Expelled from the Italian Senate",
+     "source": "https://en.wikipedia.org/wiki/Silvio_Berlusconi"
+    }
+   ]
+  },
+  {
+   "id": "bill-clinton",
+   "name": "Bill Clinton",
+   "category": "rose-fall",
+   "date": "1946-08-19",
+   "time": "08:51",
+   "timeBasis": "zone",
+   "place": "Hope, Arkansas, USA",
+   "lat": 33.6667,
+   "lon": -93.5833,
+   "utcOffset": -6,
+   "tzName": "America/Chicago",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank (From memory; collector Ackerman) https://www.astro.com/astro-databank/Clinton,_Bill",
+   "events": [
+    {
+     "date": "1975-10-11",
+     "event": "Marriage to Hillary Rodham",
+     "source": "https://en.wikipedia.org/wiki/Bill_Clinton"
+    },
+    {
+     "date": "1978-11-07",
+     "event": "Elected Governor of Arkansas",
+     "source": "https://en.wikipedia.org/wiki/Bill_Clinton"
+    },
+    {
+     "date": "1980-11-04",
+     "event": "Lost re-election as Governor",
+     "source": "https://en.wikipedia.org/wiki/Bill_Clinton"
+    },
+    {
+     "date": "1982-11-02",
+     "event": "Regained governorship (comeback)",
+     "source": "https://en.wikipedia.org/wiki/Bill_Clinton"
+    },
+    {
+     "date": "1993-01-20",
+     "event": "Sworn in as 42nd U.S. President, 11:59 AM EST",
+     "source": "https://www.astro.com/astro-databank/Clinton,_Bill"
+    },
+    {
+     "date": "1998-08-17",
+     "event": "Grand-jury testimony admitting he 'misled' public on Lewinsky relationship",
+     "source": "https://www.astro.com/astro-databank/Clinton,_Bill"
+    },
+    {
+     "date": "1998-12-19",
+     "event": "Impeached by U.S. House, 1:25 PM EST",
+     "source": "https://www.astro.com/astro-databank/Clinton,_Bill"
+    },
+    {
+     "date": "1999-02-12",
+     "event": "Acquitted by U.S. Senate",
+     "source": "https://www.astro.com/astro-databank/Clinton,_Bill"
+    }
+   ]
+  },
+  {
+   "id": "tiger-woods",
+   "name": "Tiger Woods",
+   "category": "rose-fall",
+   "date": "1975-12-30",
+   "time": "22:50",
+   "timeBasis": "zone",
+   "place": "Long Beach, California, USA",
+   "lat": 33.7667,
+   "lon": -118.1833,
+   "utcOffset": -8,
+   "tzName": "America/Los_Angeles",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (BC/BR in hand; collector Rodden) https://www.astro.com/astro-databank/Woods,_Tiger",
+   "events": [
+    {
+     "date": "1996-08-27",
+     "event": "Turned professional",
+     "source": "https://en.wikipedia.org/wiki/Tiger_Woods"
+    },
+    {
+     "date": "1997-04-13",
+     "event": "Won the Masters by a record margin (score 270)",
+     "source": "https://www.astro.com/astro-databank/Woods,_Tiger"
+    },
+    {
+     "date": "2004-10-05",
+     "event": "Marriage to Elin Nordegren",
+     "source": "https://en.wikipedia.org/wiki/Tiger_Woods"
+    },
+    {
+     "date": "2009-11-27",
+     "event": "Car accident outside home; infidelity scandal follows",
+     "source": "https://en.wikipedia.org/wiki/Tiger_Woods"
+    },
+    {
+     "date": "2009-12-11",
+     "event": "Announced indefinite break from professional golf",
+     "source": "https://en.wikipedia.org/wiki/Tiger_Woods"
+    },
+    {
+     "date": "2010-08-23",
+     "event": "Divorce finalized",
+     "source": "https://en.wikipedia.org/wiki/Tiger_Woods"
+    },
+    {
+     "date": "2017-05-29",
+     "event": "Arrested for DUI in Jupiter, Florida",
+     "source": "https://en.wikipedia.org/wiki/Tiger_Woods"
+    },
+    {
+     "date": "2019-04-14",
+     "event": "Won the Masters (comeback, 15th major)",
+     "source": "https://en.wikipedia.org/wiki/Tiger_Woods"
+    }
+   ]
+  },
+  {
+   "id": "o-j-simpson",
+   "name": "O. J. Simpson",
+   "category": "rose-fall",
+   "date": "1947-07-09",
+   "time": "08:08",
+   "timeBasis": "zone",
+   "place": "San Francisco, California, USA",
+   "lat": 37.7833,
+   "lon": -122.4167,
+   "utcOffset": -8,
+   "tzName": "America/Los_Angeles",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (Quoted BC/BR; collector CAH) https://www.astro.com/astro-databank/Simpson,_O._J.",
+   "events": [
+    {
+     "date": "1968-11-26",
+     "event": "Won the Heisman Trophy (1968)",
+     "source": "https://www.astro.com/astro-databank/Simpson,_O._J."
+    },
+    {
+     "date": "1985-02-02",
+     "event": "Marriage to Nicole Brown",
+     "source": "https://en.wikipedia.org/wiki/O._J._Simpson"
+    },
+    {
+     "date": "1994-06-17",
+     "event": "Arrested after televised Bronco pursuit (murders of 12 June 1994)",
+     "source": "https://en.wikipedia.org/wiki/O._J._Simpson"
+    },
+    {
+     "date": "1995-10-03",
+     "event": "Acquitted of murder in criminal trial",
+     "source": "https://en.wikipedia.org/wiki/O._J._Simpson"
+    },
+    {
+     "date": "1997-02-04",
+     "event": "Found liable in civil wrongful-death suit",
+     "source": "https://en.wikipedia.org/wiki/O._J._Simpson"
+    },
+    {
+     "date": "2008-10-03",
+     "event": "Convicted of armed robbery and kidnapping (Las Vegas, Sept 2007 incident)",
+     "source": "https://en.wikipedia.org/wiki/O._J._Simpson"
+    },
+    {
+     "date": "2017-10-01",
+     "event": "Released from prison on parole",
+     "source": "https://en.wikipedia.org/wiki/O._J._Simpson"
+    },
+    {
+     "date": "2024-04-10",
+     "event": "Died in Las Vegas",
+     "source": "https://en.wikipedia.org/wiki/O._J._Simpson"
+    }
+   ]
+  },
+  {
+   "id": "martha-stewart",
+   "name": "Martha Stewart",
+   "category": "rose-fall",
+   "date": "1941-08-03",
+   "time": "13:33",
+   "timeBasis": "zone",
+   "place": "Jersey City, New Jersey, USA",
+   "lat": 40.7333,
+   "lon": -74.0833,
+   "utcOffset": -4,
+   "tzName": "America/New_York",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (BC/BR in hand; collector Rodden; EDT daylight time) https://www.astro.com/astro-databank/Stewart,_Martha",
+   "events": [
+    {
+     "date": "1961-07-01",
+     "event": "Marriage to Andrew Stewart",
+     "source": "https://en.wikipedia.org/wiki/Martha_Stewart"
+    },
+    {
+     "date": "1999-10-19",
+     "event": "Martha Stewart Living Omnimedia IPO; becomes billionaire on paper",
+     "source": "https://en.wikipedia.org/wiki/Martha_Stewart"
+    },
+    {
+     "date": "2001-12-27",
+     "event": "Sold ImClone shares (basis of later case)",
+     "source": "https://en.wikipedia.org/wiki/Martha_Stewart"
+    },
+    {
+     "date": "2003-06-04",
+     "event": "Indicted; resigned as CEO of MSLO",
+     "source": "https://en.wikipedia.org/wiki/Martha_Stewart"
+    },
+    {
+     "date": "2004-03-05",
+     "event": "Convicted of conspiracy, obstruction and false statements",
+     "source": "https://en.wikipedia.org/wiki/Martha_Stewart"
+    },
+    {
+     "date": "2004-10-08",
+     "event": "Began five-month federal prison term (Alderson, WV)",
+     "source": "https://www.astro.com/astro-databank/Stewart,_Martha"
+    },
+    {
+     "date": "2005-03-04",
+     "event": "Released from prison; career comeback follows",
+     "source": "https://en.wikipedia.org/wiki/Martha_Stewart"
+    }
+   ]
+  },
+  {
+   "id": "bernie-madoff",
+   "name": "Bernie Madoff",
+   "category": "rose-fall",
+   "date": "1938-04-29",
+   "time": "13:50",
+   "timeBasis": "zone",
+   "place": "New York (Queens), New York, USA",
+   "lat": 40.7167,
+   "lon": -74,
+   "utcOffset": -4,
+   "tzName": "America/New_York",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (BC/BR in hand; collector Treindl; EDT daylight time) https://www.astro.com/astro-databank/Madoff,_Bernie",
+   "events": [
+    {
+     "date": "1959-11-28",
+     "event": "Marriage to Ruth Alpern",
+     "source": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+    },
+    {
+     "date": "1960-01-01",
+     "event": "Founded Bernard L. Madoff Investment Securities (1960; day approximate)",
+     "source": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+    },
+    {
+     "date": "1990-01-01",
+     "event": "Non-executive chairman of NASDAQ (served 1990-1991 terms; day approximate)",
+     "source": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+    },
+    {
+     "date": "2008-12-10",
+     "event": "Confessed Ponzi scheme to his sons",
+     "source": "https://www.astro.com/astro-databank/Madoff,_Bernie"
+    },
+    {
+     "date": "2008-12-11",
+     "event": "Arrested by FBI",
+     "source": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+    },
+    {
+     "date": "2009-03-12",
+     "event": "Pleaded guilty to 11 federal felonies",
+     "source": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+    },
+    {
+     "date": "2009-06-29",
+     "event": "Sentenced to 150 years in prison",
+     "source": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+    },
+    {
+     "date": "2021-04-14",
+     "event": "Died in federal prison",
+     "source": "https://en.wikipedia.org/wiki/Bernie_Madoff"
+    }
+   ]
+  },
+  {
+   "id": "ken-lay",
+   "name": "Ken Lay",
+   "category": "rose-fall",
+   "date": "1942-04-15",
+   "time": "18:00",
+   "timeBasis": "zone",
+   "place": "Tyrone, Missouri, USA",
+   "lat": 37.2,
+   "lon": -91.8833,
+   "utcOffset": -5,
+   "tzName": "America/Chicago",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank (Quoted BC/BR; collector Rodden; Central War Time) https://www.astro.com/astro-databank/Lay,_Ken",
+   "events": [
+    {
+     "date": "1985-07-01",
+     "event": "Enron formed by merger, Lay as chairman/CEO (1985; day approximate)",
+     "source": "https://en.wikipedia.org/wiki/Kenneth_Lay"
+    },
+    {
+     "date": "2001-08-14",
+     "event": "Jeffrey Skilling resigned; Lay resumed CEO role",
+     "source": "https://en.wikipedia.org/wiki/Kenneth_Lay"
+    },
+    {
+     "date": "2001-12-02",
+     "event": "Enron filed for Chapter 11 bankruptcy",
+     "source": "https://www.astro.com/astro-databank/Lay,_Ken"
+    },
+    {
+     "date": "2002-01-23",
+     "event": "Resigned as Enron chairman and CEO",
+     "source": "https://en.wikipedia.org/wiki/Kenneth_Lay"
+    },
+    {
+     "date": "2004-07-08",
+     "event": "Surrendered to FBI after federal indictment (July 2004)",
+     "source": "https://en.wikipedia.org/wiki/Kenneth_Lay"
+    },
+    {
+     "date": "2006-05-25",
+     "event": "Convicted of fraud and conspiracy",
+     "source": "https://en.wikipedia.org/wiki/Kenneth_Lay"
+    },
+    {
+     "date": "2006-07-05",
+     "event": "Died before sentencing (Aspen, Colorado)",
+     "source": "https://en.wikipedia.org/wiki/Kenneth_Lay"
+    }
+   ]
+  },
+  {
+   "id": "elvis-presley",
+   "name": "Elvis Presley",
+   "category": "singer",
+   "date": "1935-01-08",
+   "time": "04:35",
+   "timeBasis": "zone",
+   "place": "Tupelo, Mississippi, USA",
+   "lat": 34.25,
+   "lon": -88.7,
+   "utcOffset": -6,
+   "tzName": "America/Chicago",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: BC in hand from Eugene Moore; doctor's birth log (Dr. Robert Hunt) 4:35 a.m. https://www.astro.com/astro-databank/Presley,_Elvis",
+   "events": [
+    {
+     "date": "1955",
+     "event": "Signed with RCA Records",
+     "source": "https://www.astro.com/astro-databank/Presley,_Elvis"
+    },
+    {
+     "date": "1956",
+     "event": "Film debut",
+     "source": "https://www.astro.com/astro-databank/Presley,_Elvis"
+    },
+    {
+     "date": "1959",
+     "event": "Met Priscilla Beaulieu while stationed in Germany",
+     "source": "https://www.astro.com/astro-databank/Presley,_Elvis"
+    },
+    {
+     "date": "1967-05-01",
+     "event": "Married Priscilla Beaulieu, 09:41 AM, Las Vegas",
+     "source": "https://www.astro.com/astro-databank/Presley,_Elvis"
+    },
+    {
+     "date": "1968-02-01",
+     "event": "Daughter Lisa Marie born",
+     "source": "https://www.astro.com/astro-databank/Presley,_Elvis"
+    },
+    {
+     "date": "1973-10-11",
+     "event": "Divorce from Priscilla",
+     "source": "https://www.astro.com/astro-databank/Presley,_Elvis"
+    },
+    {
+     "date": "1977-08-16",
+     "event": "Died of heart failure, 2:50 PM CDT, Memphis",
+     "source": "https://www.astro.com/astro-databank/Presley,_Elvis"
+    },
+    {
+     "date": "2018",
+     "event": "Presidential Medal of Freedom (posthumous)",
+     "source": "https://www.astro.com/astro-databank/Presley,_Elvis"
+    }
+   ]
+  },
+  {
+   "id": "madonna",
+   "name": "Madonna",
+   "category": "singer",
+   "date": "1958-08-16",
+   "time": "07:05",
+   "timeBasis": "zone",
+   "place": "Bay City, Michigan, USA",
+   "lat": 43.6,
+   "lon": -83.8833,
+   "utcOffset": -5,
+   "tzName": "America/Detroit",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: Quoted BC/BR; Tashi Grady via father and hospital records, 7:05 AM. https://www.astro.com/astro-databank/Madonna",
+   "events": [
+    {
+     "date": "1963-12-01",
+     "event": "Death of mother",
+     "source": "https://www.astro.com/astro-databank/Madonna"
+    },
+    {
+     "date": "1982-10",
+     "event": "Debut single 'Everybody' released",
+     "source": "https://www.astro.com/astro-databank/Madonna"
+    },
+    {
+     "date": "1983-07",
+     "event": "Debut album 'Madonna' released",
+     "source": "https://www.astro.com/astro-databank/Madonna"
+    },
+    {
+     "date": "1985-08-16",
+     "event": "Married Sean Penn",
+     "source": "https://www.astro.com/astro-databank/Madonna"
+    },
+    {
+     "date": "1987-12",
+     "event": "Split from Sean Penn",
+     "source": "https://www.astro.com/astro-databank/Madonna"
+    },
+    {
+     "date": "2000-12-22",
+     "event": "Married Guy Ritchie",
+     "source": "https://www.astro.com/astro-databank/Madonna"
+    },
+    {
+     "date": "2008-10-15",
+     "event": "Announced divorce from Guy Ritchie",
+     "source": "https://www.astro.com/astro-databank/Madonna"
+    },
+    {
+     "date": "2023-06-24",
+     "event": "Hospitalized in ICU (bacterial infection)",
+     "source": "https://www.astro.com/astro-databank/Madonna"
+    }
+   ]
+  },
+  {
+   "id": "bob-dylan",
+   "name": "Bob Dylan",
+   "category": "singer",
+   "date": "1941-05-24",
+   "time": "21:05",
+   "timeBasis": "zone",
+   "place": "Duluth, Minnesota, USA",
+   "lat": 46.7833,
+   "lon": -92.1,
+   "utcOffset": -6,
+   "tzName": "America/Chicago",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: BC in hand from Steinbrecher, obtained by Bob Garner. https://www.astro.com/astro-databank/Dylan,_Bob",
+   "events": [
+    {
+     "date": "1961",
+     "event": "Arrived in New York; song-publishing contract with Witmark & Sons",
+     "source": "https://www.astro.com/astro-databank/Dylan,_Bob"
+    },
+    {
+     "date": "1962-03",
+     "event": "First album released",
+     "source": "https://www.astro.com/astro-databank/Dylan,_Bob"
+    },
+    {
+     "date": "1963",
+     "event": "Commercial breakthrough (summer) via 'Blowin' in the Wind' cover",
+     "source": "https://www.astro.com/astro-databank/Dylan,_Bob"
+    },
+    {
+     "date": "1977",
+     "event": "Divorce after 11-year marriage",
+     "source": "https://www.astro.com/astro-databank/Dylan,_Bob"
+    },
+    {
+     "date": "1997",
+     "event": "Heart infection; comeback album 'Time Out of Mind'",
+     "source": "https://www.astro.com/astro-databank/Dylan,_Bob"
+    },
+    {
+     "date": "2008-04-07",
+     "event": "Pulitzer special citation",
+     "source": "https://www.astro.com/astro-databank/Dylan,_Bob"
+    },
+    {
+     "date": "2016-10-13",
+     "event": "Nobel Prize in Literature announced",
+     "source": "https://www.astro.com/astro-databank/Dylan,_Bob"
+    }
+   ]
+  },
+  {
+   "id": "whitney-houston",
+   "name": "Whitney Houston",
+   "category": "singer",
+   "date": "1963-08-09",
+   "time": "20:55",
+   "timeBasis": "zone",
+   "place": "Newark, New Jersey, USA",
+   "lat": 40.7333,
+   "lon": -74.1667,
+   "utcOffset": -4,
+   "tzName": "America/New_York",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: BC in hand from Kathryn Farmer, August 1988. https://www.astro.com/astro-databank/Houston,_Whitney",
+   "events": [
+    {
+     "date": "1985",
+     "event": "Arista contract / debut album (year as given by ADB)",
+     "source": "https://www.astro.com/astro-databank/Houston,_Whitney"
+    },
+    {
+     "date": "1991-01-27",
+     "event": "Sang national anthem at Super Bowl XXV",
+     "source": "https://www.astro.com/astro-databank/Houston,_Whitney"
+    },
+    {
+     "date": "1992-07",
+     "event": "Married Bobby Brown",
+     "source": "https://www.astro.com/astro-databank/Houston,_Whitney"
+    },
+    {
+     "date": "1992",
+     "event": "Film and soundtrack 'The Bodyguard'",
+     "source": "https://www.astro.com/astro-databank/Houston,_Whitney"
+    },
+    {
+     "date": "2000-02-23",
+     "event": "Grammy award",
+     "source": "https://www.astro.com/astro-databank/Houston,_Whitney"
+    },
+    {
+     "date": "2004-03-16",
+     "event": "Entered drug rehab (ADB bio says 2004; ADB event list says 2003 - conflict)",
+     "source": "https://www.astro.com/astro-databank/Houston,_Whitney"
+    },
+    {
+     "date": "2006-10-16",
+     "event": "Filed for divorce from Bobby Brown",
+     "source": "https://www.astro.com/astro-databank/Houston,_Whitney"
+    },
+    {
+     "date": "2012-02-11",
+     "event": "Died, about 3:55 PM, Beverly Hills",
+     "source": "https://www.astro.com/astro-databank/Houston,_Whitney"
+    }
+   ]
+  },
+  {
+   "id": "frank-sinatra",
+   "name": "Frank Sinatra",
+   "category": "singer",
+   "date": "1915-12-12",
+   "time": "03:00",
+   "timeBasis": "zone",
+   "place": "Hoboken, New Jersey, USA",
+   "lat": 40.75,
+   "lon": -74.0333,
+   "utcOffset": -5,
+   "tzName": "America/New_York",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank: From memory; Lynne Palmer quotes his father. https://www.astro.com/astro-databank/Sinatra,_Frank",
+   "events": [
+    {
+     "date": "1935",
+     "event": "Won Major Bowes Amateur Hour",
+     "source": "https://www.astro.com/astro-databank/Sinatra,_Frank"
+    },
+    {
+     "date": "1939-02-04",
+     "event": "Married Nancy Barbato",
+     "source": "https://www.astro.com/astro-databank/Sinatra,_Frank"
+    },
+    {
+     "date": "1940",
+     "event": "Joined Tommy Dorsey band",
+     "source": "https://www.astro.com/astro-databank/Sinatra,_Frank"
+    },
+    {
+     "date": "1951-11-07",
+     "event": "Married Ava Gardner (after September 1951 divorce from Nancy)",
+     "source": "https://www.astro.com/astro-databank/Sinatra,_Frank"
+    },
+    {
+     "date": "1954-03-25",
+     "event": "Oscar, Best Supporting Actor (From Here to Eternity) - comeback",
+     "source": "https://www.astro.com/astro-databank/Sinatra,_Frank"
+    },
+    {
+     "date": "1966-07-19",
+     "event": "Married Mia Farrow",
+     "source": "https://www.astro.com/astro-databank/Sinatra,_Frank"
+    },
+    {
+     "date": "1976-07-11",
+     "event": "Married Barbara Marx",
+     "source": "https://www.astro.com/astro-databank/Sinatra,_Frank"
+    },
+    {
+     "date": "1998-05-14",
+     "event": "Died 10:50 PM, Los Angeles (ADB bio; ADB event list says 16 May - conflict)",
+     "source": "https://www.astro.com/astro-databank/Sinatra,_Frank"
+    }
+   ]
+  },
+  {
+   "id": "janis-joplin",
+   "name": "Janis Joplin",
+   "category": "singer",
+   "date": "1943-01-19",
+   "time": "09:45",
+   "timeBasis": "zone",
+   "place": "Port Arthur, Texas, USA",
+   "lat": 29.9,
+   "lon": -93.9333,
+   "utcOffset": -5,
+   "tzName": "America/Chicago",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: Ruth Hale Oliver quotes BC (Texas BC 9:45). Alternative 09:30 from hospital notes. https://www.astro.com/astro-databank/Joplin,_Janis",
+   "alternatives": [
+    {
+     "time": "09:30",
+     "source": "Hospital notes in PBS documentary; Willett 2008 biography (per ADB)"
+    }
+   ],
+   "events": [
+    {
+     "date": "1960",
+     "event": "High school graduation",
+     "source": "https://en.wikipedia.org/wiki/Janis_Joplin"
+    },
+    {
+     "date": "1963-01",
+     "event": "Moved from Texas to San Francisco",
+     "source": "https://en.wikipedia.org/wiki/Janis_Joplin"
+    },
+    {
+     "date": "1966-06-04",
+     "event": "Joined Big Brother and the Holding Company",
+     "source": "https://en.wikipedia.org/wiki/Janis_Joplin"
+    },
+    {
+     "date": "1967-06",
+     "event": "Breakthrough at Monterey Pop Festival",
+     "source": "https://en.wikipedia.org/wiki/Janis_Joplin"
+    },
+    {
+     "date": "1968-08",
+     "event": "'Cheap Thrills' released, reached No. 1",
+     "source": "https://en.wikipedia.org/wiki/Janis_Joplin"
+    },
+    {
+     "date": "1968-12",
+     "event": "Left Big Brother for solo career",
+     "source": "https://en.wikipedia.org/wiki/Janis_Joplin"
+    },
+    {
+     "date": "1969-08-17",
+     "event": "Woodstock performance (~2:00 AM)",
+     "source": "https://en.wikipedia.org/wiki/Janis_Joplin"
+    },
+    {
+     "date": "1970-10-04",
+     "event": "Died 1:40 AM, Hollywood (overdose)",
+     "source": "https://www.astro.com/astro-databank/Joplin,_Janis"
+    }
+   ]
+  },
+  {
+   "id": "lata-mangeshkar",
+   "name": "Lata Mangeshkar",
+   "category": "singer",
+   "date": "1929-09-28",
+   "time": "22:30",
+   "timeBasis": "zone",
+   "place": "Indore, India",
+   "lat": 22.7167,
+   "lon": 75.8333,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "Astro-Databank: Bio - Harish Bhimani, 'In Search of Lata Mangeshkar' (1995) p.61, '10:30 p.m.'; ADB applies IST. https://www.astro.com/astro-databank/Mangeshkar,_Lata",
+   "alternatives": [
+    {
+     "time": "22:30",
+     "utcOffset": 4.85,
+     "basis": "Bombay Time hypothesis (researcher inference)"
+    },
+    {
+     "time": "22:30",
+     "utcOffset": 5.0556,
+     "basis": "Indore LMT hypothesis (researcher inference)"
+    }
+   ],
+   "events": [
+    {
+     "date": "1942",
+     "event": "Father died; first film song (Kiti Hasaal, cut from film)",
+     "source": "https://en.wikipedia.org/wiki/Lata_Mangeshkar"
+    },
+    {
+     "date": "1943",
+     "event": "First Hindi song (film Gajaabhaau)",
+     "source": "https://en.wikipedia.org/wiki/Lata_Mangeshkar"
+    },
+    {
+     "date": "1949",
+     "event": "Breakthrough: 'Aayega Aanewala' (Mahal)",
+     "source": "https://en.wikipedia.org/wiki/Lata_Mangeshkar"
+    },
+    {
+     "date": "1963-01-27",
+     "event": "Sang 'Ae Mere Watan Ke Logon'",
+     "source": "https://en.wikipedia.org/wiki/Lata_Mangeshkar"
+    },
+    {
+     "date": "1969",
+     "event": "Padma Bhushan",
+     "source": "https://en.wikipedia.org/wiki/Lata_Mangeshkar"
+    },
+    {
+     "date": "1989",
+     "event": "Dadasaheb Phalke Award",
+     "source": "https://en.wikipedia.org/wiki/Lata_Mangeshkar"
+    },
+    {
+     "date": "2001",
+     "event": "Bharat Ratna",
+     "source": "https://en.wikipedia.org/wiki/Lata_Mangeshkar"
+    },
+    {
+     "date": "2022-02-06",
+     "event": "Died 08:12 AM, Mumbai",
+     "source": "https://www.astro.com/astro-databank/Mangeshkar,_Lata"
+    }
+   ]
+  },
+  {
+   "id": "a-r-rahman",
+   "name": "A. R. Rahman",
+   "category": "singer",
+   "date": "1967-01-06",
+   "time": "05:50",
+   "timeBasis": "zone",
+   "place": "Chennai, India",
+   "lat": 13.0833,
+   "lon": 80.2833,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank: From memory; Rahman interview 18 Apr 2011 '5.50... a Friday' (via Ashish Seth). https://www.astro.com/astro-databank/Rahman,_A._R.",
+   "events": [
+    {
+     "date": "1989",
+     "event": "Converted to Islam and changed name, age 23",
+     "source": "https://en.wikipedia.org/wiki/A._R._Rahman"
+    },
+    {
+     "date": "1992",
+     "event": "Debut film score 'Roja'",
+     "source": "https://en.wikipedia.org/wiki/A._R._Rahman"
+    },
+    {
+     "date": "1995",
+     "event": "Married Saira Banu",
+     "source": "https://en.wikipedia.org/wiki/A._R._Rahman"
+    },
+    {
+     "date": "2000",
+     "event": "Padma Shri",
+     "source": "https://en.wikipedia.org/wiki/A._R._Rahman"
+    },
+    {
+     "date": "2009-02-22",
+     "event": "Two Academy Awards (Slumdog Millionaire score; 'Jai Ho')",
+     "source": "https://en.wikipedia.org/wiki/81st_Academy_Awards"
+    },
+    {
+     "date": "2010",
+     "event": "Two Grammy Awards; Padma Bhushan",
+     "source": "https://en.wikipedia.org/wiki/A._R._Rahman"
+    },
+    {
+     "date": "2024-11",
+     "event": "Announced separation from Saira Banu",
+     "source": "https://en.wikipedia.org/wiki/A._R._Rahman"
+    }
+   ]
+  },
+  {
+   "id": "kishore-kumar",
+   "name": "Kishore Kumar",
+   "category": "singer",
+   "date": "1929-08-04",
+   "time": "16:00",
+   "timeBasis": "zone",
+   "place": "Khandwa, India",
+   "lat": 21.8333,
+   "lon": 76.3333,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "Astro-Databank: news article 'Remembering Kishore Kumar on his 27th death anniversary' via Ashish Seth; ADB applies IST. https://www.astro.com/astro-databank/Kumar,_Kishore",
+   "events": [
+    {
+     "date": "1946",
+     "event": "First film appearance (Shikari)",
+     "source": "https://en.wikipedia.org/wiki/Kishore_Kumar"
+    },
+    {
+     "date": "1948",
+     "event": "First song, Ziddi",
+     "source": "https://en.wikipedia.org/wiki/Kishore_Kumar"
+    },
+    {
+     "date": "1951-02-28",
+     "event": "Married Ruma Guha Thakurta (divorced 1958)",
+     "source": "https://en.wikipedia.org/wiki/Kishore_Kumar"
+    },
+    {
+     "date": "1960",
+     "event": "Married Madhubala (she died 1969-02-23)",
+     "source": "https://en.wikipedia.org/wiki/Kishore_Kumar"
+    },
+    {
+     "date": "1969",
+     "event": "Aradhana breakthrough; first Filmfare award",
+     "source": "https://en.wikipedia.org/wiki/Kishore_Kumar"
+    },
+    {
+     "date": "1976-05-04",
+     "event": "Unofficial ban on AIR/Doordarshan during Emergency",
+     "source": "https://en.wikipedia.org/wiki/Kishore_Kumar"
+    },
+    {
+     "date": "1980",
+     "event": "Married Leena Chandavarkar",
+     "source": "https://en.wikipedia.org/wiki/Kishore_Kumar"
+    },
+    {
+     "date": "1987-10-13",
+     "event": "Died 4:45 PM, Bombay (heart attack)",
+     "source": "https://www.astro.com/astro-databank/Kumar,_Kishore"
+    }
+   ]
+  },
+  {
+   "id": "john-lennon",
+   "name": "John Lennon",
+   "category": "singer",
+   "date": "1940-10-09",
+   "time": "18:30",
+   "timeBasis": "zone",
+   "place": "Liverpool, England",
+   "lat": 53.4167,
+   "lon": -2.9167,
+   "utcOffset": 1,
+   "tzName": "Europe/London",
+   "rodden": "DD",
+   "trust": "unsafe",
+   "source": "Astro-Databank: DD, conflicting times; 6:30 PM via stepmother Pauline Stone from an aunt; Aunt Mimi (Coleman 1985) phoned at 6:30 and was told he had just been born. https://www.astro.com/astro-databank/Lennon,_John",
+   "alternatives": [
+    {
+     "time": "07:00",
+     "source": "Hunter Davies 1968; Giuliano 2001 (unsourced)"
+    },
+    {
+     "time": "08:30",
+     "source": "Leek's magazine 1/1972"
+    },
+    {
+     "time": "07:14",
+     "source": "Don Borkowski 2002, attributed to Lennon"
+    }
+   ],
+   "events": [
+    {
+     "date": "1957-07-06",
+     "event": "Met Paul McCartney; entered art school 1957",
+     "source": "https://www.astro.com/astro-databank/Lennon,_John"
+    },
+    {
+     "date": "1958-07-15",
+     "event": "Mother Julia killed by car (bio 9:40 PM; event list 9:40 AM - conflict)",
+     "source": "https://www.astro.com/astro-databank/Lennon,_John"
+    },
+    {
+     "date": "1962-08-23",
+     "event": "Married Cynthia Powell",
+     "source": "https://www.astro.com/astro-databank/Lennon,_John"
+    },
+    {
+     "date": "1962-10-05",
+     "event": "'Love Me Do' released",
+     "source": "https://www.astro.com/astro-databank/Lennon,_John"
+    },
+    {
+     "date": "1964-02-09",
+     "event": "Ed Sullivan Show appearance (US breakthrough)",
+     "source": "https://www.astro.com/astro-databank/Lennon,_John"
+    },
+    {
+     "date": "1969-03-20",
+     "event": "Married Yoko Ono, Gibraltar (ADB event list gives 14 March - conflict)",
+     "source": "https://www.astro.com/astro-databank/Lennon,_John"
+    },
+    {
+     "date": "1970",
+     "event": "Beatles disbanded",
+     "source": "https://www.astro.com/astro-databank/Lennon,_John"
+    },
+    {
+     "date": "1980-12-08",
+     "event": "Shot ~10:50 PM, Manhattan; died shortly after",
+     "source": "https://www.astro.com/astro-databank/Lennon,_John"
+    }
+   ]
+  },
+  {
+   "id": "marilyn-monroe",
+   "name": "Marilyn Monroe",
+   "category": "actor",
+   "date": "1926-06-01",
+   "time": "09:30",
+   "timeBasis": "zone",
+   "place": "Los Angeles, California, USA",
+   "lat": 34.05,
+   "lon": -118.25,
+   "utcOffset": -8,
+   "tzName": "America/Los_Angeles",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: BC in hand from Bob Garner. https://www.astro.com/astro-databank/Monroe,_Marilyn",
+   "events": [
+    {
+     "date": "1942-06-19",
+     "event": "Married James Dougherty",
+     "source": "https://www.astro.com/astro-databank/Monroe,_Marilyn"
+    },
+    {
+     "date": "1946-08",
+     "event": "Divorce from Dougherty",
+     "source": "https://www.astro.com/astro-databank/Monroe,_Marilyn"
+    },
+    {
+     "date": "1949-05-27",
+     "event": "Nude calendar photo shoot",
+     "source": "https://www.astro.com/astro-databank/Monroe,_Marilyn"
+    },
+    {
+     "date": "1954-01-14",
+     "event": "Married Joe DiMaggio, 12:00 noon, San Francisco",
+     "source": "https://www.astro.com/astro-databank/Monroe,_Marilyn"
+    },
+    {
+     "date": "1954-10-05",
+     "event": "Divorce from DiMaggio",
+     "source": "https://www.astro.com/astro-databank/Monroe,_Marilyn"
+    },
+    {
+     "date": "1956-06-29",
+     "event": "Married Arthur Miller, 7:21 PM, White Plains NY",
+     "source": "https://www.astro.com/astro-databank/Monroe,_Marilyn"
+    },
+    {
+     "date": "1961-01-20",
+     "event": "Divorce from Miller",
+     "source": "https://www.astro.com/astro-databank/Monroe,_Marilyn"
+    },
+    {
+     "date": "1962-08-05",
+     "event": "Found dead (overdose)",
+     "source": "https://www.astro.com/astro-databank/Monroe,_Marilyn"
+    }
+   ]
+  },
+  {
+   "id": "marlon-brando",
+   "name": "Marlon Brando",
+   "category": "actor",
+   "date": "1924-04-03",
+   "time": "23:00",
+   "timeBasis": "zone",
+   "place": "Omaha, Nebraska, USA",
+   "lat": 41.2667,
+   "lon": -95.9333,
+   "utcOffset": -6,
+   "tzName": "America/Chicago",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: D.C. Doane quotes BC; same in Gauquelin. https://www.astro.com/astro-databank/Brando,_Marlon",
+   "events": [
+    {
+     "date": "1943",
+     "event": "Expelled from military academy; moved to New York, trained with Stella Adler",
+     "source": "https://www.astro.com/astro-databank/Brando,_Marlon"
+    },
+    {
+     "date": "1944",
+     "event": "Broadway debut, 'I Remember Mama'",
+     "source": "https://www.astro.com/astro-databank/Brando,_Marlon"
+    },
+    {
+     "date": "1954",
+     "event": "Best Actor Oscar, 'On the Waterfront'",
+     "source": "https://www.astro.com/astro-databank/Brando,_Marlon"
+    },
+    {
+     "date": "1957",
+     "event": "Married Anna Kashfi",
+     "source": "https://www.astro.com/astro-databank/Brando,_Marlon"
+    },
+    {
+     "date": "1972",
+     "event": "'The Godfather' comeback; Oscar (refused)",
+     "source": "https://www.astro.com/astro-databank/Brando,_Marlon"
+    },
+    {
+     "date": "1990-05-16",
+     "event": "Son Christian shot daughter's boyfriend",
+     "source": "https://www.astro.com/astro-databank/Brando,_Marlon"
+    },
+    {
+     "date": "1995-04-16",
+     "event": "Daughter Cheyenne's suicide",
+     "source": "https://www.astro.com/astro-databank/Brando,_Marlon"
+    },
+    {
+     "date": "2004-07-01",
+     "event": "Died, Los Angeles",
+     "source": "https://www.astro.com/astro-databank/Brando,_Marlon"
+    }
+   ]
+  },
+  {
+   "id": "audrey-hepburn",
+   "name": "Audrey Hepburn",
+   "category": "actor",
+   "date": "1929-05-04",
+   "time": "03:00",
+   "timeBasis": "zone",
+   "place": "Ixelles (Brussels), Belgium",
+   "lat": 50.8333,
+   "lon": 4.3667,
+   "utcOffset": 1,
+   "tzName": "Europe/Brussels",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: Luc de Marre quotes B.R. No.477. https://www.astro.com/astro-databank/Hepburn,_Audrey",
+   "events": [
+    {
+     "date": "1948",
+     "event": "Moved to London to study ballet",
+     "source": "https://www.astro.com/astro-databank/Hepburn,_Audrey"
+    },
+    {
+     "date": "1953",
+     "event": "Oscar for 'Roman Holiday'",
+     "source": "https://www.astro.com/astro-databank/Hepburn,_Audrey"
+    },
+    {
+     "date": "1954",
+     "event": "Tony for 'Ondine'; married Mel Ferrer",
+     "source": "https://www.astro.com/astro-databank/Hepburn,_Audrey"
+    },
+    {
+     "date": "1961",
+     "event": "'Breakfast at Tiffany's'",
+     "source": "https://www.astro.com/astro-databank/Hepburn,_Audrey"
+    },
+    {
+     "date": "1969",
+     "event": "Married Andrea Dotti (after 1968 divorce from Ferrer)",
+     "source": "https://www.astro.com/astro-databank/Hepburn,_Audrey"
+    },
+    {
+     "date": "1988",
+     "event": "Became UNICEF special ambassador",
+     "source": "https://www.astro.com/astro-databank/Hepburn,_Audrey"
+    },
+    {
+     "date": "1992-11",
+     "event": "Diagnosed with appendiceal cancer",
+     "source": "https://www.astro.com/astro-databank/Hepburn,_Audrey"
+    },
+    {
+     "date": "1993-01-20",
+     "event": "Died, Tolochenaz, Switzerland",
+     "source": "https://www.astro.com/astro-databank/Hepburn,_Audrey"
+    }
+   ]
+  },
+  {
+   "id": "elizabeth-taylor",
+   "name": "Elizabeth Taylor",
+   "category": "actor",
+   "date": "1932-02-27",
+   "time": "02:30",
+   "timeBasis": "zone",
+   "place": "London, England",
+   "lat": 51.5,
+   "lon": -0.1667,
+   "utcOffset": 0,
+   "tzName": "Europe/London",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: U.S. Consular Report of Birth 2:30 AM (Sy Scholfield). https://www.astro.com/astro-databank/Taylor,_Elizabeth",
+   "events": [
+    {
+     "date": "1939",
+     "event": "Family emigrated to Los Angeles",
+     "source": "https://www.astro.com/astro-databank/Taylor,_Elizabeth"
+    },
+    {
+     "date": "1942",
+     "event": "Film debut",
+     "source": "https://www.astro.com/astro-databank/Taylor,_Elizabeth"
+    },
+    {
+     "date": "1950-06-06",
+     "event": "Married Nicky Hilton",
+     "source": "https://www.astro.com/astro-databank/Taylor,_Elizabeth"
+    },
+    {
+     "date": "1958-03-23",
+     "event": "Husband Mike Todd killed in plane crash",
+     "source": "https://www.astro.com/astro-databank/Taylor,_Elizabeth"
+    },
+    {
+     "date": "1964-03-14",
+     "event": "Married Richard Burton, Montreal",
+     "source": "https://www.astro.com/astro-databank/Taylor,_Elizabeth"
+    },
+    {
+     "date": "1966",
+     "event": "Second Oscar ('Who's Afraid of Virginia Woolf?')",
+     "source": "https://www.astro.com/astro-databank/Taylor,_Elizabeth"
+    },
+    {
+     "date": "2000-05-16",
+     "event": "Made a Dame",
+     "source": "https://www.astro.com/astro-databank/Taylor,_Elizabeth"
+    },
+    {
+     "date": "2011-03-23",
+     "event": "Died 1:28 AM, Los Angeles",
+     "source": "https://www.astro.com/astro-databank/Taylor,_Elizabeth"
+    }
+   ]
+  },
+  {
+   "id": "meryl-streep",
+   "name": "Meryl Streep",
+   "category": "actor",
+   "date": "1949-06-22",
+   "time": "08:05",
+   "timeBasis": "zone",
+   "place": "Summit, New Jersey, USA",
+   "lat": 40.7333,
+   "lon": -74.3667,
+   "utcOffset": -4,
+   "tzName": "America/New_York",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: B.R. in hand from Steinbrecher. https://www.astro.com/astro-databank/Streep,_Meryl",
+   "events": [
+    {
+     "date": "1975",
+     "event": "Graduated Yale School of Drama; professional stage debut (October)",
+     "source": "https://www.astro.com/astro-databank/Streep,_Meryl"
+    },
+    {
+     "date": "1977",
+     "event": "Film debut ('Julia')",
+     "source": "https://www.astro.com/astro-databank/Streep,_Meryl"
+    },
+    {
+     "date": "1978-03-12",
+     "event": "Death of partner John Cazale",
+     "source": "https://www.astro.com/astro-databank/Streep,_Meryl"
+    },
+    {
+     "date": "1978-09-30",
+     "event": "Married Don Gummer",
+     "source": "https://www.astro.com/astro-databank/Streep,_Meryl"
+    },
+    {
+     "date": "1980",
+     "event": "Oscar, Best Supporting Actress ('Kramer vs. Kramer')",
+     "source": "https://www.astro.com/astro-databank/Streep,_Meryl"
+    },
+    {
+     "date": "1983",
+     "event": "Oscar, Best Actress ('Sophie's Choice')",
+     "source": "https://www.astro.com/astro-databank/Streep,_Meryl"
+    },
+    {
+     "date": "2012-02-26",
+     "event": "Oscar, Best Actress ('The Iron Lady')",
+     "source": "https://www.astro.com/astro-databank/Streep,_Meryl"
+    }
+   ]
+  },
+  {
+   "id": "tom-hanks",
+   "name": "Tom Hanks",
+   "category": "actor",
+   "date": "1956-07-09",
+   "time": "11:17",
+   "timeBasis": "zone",
+   "place": "Concord, California, USA",
+   "lat": 37.9833,
+   "lon": -122.0333,
+   "utcOffset": -7,
+   "tzName": "America/Los_Angeles",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astro-Databank: B.C. in hand, LMR. https://www.astro.com/astro-databank/Hanks,_Tom",
+   "events": [
+    {
+     "date": "1976",
+     "event": "Entered Cal State Sacramento; Great Lakes Shakespeare Festival internship",
+     "source": "https://www.astro.com/astro-databank/Hanks,_Tom"
+    },
+    {
+     "date": "1980",
+     "event": "Film debut; TV series 'Bosom Buddies'",
+     "source": "https://www.astro.com/astro-databank/Hanks,_Tom"
+    },
+    {
+     "date": "1988",
+     "event": "Breakthrough with 'Big'",
+     "source": "https://www.astro.com/astro-databank/Hanks,_Tom"
+    },
+    {
+     "date": "1988-03-30",
+     "event": "Married Rita Wilson",
+     "source": "https://www.astro.com/astro-databank/Hanks,_Tom"
+    },
+    {
+     "date": "1994-03-21",
+     "event": "Best Actor Oscar ('Philadelphia')",
+     "source": "https://www.astro.com/astro-databank/Hanks,_Tom"
+    },
+    {
+     "date": "1995-03-27",
+     "event": "Best Actor Oscar ('Forrest Gump')",
+     "source": "https://www.astro.com/astro-databank/Hanks,_Tom"
+    },
+    {
+     "date": "2013-10-07",
+     "event": "Announced type 2 diabetes",
+     "source": "https://www.astro.com/astro-databank/Hanks,_Tom"
+    },
+    {
+     "date": "2020-03-12",
+     "event": "COVID-19 diagnosis",
+     "source": "https://www.astro.com/astro-databank/Hanks,_Tom"
+    }
+   ]
+  },
+  {
+   "id": "robert-de-niro",
+   "name": "Robert De Niro",
+   "category": "actor",
+   "date": "1943-08-17",
+   "time": "03:00",
+   "timeBasis": "zone",
+   "place": "Brooklyn, New York, USA",
+   "lat": 40.6333,
+   "lon": -73.9333,
+   "utcOffset": -4,
+   "tzName": "America/New_York",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank: From memory; Neil Marbell quotes a colleague, from De Niro. https://www.astro.com/astro-databank/De_Niro,_Robert",
+   "events": [
+    {
+     "date": "1968",
+     "event": "Film debut ('Greetings')",
+     "source": "https://www.astro.com/astro-databank/De_Niro,_Robert"
+    },
+    {
+     "date": "1974",
+     "event": "Oscar, Best Supporting Actor ('The Godfather Part II')",
+     "source": "https://www.astro.com/astro-databank/De_Niro,_Robert"
+    },
+    {
+     "date": "1976",
+     "event": "Married Diahanne Abbott; 'Taxi Driver'",
+     "source": "https://www.astro.com/astro-databank/De_Niro,_Robert"
+    },
+    {
+     "date": "1980",
+     "event": "Best Actor Oscar ('Raging Bull')",
+     "source": "https://www.astro.com/astro-databank/De_Niro,_Robert"
+    },
+    {
+     "date": "1988",
+     "event": "Divorce from Diahanne Abbott",
+     "source": "https://www.astro.com/astro-databank/De_Niro,_Robert"
+    },
+    {
+     "date": "1993",
+     "event": "Directing debut ('A Bronx Tale')",
+     "source": "https://www.astro.com/astro-databank/De_Niro,_Robert"
+    },
+    {
+     "date": "1997-06-17",
+     "event": "Married Grace Hightower",
+     "source": "https://www.astro.com/astro-databank/De_Niro,_Robert"
+    },
+    {
+     "date": "2003-10-21",
+     "event": "Announced prostate cancer diagnosis",
+     "source": "https://www.astro.com/astro-databank/De_Niro,_Robert"
+    }
+   ]
+  },
+  {
+   "id": "charlie-chaplin",
+   "name": "Charlie Chaplin",
+   "category": "actor",
+   "date": "1889-04-16",
+   "time": "20:00",
+   "timeBasis": "zone",
+   "place": "London (Walworth), England",
+   "lat": 51.5,
+   "lon": -0.1667,
+   "utcOffset": 0,
+   "tzName": "Europe/London",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "Astro-Databank: Chaplin, 'My Autobiography' (1964) p.14, 'eight O'clock at night'. https://www.astro.com/astro-databank/Chaplin,_Charles",
+   "alternatives": [
+    {
+     "date": "1889-04-15",
+     "time": null,
+     "source": "Birth notices in The Era and The Magnet, 11 May 1889 (per ADB)"
+    },
+    {
+     "date": "1889-04-16",
+     "time": "19:40:48",
+     "source": "Starkman rectification (per ADB)"
+    }
+   ],
+   "events": [
+    {
+     "date": "1910",
+     "event": "Emigrated/toured US with Fred Karno company",
+     "source": "https://www.astro.com/astro-databank/Chaplin,_Charles"
+    },
+    {
+     "date": "1913-12",
+     "event": "Joined Keystone Film Company",
+     "source": "https://www.astro.com/astro-databank/Chaplin,_Charles"
+    },
+    {
+     "date": "1914-02",
+     "event": "First film released; created the Tramp",
+     "source": "https://www.astro.com/astro-databank/Chaplin,_Charles"
+    },
+    {
+     "date": "1918-10-23",
+     "event": "Married Mildred Harris",
+     "source": "https://www.astro.com/astro-databank/Chaplin,_Charles"
+    },
+    {
+     "date": "1919-04",
+     "event": "Co-founded United Artists",
+     "source": "https://www.astro.com/astro-databank/Chaplin,_Charles"
+    },
+    {
+     "date": "1943-06-16",
+     "event": "Married Oona O'Neill",
+     "source": "https://www.astro.com/astro-databank/Chaplin,_Charles"
+    },
+    {
+     "date": "1952-09",
+     "event": "US re-entry permit revoked; exile to Switzerland",
+     "source": "https://www.astro.com/astro-databank/Chaplin,_Charles"
+    },
+    {
+     "date": "1977-12-25",
+     "event": "Died 4:00 AM, Corsier-sur-Vevey",
+     "source": "https://www.astro.com/astro-databank/Chaplin,_Charles"
+    }
+   ]
+  },
+  {
+   "id": "shah-rukh-khan",
+   "name": "Shah Rukh Khan",
+   "category": "actor",
+   "date": "1965-11-02",
+   "time": "06:25",
+   "timeBasis": "zone",
+   "place": "New Delhi, India",
+   "lat": 28.6667,
+   "lon": 77.2167,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "Astro-Databank: Khan on Twitter, 'i think 6.25 am' (via Sy Scholfield). https://www.astro.com/astro-databank/Khan,_Shah_Rukh",
+   "alternatives": [
+    {
+     "time": "02:30",
+     "source": "myastrologyhoroscope.com, original source unknown (superseded)"
+    }
+   ],
+   "events": [
+    {
+     "date": "1981",
+     "event": "Father died",
+     "source": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan"
+    },
+    {
+     "date": "1989",
+     "event": "TV debut 'Fauji'",
+     "source": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan"
+    },
+    {
+     "date": "1991-10-25",
+     "event": "Married Gauri Chibber (mother died same year)",
+     "source": "https://www.astro.com/astro-databank/Khan,_Shah_Rukh"
+    },
+    {
+     "date": "1992-06",
+     "event": "Film debut 'Deewana'",
+     "source": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan"
+    },
+    {
+     "date": "1995",
+     "event": "Breakthrough 'Dilwale Dulhania Le Jayenge'",
+     "source": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan"
+    },
+    {
+     "date": "2003-02-24",
+     "event": "Spinal surgery, London",
+     "source": "https://www.astro.com/astro-databank/Khan,_Shah_Rukh"
+    },
+    {
+     "date": "2005",
+     "event": "Padma Shri",
+     "source": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan"
+    },
+    {
+     "date": "2023",
+     "event": "Comeback with 'Pathaan' after post-2018 hiatus",
+     "source": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan"
+    }
+   ]
+  },
+  {
+   "id": "amitabh-bachchan",
+   "name": "Amitabh Bachchan",
+   "category": "actor",
+   "date": "1942-10-11",
+   "time": "15:00",
+   "timeBasis": "zone",
+   "place": "Allahabad (Prayagraj), India",
+   "lat": 25.45,
+   "lon": 81.85,
+   "utcOffset": 6.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "DD",
+   "trust": "unsafe",
+   "source": "Astro-Databank: DD; 15:00 from father's autobiography ('aparahna') and a 1984 interview ('born at 3 PM'); WWII war time UTC+6:30 assumed. https://www.astro.com/astro-databank/Bachchan,_Amitabh",
+   "alternatives": [
+    {
+     "time": "03:30",
+     "source": "Bachchan in 'To be Or Not to be' (2002) p.52: 'between 3 am and 4 am'"
+    },
+    {
+     "time": "16:00",
+     "source": "ganeshaspeaks.com (former ADB entry)"
+    }
+   ],
+   "events": [
+    {
+     "date": "1962",
+     "event": "BSc, Kirori Mal College, Delhi",
+     "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
+    },
+    {
+     "date": "1969",
+     "event": "Film debut (Saat Hindustani; narrator in Bhuvan Shome)",
+     "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
+    },
+    {
+     "date": "1973",
+     "event": "Breakthrough 'Zanjeer'; married Jaya Bhaduri",
+     "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
+    },
+    {
+     "date": "1982-07-26",
+     "event": "Near-fatal injury filming 'Coolie', ~3:00 PM, Bangalore",
+     "source": "https://www.astro.com/astro-databank/Bachchan,_Amitabh"
+    },
+    {
+     "date": "1984-12-31",
+     "event": "Entered Lok Sabha (Allahabad); served to 1987-07-29",
+     "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
+    },
+    {
+     "date": "1997",
+     "event": "ABCL financial collapse (decline)",
+     "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
+    },
+    {
+     "date": "2000",
+     "event": "Comeback: host of 'Kaun Banega Crorepati'; 'Mohabbatein'",
+     "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
+    },
+    {
+     "date": "2018",
+     "event": "Dadasaheb Phalke Award",
+     "source": "https://en.wikipedia.org/wiki/Amitabh_Bachchan"
+    }
+   ]
+  },
+  {
+   "id": "pablo-picasso",
+   "name": "Pablo Picasso",
+   "category": "painter",
+   "date": "1881-10-25",
+   "time": "23:15",
+   "timeBasis": "LMT",
+   "place": "Málaga, Spain",
+   "lat": 36.7213,
+   "lon": -4.4214,
+   "utcOffset": -0.2948,
+   "tzName": "Europe/Madrid",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, contributor Filipe Ferreira) https://www.astrotheme.com/astrology/Pablo_Picasso",
+   "events": [
+    {
+     "date": "1895-09",
+     "event": "Moves to Barcelona; enters La Llotja art school",
+     "source": "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    },
+    {
+     "date": "1897-10",
+     "event": "Enters Royal Academy of San Fernando, Madrid",
+     "source": "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    },
+    {
+     "date": "1901-06-24",
+     "event": "First Paris exhibition, Galerie Vollard",
+     "source": "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    },
+    {
+     "date": "1901",
+     "event": "Blue Period begins; years of poverty (low point)",
+     "source": "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    },
+    {
+     "date": "1904-04",
+     "event": "Settles at Bateau-Lavoir, Paris",
+     "source": "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    },
+    {
+     "date": "1907",
+     "event": "Les Demoiselles d'Avignon (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    },
+    {
+     "date": "1918-07-12",
+     "event": "Marries Olga Khokhlova",
+     "source": "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    },
+    {
+     "date": "1937-07",
+     "event": "Guernica shown at Paris International Exposition",
+     "source": "https://en.wikipedia.org/wiki/Pablo_Picasso"
+    }
+   ]
+  },
+  {
+   "id": "vincent-van-gogh",
+   "name": "Vincent van Gogh",
+   "category": "painter",
+   "date": "1853-03-30",
+   "time": "11:00",
+   "timeBasis": "LMT",
+   "place": "Zundert, Netherlands",
+   "lat": 51.4706,
+   "lon": 4.6602,
+   "utcOffset": 0.3107,
+   "tzName": "Europe/Amsterdam",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, Michel Gauquelin) https://www.astrotheme.com/astrology/Vincent_van_Gogh",
+   "events": [
+    {
+     "date": "1869-07",
+     "event": "Apprenticed at Goupil & Cie, The Hague",
+     "source": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890"
+    },
+    {
+     "date": "1876-04-01",
+     "event": "Dismissed from Goupil (fall)",
+     "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+    },
+    {
+     "date": "1879-07",
+     "event": "Borinage preaching post not renewed; destitution (low point)",
+     "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+    },
+    {
+     "date": "1880",
+     "event": "Decides to become an artist; studies briefly in Brussels",
+     "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+    },
+    {
+     "date": "1886-03",
+     "event": "Moves to Paris",
+     "source": "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890"
+    },
+    {
+     "date": "1888-02-20",
+     "event": "Arrives in Arles",
+     "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+    },
+    {
+     "date": "1888-12-23",
+     "event": "Ear-injury crisis, Arles",
+     "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+    },
+    {
+     "date": "1890-01",
+     "event": "Aurier article in Mercure de France; first critical recognition",
+     "source": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+    }
+   ]
+  },
+  {
+   "id": "frida-kahlo",
+   "name": "Frida Kahlo",
+   "category": "painter",
+   "date": "1907-07-06",
+   "time": "08:30",
+   "timeBasis": "LMT",
+   "place": "Coyoacán, Mexico City, Mexico",
+   "lat": 19.35,
+   "lon": -99.1622,
+   "utcOffset": -6.6108,
+   "tzName": "America/Mexico_City",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, Lois Rodden) https://www.astrotheme.com/astrology/Frida_Kahlo; LMT basis computed, verify ADB tagging",
+   "events": [
+    {
+     "date": "1922",
+     "event": "Enters Escuela Nacional Preparatoria",
+     "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+    },
+    {
+     "date": "1925-09-17",
+     "event": "Bus-streetcar accident; begins painting in convalescence",
+     "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+    },
+    {
+     "date": "1929-08-21",
+     "event": "Marries Diego Rivera",
+     "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+    },
+    {
+     "date": "1938-11-01",
+     "event": "First solo exhibition, Julien Levy Gallery, New York",
+     "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+    },
+    {
+     "date": "1939-03",
+     "event": "Paris 'Mexique' exhibition; Louvre acquires The Frame",
+     "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+    },
+    {
+     "date": "1939-11",
+     "event": "Divorce from Rivera (low point)",
+     "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+    },
+    {
+     "date": "1940-12-08",
+     "event": "Remarries Rivera, San Francisco",
+     "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+    },
+    {
+     "date": "1953-04",
+     "event": "First solo exhibition in Mexico",
+     "source": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+    }
+   ]
+  },
+  {
+   "id": "henri-matisse",
+   "name": "Henri Matisse",
+   "category": "painter",
+   "date": "1869-12-31",
+   "time": "20:00",
+   "timeBasis": "LMT",
+   "place": "Le Cateau-Cambrésis, France",
+   "lat": 50.1036,
+   "lon": 3.5417,
+   "utcOffset": 0.2361,
+   "tzName": "Europe/Paris",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, Didier Geslain) https://www.astrotheme.com/astrology/Henri_Matisse",
+   "events": [
+    {
+     "date": "1890",
+     "event": "Takes up painting during convalescence",
+     "source": "https://en.wikipedia.org/wiki/Henri_Matisse"
+    },
+    {
+     "date": "1891",
+     "event": "Goes to Paris; Académie Julian",
+     "source": "https://en.wikipedia.org/wiki/Henri_Matisse"
+    },
+    {
+     "date": "1898-01-08",
+     "event": "Marries Amélie Parayre",
+     "source": "https://en.wikipedia.org/wiki/Henri_Matisse"
+    },
+    {
+     "date": "1904-06",
+     "event": "First solo exhibition, Galerie Vollard",
+     "source": "https://en.wikipedia.org/wiki/Henri_Matisse"
+    },
+    {
+     "date": "1905-10-18",
+     "event": "Salon d'Automne; Fauvism breakthrough",
+     "source": "https://en.wikipedia.org/wiki/Henri_Matisse"
+    },
+    {
+     "date": "1939",
+     "event": "Separation from Amélie",
+     "source": "https://en.wikipedia.org/wiki/Henri_Matisse"
+    },
+    {
+     "date": "1951-06-25",
+     "event": "Chapelle du Rosaire, Vence, consecrated (late peak)",
+     "source": "https://en.wikipedia.org/wiki/Henri_Matisse"
+    }
+   ]
+  },
+  {
+   "id": "paul-gauguin",
+   "name": "Paul Gauguin",
+   "category": "painter",
+   "date": "1848-06-07",
+   "time": "10:00",
+   "timeBasis": "LMT",
+   "place": "Paris, France",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "utcOffset": 0.1558,
+   "tzName": "Europe/Paris",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, Didier Geslain) https://www.astrotheme.com/astrology/Paul_Gauguin",
+   "events": [
+    {
+     "date": "1865-12",
+     "event": "Joins merchant marine",
+     "source": "https://en.wikipedia.org/wiki/Paul_Gauguin"
+    },
+    {
+     "date": "1873-11-22",
+     "event": "Marries Mette-Sophie Gad",
+     "source": "https://en.wikipedia.org/wiki/Paul_Gauguin"
+    },
+    {
+     "date": "1876",
+     "event": "Landscape accepted at Paris Salon",
+     "source": "https://en.wikipedia.org/wiki/Paul_Gauguin"
+    },
+    {
+     "date": "1882-01",
+     "event": "Stock-market crash; leaves finance in 1883 (fall)",
+     "source": "https://en.wikipedia.org/wiki/Paul_Gauguin"
+    },
+    {
+     "date": "1885",
+     "event": "Poverty in Copenhagen; separation from family (low point)",
+     "source": "https://en.wikipedia.org/wiki/Paul_Gauguin"
+    },
+    {
+     "date": "1888-10-23",
+     "event": "Joins Van Gogh in Arles",
+     "source": "https://en.wikipedia.org/wiki/Paul_Gauguin"
+    },
+    {
+     "date": "1891-04-01",
+     "event": "Sails for Tahiti",
+     "source": "https://en.wikipedia.org/wiki/Paul_Gauguin"
+    },
+    {
+     "date": "1893-11",
+     "event": "Durand-Ruel exhibition of Tahiti works",
+     "source": "https://en.wikipedia.org/wiki/Paul_Gauguin"
+    }
+   ]
+  },
+  {
+   "id": "henri-de-toulouse-lautrec",
+   "name": "Henri de Toulouse-Lautrec",
+   "category": "painter",
+   "date": "1864-11-24",
+   "time": "06:00",
+   "timeBasis": "LMT",
+   "place": "Albi, France",
+   "lat": 43.9289,
+   "lon": 2.1464,
+   "utcOffset": 0.1431,
+   "tzName": "Europe/Paris",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, Didier Geslain) https://www.astrotheme.com/astrology/Henri_de_Toulouse-Lautrec",
+   "events": [
+    {
+     "date": "1878-05",
+     "event": "Breaks left femur (accident)",
+     "source": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec"
+    },
+    {
+     "date": "1882",
+     "event": "Trains with Bonnat, then Cormon, Paris",
+     "source": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec"
+    },
+    {
+     "date": "1884",
+     "event": "Settles in Montmartre",
+     "source": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec"
+    },
+    {
+     "date": "1888-02",
+     "event": "Exhibits with Les XX, Brussels",
+     "source": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec"
+    },
+    {
+     "date": "1891",
+     "event": "Moulin Rouge – La Goulue poster (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec"
+    },
+    {
+     "date": "1893-02",
+     "event": "Exhibition at Boussod, Valadon et Cie",
+     "source": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec"
+    },
+    {
+     "date": "1899-03",
+     "event": "Confined to sanatorium at Neuilly (low point); released May 1899",
+     "source": "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec"
+    }
+   ]
+  },
+  {
+   "id": "leonardo-da-vinci",
+   "name": "Leonardo da Vinci",
+   "category": "painter",
+   "date": "1452-04-23",
+   "time": "21:40",
+   "timeBasis": "LMT",
+   "place": "Vinci (Anchiano), Italy",
+   "lat": 43.7867,
+   "lon": 10.9269,
+   "utcOffset": 0.7285,
+   "tzName": "Europe/Rome",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Grandfather's notarial note (Astrotheme, Lois Rodden) https://www.astrotheme.com/astrology/Leonardo_da_Vinci; recorded as 14 April 1452 Julian (Gregorian +9 days). Alternative reading: 15 April Julian (24 April Gregorian) ~22:30, 'third hour of the night' https://brunelleschi.imss.fi.it/itineraries/itinerary/Childhood.html",
+   "events": [
+    {
+     "date": "1466",
+     "event": "Apprenticed to Verrocchio, Florence (approximate year)",
+     "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    },
+    {
+     "date": "1472",
+     "event": "Enrolled in Compagnia di San Luca painters' guild",
+     "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    },
+    {
+     "date": "1476-04",
+     "event": "Anonymous accusation; dismissed June 1476 (low point; Julian date)",
+     "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    },
+    {
+     "date": "1482",
+     "event": "Moves to Milan to serve Ludovico Sforza",
+     "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    },
+    {
+     "date": "1498",
+     "event": "Completes The Last Supper (peak)",
+     "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    },
+    {
+     "date": "1499",
+     "event": "French invasion, fall of Sforza; leaves Milan",
+     "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    },
+    {
+     "date": "1516",
+     "event": "Moves to France at invitation of Francis I",
+     "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    },
+    {
+     "date": "1519-05-12",
+     "event": "Dies at Amboise (2 May 1519 Julian)",
+     "source": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+    }
+   ]
+  },
+  {
+   "id": "salvador-dali",
+   "name": "Salvador Dalí",
+   "category": "painter",
+   "date": "1904-05-11",
+   "time": "08:45",
+   "timeBasis": "zone",
+   "place": "Figueres, Catalonia, Spain",
+   "lat": 42.2667,
+   "lon": 2.9617,
+   "utcOffset": 0,
+   "tzName": "Europe/Madrid",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Astrotheme AA, birth record, Lois Rodden (search snippet) https://www.astrotheme.com/astrology/Salvador_Dal%C3%AD; 08:45 also in Wikipedia; PanchangBodh rates B (biography) - conflicting rating",
+   "events": [
+    {
+     "date": "1922",
+     "event": "Enters Real Academia de San Fernando, Madrid",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    },
+    {
+     "date": "1925-11-14",
+     "event": "First solo exhibition, Galeries Dalmau, Barcelona",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    },
+    {
+     "date": "1926-10",
+     "event": "Expelled from the Academy (fall)",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    },
+    {
+     "date": "1929-12",
+     "event": "Estranged from his father and expelled from the family home (low point)",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    },
+    {
+     "date": "1931",
+     "event": "The Persistence of Memory (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    },
+    {
+     "date": "1934-01-30",
+     "event": "Civil marriage to Gala",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    },
+    {
+     "date": "1940-08",
+     "event": "Emigrates to USA (until 1948)",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    },
+    {
+     "date": "1941-11-19",
+     "event": "MoMA retrospective opens",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    },
+    {
+     "date": "1974-09-28",
+     "event": "Teatro-Museo Dalí opens",
+     "source": "https://en.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+    }
+   ]
+  },
+  {
+   "id": "andy-warhol",
+   "name": "Andy Warhol",
+   "category": "painter",
+   "date": "1928-08-06",
+   "time": "06:30",
+   "timeBasis": "zone",
+   "place": "Pittsburgh, Pennsylvania, USA",
+   "lat": 40.4406,
+   "lon": -79.9959,
+   "utcOffset": -5,
+   "tzName": "America/New_York",
+   "rodden": "B",
+   "trust": "caution",
+   "source": "Biography (Astrotheme, Lois Rodden) https://www.astrotheme.com/astrology/Andy_Warhol; EST assumed - verify local DST in 1928 (could be -4)",
+   "events": [
+    {
+     "date": "1949",
+     "event": "BFA, Carnegie Institute of Technology; moves to New York",
+     "source": "https://en.wikipedia.org/wiki/Andy_Warhol"
+    },
+    {
+     "date": "1952-06-16",
+     "event": "First solo show, Hugo Gallery, New York",
+     "source": "https://en.wikipedia.org/wiki/Andy_Warhol"
+    },
+    {
+     "date": "1962-07-09",
+     "event": "Campbell's Soup Cans, Ferus Gallery (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Andy_Warhol"
+    },
+    {
+     "date": "1962-11-06",
+     "event": "Stable Gallery solo show, New York",
+     "source": "https://en.wikipedia.org/wiki/Andy_Warhol"
+    },
+    {
+     "date": "1968-06-03",
+     "event": "Shot by Valerie Solanas (crisis)",
+     "source": "https://en.wikipedia.org/wiki/Andy_Warhol"
+    },
+    {
+     "date": "1969",
+     "event": "Co-founds Interview magazine",
+     "source": "https://en.wikipedia.org/wiki/Andy_Warhol"
+    }
+   ]
+  },
+  {
+   "id": "claude-monet",
+   "name": "Claude Monet",
+   "category": "painter",
+   "date": "1840-11-14",
+   "time": "",
+   "timeBasis": "LMT",
+   "place": "Paris 9e, France",
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "utcOffset": 0.1558,
+   "tzName": "Europe/Paris",
+   "rodden": "X",
+   "trust": "untimed",
+   "source": "Official source, untimed (Astrotheme 'AAX', Sy Scholfield) https://www.astrotheme.com/astrology/Claude_Monet - NO BIRTH TIME",
+   "events": [
+    {
+     "date": "1858",
+     "event": "Meets Boudin; takes up plein-air painting",
+     "source": "https://en.wikipedia.org/wiki/Claude_Monet"
+    },
+    {
+     "date": "1865-05",
+     "event": "Two seascapes accepted at Salon",
+     "source": "https://en.wikipedia.org/wiki/Claude_Monet"
+    },
+    {
+     "date": "1870-06-28",
+     "event": "Marries Camille Doncieux; then London during war",
+     "source": "https://en.wikipedia.org/wiki/Claude_Monet"
+    },
+    {
+     "date": "1874-04-15",
+     "event": "First Impressionist exhibition (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Claude_Monet"
+    },
+    {
+     "date": "1879-09-05",
+     "event": "Camille dies amid poverty at Vétheuil (low point)",
+     "source": "https://en.wikipedia.org/wiki/Claude_Monet"
+    },
+    {
+     "date": "1883-04",
+     "event": "Moves to Giverny",
+     "source": "https://en.wikipedia.org/wiki/Claude_Monet"
+    },
+    {
+     "date": "1891-05",
+     "event": "Haystacks series success at Durand-Ruel (rise)",
+     "source": "https://en.wikipedia.org/wiki/Claude_Monet"
+    },
+    {
+     "date": "1892-07-16",
+     "event": "Marries Alice Hoschedé",
+     "source": "https://en.wikipedia.org/wiki/Claude_Monet"
+    }
+   ]
+  },
+  {
+   "id": "steve-jobs",
+   "name": "Steve Jobs",
+   "category": "fall-rise",
+   "date": "1955-02-24",
+   "time": "19:15",
+   "timeBasis": "zone",
+   "place": "San Francisco, California, USA",
+   "lat": 37.7749,
+   "lon": -122.4194,
+   "utcOffset": -8,
+   "tzName": "America/Los_Angeles",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, Lois Rodden) https://www.astrotheme.com/astrology/Steve_Jobs",
+   "events": [
+    {
+     "date": "1972-09",
+     "event": "Enters Reed College; drops out after one semester",
+     "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+    },
+    {
+     "date": "1976-04-01",
+     "event": "Co-founds Apple",
+     "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+    },
+    {
+     "date": "1984-01-24",
+     "event": "Macintosh launch (peak)",
+     "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+    },
+    {
+     "date": "1985-09-17",
+     "event": "Resigns from Apple after boardroom defeat (fall)",
+     "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+    },
+    {
+     "date": "1991-03-18",
+     "event": "Marries Laurene Powell",
+     "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+    },
+    {
+     "date": "1995-11-22",
+     "event": "Toy Story released; Pixar IPO 29 Nov 1995 (rise)",
+     "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+    },
+    {
+     "date": "1997-09-16",
+     "event": "Becomes interim Apple CEO (return)",
+     "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+    },
+    {
+     "date": "2007-01-09",
+     "event": "iPhone announced",
+     "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+    }
+   ]
+  },
+  {
+   "id": "walt-disney",
+   "name": "Walt Disney",
+   "category": "fall-rise",
+   "date": "1901-12-05",
+   "time": "00:35",
+   "timeBasis": "zone",
+   "place": "Chicago, Illinois, USA",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "utcOffset": -6,
+   "tzName": "America/Chicago",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "From memory/autobiography (Astrotheme, Marion March) https://www.astrotheme.com/astrology/Walt_Disney",
+   "events": [
+    {
+     "date": "1918",
+     "event": "Red Cross ambulance driver in France",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+    },
+    {
+     "date": "1922-05",
+     "event": "Incorporates Laugh-O-Gram Films, Kansas City",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+    },
+    {
+     "date": "1923-07",
+     "event": "Laugh-O-Gram bankrupt; moves to Hollywood (low point)",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+    },
+    {
+     "date": "1923-10-16",
+     "event": "Disney Brothers Cartoon Studio founded",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+    },
+    {
+     "date": "1925-07-13",
+     "event": "Marries Lillian Bounds",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+    },
+    {
+     "date": "1928-02",
+     "event": "Loses Oswald the Lucky Rabbit rights and staff (fall)",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+    },
+    {
+     "date": "1928-11-18",
+     "event": "Steamboat Willie premieres (rise)",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+    },
+    {
+     "date": "1937-12-21",
+     "event": "Snow White premieres (peak)",
+     "source": "https://en.wikipedia.org/wiki/Walt_Disney"
+    }
+   ]
+  },
+  {
+   "id": "oprah-winfrey",
+   "name": "Oprah Winfrey",
+   "category": "fall-rise",
+   "date": "1954-01-29",
+   "time": "04:30",
+   "timeBasis": "zone",
+   "place": "Kosciusko, Mississippi, USA",
+   "lat": 33.0576,
+   "lon": -89.5876,
+   "utcOffset": -6,
+   "tzName": "America/Chicago",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "From memory/autobiography (Astrotheme, Lois Rodden) https://www.astrotheme.com/astrology/Oprah_Winfrey",
+   "events": [
+    {
+     "date": "1971",
+     "event": "Enters Tennessee State University",
+     "source": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
+    },
+    {
+     "date": "1973",
+     "event": "News co-anchor, WTVF-TV Nashville",
+     "source": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
+    },
+    {
+     "date": "1976",
+     "event": "Co-anchor at WJZ-TV Baltimore",
+     "source": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
+    },
+    {
+     "date": "1977",
+     "event": "Removed from anchor desk (fall)",
+     "source": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
+    },
+    {
+     "date": "1978-08-14",
+     "event": "Co-hosts People Are Talking",
+     "source": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
+    },
+    {
+     "date": "1984-01-02",
+     "event": "Takes over AM Chicago (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
+    },
+    {
+     "date": "1986-09-08",
+     "event": "Oprah Winfrey Show national syndication (peak)",
+     "source": "https://en.wikipedia.org/wiki/Oprah_Winfrey"
+    }
+   ]
+  },
+  {
+   "id": "malcolm-x",
+   "name": "Malcolm X",
+   "category": "fall-rise",
+   "date": "1925-05-19",
+   "time": "22:25",
+   "timeBasis": "zone",
+   "place": "Omaha, Nebraska, USA",
+   "lat": 41.2565,
+   "lon": -95.9345,
+   "utcOffset": -6,
+   "tzName": "America/Chicago",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, Sy Scholfield) https://www.astrotheme.com/astrology/Malcolm_X",
+   "events": [
+    {
+     "date": "1931-09-28",
+     "event": "Father Earl Little dies",
+     "source": "https://en.wikipedia.org/wiki/Malcolm_X"
+    },
+    {
+     "date": "1946-02",
+     "event": "Sentenced to 8-10 years for burglary (low point)",
+     "source": "https://en.wikipedia.org/wiki/Malcolm_X"
+    },
+    {
+     "date": "1952-08-07",
+     "event": "Paroled (rise begins)",
+     "source": "https://en.wikipedia.org/wiki/Malcolm_X"
+    },
+    {
+     "date": "1954-06",
+     "event": "Minister of Temple No. 7, Harlem",
+     "source": "https://en.wikipedia.org/wiki/Malcolm_X"
+    },
+    {
+     "date": "1958-01-14",
+     "event": "Marries Betty Sanders (Shabazz)",
+     "source": "https://en.wikipedia.org/wiki/Malcolm_X"
+    },
+    {
+     "date": "1963-12",
+     "event": "Suspended by Elijah Muhammad (fall)",
+     "source": "https://en.wikipedia.org/wiki/Malcolm_X"
+    },
+    {
+     "date": "1964-04-13",
+     "event": "Departs on Hajj",
+     "source": "https://en.wikipedia.org/wiki/Malcolm_X"
+    }
+   ]
+  },
+  {
+   "id": "robert-downey-jr",
+   "name": "Robert Downey Jr.",
+   "category": "fall-rise",
+   "date": "1965-04-04",
+   "time": "13:10",
+   "timeBasis": "zone",
+   "place": "Manhattan, New York, USA",
+   "lat": 40.7831,
+   "lon": -73.9712,
+   "utcOffset": -5,
+   "tzName": "America/New_York",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "From memory/autobiography (Astrotheme, Marion March) https://www.astrotheme.com/astrology/Robert_Downey_Jr. - actor, check duplication",
+   "events": [
+    {
+     "date": "1985",
+     "event": "Saturday Night Live cast member",
+     "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+    },
+    {
+     "date": "1992-05-29",
+     "event": "Marries Deborah Falconer",
+     "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+    },
+    {
+     "date": "1992-12-25",
+     "event": "Chaplin released; Oscar nomination (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+    },
+    {
+     "date": "1996-06",
+     "event": "Arrested on drug and weapons charges (fall)",
+     "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+    },
+    {
+     "date": "1999-08-05",
+     "event": "Sentenced to three years in state prison (low point)",
+     "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+    },
+    {
+     "date": "2005-08-27",
+     "event": "Marries Susan Levin",
+     "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+    },
+    {
+     "date": "2008-05-02",
+     "event": "Iron Man released (rise)",
+     "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+    },
+    {
+     "date": "2024-03-10",
+     "event": "Academy Award, Best Supporting Actor",
+     "source": "https://en.wikipedia.org/wiki/Robert_Downey_Jr."
+    }
+   ]
+  },
+  {
+   "id": "muhammad-ali",
+   "name": "Muhammad Ali",
+   "category": "fall-rise",
+   "date": "1942-01-17",
+   "time": "18:35",
+   "timeBasis": "zone",
+   "place": "Louisville, Kentucky, USA",
+   "lat": 38.2527,
+   "lon": -85.7585,
+   "utcOffset": -6,
+   "tzName": "America/Kentucky/Louisville",
+   "rodden": "AA",
+   "trust": "timing",
+   "source": "Birth certificate/record (Astrotheme, Michel Gauquelin) https://www.astrotheme.com/astrology/Muhammad_Ali",
+   "events": [
+    {
+     "date": "1954-10",
+     "event": "Begins boxing training",
+     "source": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+    },
+    {
+     "date": "1960-09-05",
+     "event": "Olympic gold, Rome",
+     "source": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+    },
+    {
+     "date": "1964-02-25",
+     "event": "Wins world heavyweight title vs Liston (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+    },
+    {
+     "date": "1964-08-14",
+     "event": "Marries Sonji Roi",
+     "source": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+    },
+    {
+     "date": "1967-04-28",
+     "event": "Refuses induction; stripped of title (fall)",
+     "source": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+    },
+    {
+     "date": "1970-10-26",
+     "event": "Returns to ring vs Jerry Quarry",
+     "source": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+    },
+    {
+     "date": "1971-06-28",
+     "event": "Supreme Court overturns conviction",
+     "source": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+    },
+    {
+     "date": "1974-10-30",
+     "event": "Regains title vs Foreman, Kinshasa (rise)",
+     "source": "https://en.wikipedia.org/wiki/Muhammad_Ali"
+    }
+   ]
+  },
+  {
+   "id": "stephen-king",
+   "name": "Stephen King",
+   "category": "fall-rise",
+   "date": "1947-09-21",
+   "time": "01:30",
+   "timeBasis": "zone",
+   "place": "Portland, Maine, USA",
+   "lat": 43.6591,
+   "lon": -70.2568,
+   "utcOffset": -4,
+   "tzName": "America/New_York",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "From memory/autobiography (Astrotheme, Lois Rodden) https://www.astrotheme.com/astrology/Stephen_King; EDT assumed (1947 DST to 28 Sep) - verify",
+   "events": [
+    {
+     "date": "1967",
+     "event": "First professional story sale",
+     "source": "https://en.wikipedia.org/wiki/Stephen_King"
+    },
+    {
+     "date": "1970",
+     "event": "BA English, University of Maine",
+     "source": "https://en.wikipedia.org/wiki/Stephen_King"
+    },
+    {
+     "date": "1971-01-02",
+     "event": "Marries Tabitha Spruce",
+     "source": "https://en.wikipedia.org/wiki/Stephen_King"
+    },
+    {
+     "date": "1972",
+     "event": "Teacher at Hampden Academy, living in a trailer on little money (low point)",
+     "source": "https://en.wikipedia.org/wiki/Stephen_King"
+    },
+    {
+     "date": "1973-05",
+     "event": "Carrie paperback rights sold for $400,000 (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Stephen_King"
+    },
+    {
+     "date": "1974-04-05",
+     "event": "Carrie published",
+     "source": "https://en.wikipedia.org/wiki/Stephen_King"
+    },
+    {
+     "date": "1999-06-19",
+     "event": "Struck by a van (crisis)",
+     "source": "https://en.wikipedia.org/wiki/Stephen_King"
+    },
+    {
+     "date": "2003-11-19",
+     "event": "National Book Foundation Medal",
+     "source": "https://en.wikipedia.org/wiki/Stephen_King"
+    }
+   ]
+  },
+  {
+   "id": "arnold-schwarzenegger",
+   "name": "Arnold Schwarzenegger",
+   "category": "fall-rise",
+   "date": "1947-07-30",
+   "time": "04:10",
+   "timeBasis": "zone",
+   "place": "Thal/Graz, Austria",
+   "lat": 47.0707,
+   "lon": 15.4395,
+   "utcOffset": 2,
+   "tzName": "Europe/Vienna",
+   "rodden": "A",
+   "trust": "timing",
+   "source": "From memory/autobiography (Astrotheme, Lois Rodden) https://www.astrotheme.com/astrology/Arnold_Schwarzenegger; Austrian summer time 1947 assumed - verify; actor and politician, check duplication",
+   "events": [
+    {
+     "date": "1965",
+     "event": "Army service; Junior Mr. Europe",
+     "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger"
+    },
+    {
+     "date": "1967-09",
+     "event": "NABBA Mr. Universe, London (breakthrough)",
+     "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger"
+    },
+    {
+     "date": "1968",
+     "event": "Emigrates to USA",
+     "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger"
+    },
+    {
+     "date": "1970",
+     "event": "First Mr. Olympia; film debut poorly received",
+     "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger"
+    },
+    {
+     "date": "1983-09-16",
+     "event": "Becomes US citizen",
+     "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger"
+    },
+    {
+     "date": "1984-10-26",
+     "event": "The Terminator released (peak)",
+     "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger"
+    },
+    {
+     "date": "1986-04-26",
+     "event": "Marries Maria Shriver",
+     "source": "https://en.wikipedia.org/wiki/Arnold_Schwarzenegger"
+    }
+   ]
+  },
+  {
+   "id": "j-k-rowling",
+   "name": "J.K. Rowling",
+   "category": "fall-rise",
+   "date": "1965-07-31",
+   "time": "21:10",
+   "timeBasis": "zone",
+   "place": "Yate, Gloucestershire, England",
+   "lat": 51.5402,
+   "lon": -2.418,
+   "utcOffset": 1,
+   "tzName": "Europe/London",
+   "rodden": "C",
+   "trust": "unsafe",
+   "source": "Rectified from approximate time (Astrotheme, Lois Rodden) https://www.astrotheme.com/astrology/J._K._Rowling - FLAGGED, low reliability",
+   "events": [
+    {
+     "date": "1986",
+     "event": "BA French and Classics, University of Exeter",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling"
+    },
+    {
+     "date": "1990-06",
+     "event": "Conceives Harry Potter on a train",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling"
+    },
+    {
+     "date": "1990-12-30",
+     "event": "Mother dies",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling"
+    },
+    {
+     "date": "1991",
+     "event": "Moves to Porto, Portugal to teach English",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling"
+    },
+    {
+     "date": "1992-10-16",
+     "event": "Marries Jorge Arantes",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling"
+    },
+    {
+     "date": "1993-12",
+     "event": "Settles in Edinburgh as single parent on state benefits (low point)",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling"
+    },
+    {
+     "date": "1997-06-26",
+     "event": "Philosopher's Stone published (rise)",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling"
+    },
+    {
+     "date": "2001-12-26",
+     "event": "Marries Neil Murray",
+     "source": "https://en.wikipedia.org/wiki/J._K._Rowling"
+    }
+   ]
+  },
+  {
+   "id": "dhirubhai-ambani",
+   "name": "Dhirubhai Ambani",
+   "category": "fall-rise",
+   "flaggedNote": "fell-then-rose (flagged supplementary)",
+   "date": "1932-12-28",
+   "time": "06:37",
+   "timeBasis": "zone",
+   "place": "Chorwad, Junagadh State (now Gujarat), India",
+   "lat": 21.03,
+   "lon": 70.25,
+   "utcOffset": 5.5,
+   "tzName": "Asia/Kolkata",
+   "rodden": "unrated",
+   "trust": "untimed",
+   "source": "Astrology sites only: AstroSage citing 'Astrology of Professions' (Pathak), chart placed at Veraval https://www.astrosage.com/celebrity-horoscope/dhirubhai-ambani-horoscope.asp; AAPS 'Regional Standard Time' https://aaps.space/kundli/dhirubhai-ambani/. Clock basis unresolved: IST +5.5 assumed here but Bombay Time +4.85 or LMT +4.68 possible. Coordinates approximate. No birth record.",
+   "events": [
+    {
+     "date": "1949",
+     "event": "Goes to Aden; works at A. Besse & Co. (approximate)",
+     "source": "https://en.wikipedia.org/wiki/Dhirubhai_Ambani"
+    },
+    {
+     "date": "1955",
+     "event": "Marries Kokilaben",
+     "source": "https://en.wikipedia.org/wiki/Dhirubhai_Ambani"
+    },
+    {
+     "date": "1958",
+     "event": "Returns to Bombay; starts yarn-trading firm (Reliance precursor)",
+     "source": "https://en.wikipedia.org/wiki/Dhirubhai_Ambani"
+    },
+    {
+     "date": "1966",
+     "event": "Naroda textile mill opens",
+     "source": "https://en.wikipedia.org/wiki/Dhirubhai_Ambani"
+    },
+    {
+     "date": "1977",
+     "event": "Reliance Textiles IPO",
+     "source": "https://en.wikipedia.org/wiki/Dhirubhai_Ambani"
+    }
+   ]
+  }
+ ]
+}

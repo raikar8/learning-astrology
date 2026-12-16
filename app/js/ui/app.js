@@ -8,6 +8,7 @@ import { northChart, southChart } from './charts.js';
 import { PLACES, TIME_ZONES } from '../data/places.js';
 import { parseCoordinates, mapsUrl } from './coords.js';
 import { parseCities, searchCities, cityLabel } from './cities.js';
+import { loadCases, renderLibrary, renderCaseStudy, caseInput } from './cases-ui.js';
 import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
 import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
 import { computeStrength, SEVEN, VIMSHOPAKA_SCHEMES } from '../core/strength.js';
@@ -19,7 +20,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const badgeClass = (l) => (l.startsWith('CLASSICAL') ? 'CLASSICAL' : l.startsWith('MODERN') || l.startsWith('TR-NOTE') ? 'MODERN' : l.startsWith('DERIVED') ? 'DERIVED' : l.startsWith('UNVERIFIED') ? 'UNVERIFIED' : l.startsWith('STANDARD') ? 'STANDARD' : 'DERIVED');
 const badge = (l) => `<span class="badge ${badgeClass(l)}">${esc(l)}</span>`;
 
-const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north' };
+const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' } };
 const form = $('#birthForm');
 
 // ---------- form setup ----------
@@ -96,7 +97,7 @@ for (const r of $$('input[name=tzMode]')) {
 $('#style').addEventListener('change', (e) => {
   state.style = e.target.value;
   localStorage.setItem('jll.style', state.style);
-  if (state.chart) renderChartTab();
+  if (state.chart) { renderChartTab(); renderVargas(); }
 });
 
 function readForm() {
@@ -104,9 +105,9 @@ function readForm() {
   const [hour, minute, second = 0] = form.time.value.split(':').map(Number);
   let offsetMinutes = 0;
   if (form.tzMode.value === 'offset') {
-    const m = form.offset.value.trim().match(/^([+-])?(\d{1,2}):(\d{2})$/);
-    if (!m) throw new Error('Offset must look like +05:30 or -04:00');
-    offsetMinutes = (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +m[3]);
+    const m = form.offset.value.trim().match(/^([+-])?(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+    if (!m) throw new Error('Offset must look like +05:30, -04:00 or +05:21:10');
+    offsetMinutes = (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +m[3] + (+m[4] || 0) / 60);
   }
   return {
     input: {
@@ -145,6 +146,7 @@ function fillForm(input, settings) {
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  state.caseRec = null;
   build();
 });
 $('#nowBtn').addEventListener('click', () => {
@@ -215,6 +217,7 @@ $('#savedList').addEventListener('click', (e) => {
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
   $$('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
   $$('.tabpanel').forEach((p) => p.classList.toggle('active', p.dataset.panel === b.dataset.tab));
+  if (b.dataset.tab === 'cases' && !$('#caseLib .casegrid')) renderCaseLibrary();
 }));
 
 function renderAll() {
@@ -229,6 +232,28 @@ function renderAll() {
   renderYogas();
   renderStrength();
   renderAshtakavarga();
+  renderCases();
+}
+
+// ---------- case studies ----------
+$('[data-panel=cases]').innerHTML = '<div id="caseStudy"></div><div id="caseLib"><p class="muted">Loading the case library…</p></div>';
+function renderCases() {
+  const el = $('#caseStudy');
+  if (state.caseRec && state.chart) renderCaseStudy(el, state.chart, state.caseRec, { esc, badge }); else el.innerHTML = '';
+}
+async function renderCaseLibrary() {
+  const db = await loadCases();
+  renderLibrary($('#caseLib'), db, {
+    esc, filter: state.caseFilter,
+    onFilter: (f) => { state.caseFilter = f; renderCaseLibrary(); },
+    onPick: (rec) => {
+      fillForm(caseInput(rec));
+      $('#coordsMsg').textContent = `Case study: ${rec.name}, ${rec.place} — birth time ${rec.time || '(none)'} at UTC${caseInput(rec).offsetText} as the source records it.`;
+      state.caseRec = rec;
+      build();
+      $('[data-panel=cases]').scrollIntoView({ behavior: 'smooth' });
+    },
+  });
 }
 
 // ---------- chart tab ----------
@@ -343,11 +368,19 @@ function renderVargas() {
     }).join('');
     return `<tr><td><b>${p.name}</b></td>${cells}</tr>`;
   }).join('');
+  const grid = VARGA_LIST.map((n) => `<div class="chartbox vchart" data-n="${n}">
+      <header><span>D${n} ${esc(VARGA_NAMES[n])}</span></header>
+      ${drawChart(n, `D${n}`)}
+      <div class="legend">${esc(VARGA_USES[n])} <span class="muted">(BPHS 7.1–8)</span></div></div>`).join('');
   $('[data-panel=vargas]').innerHTML = `
-    <div class="card small">Each cell is the sign a point occupies in that divisional chart. Click any cell to see the arithmetic: the part number, the start-sign rule from BPHS (Santhanam) 6.5–41, and the result.
-    Highlighted D9 cells are vargottama. Rule summary: with s = sign, d = degrees in sign and i = floor(d × N ÷ 30), every varga except D2 and D30 is (start + i) mod 12 — only the start-sign rule changes ${badge('DERIVED')}.</div>
-    <div class="tablewrap"><table><thead><tr><th>Point</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="card small">All sixteen divisional charts of BPHS (Santhanam) 6, drawn in the ${state.style === 'north' ? 'North' : 'South'} Indian style (switch at the top right). Each chart's Lagna is the sign the Lagna falls in for that division. Under each chart: what BPHS 7.1–8 says to consult it for ${badge('CLASSICAL')}. Click a planet for the arithmetic: the part number, the start-sign rule from BPHS 6.5–41, and the result.
+    Rule summary: with s = sign, d = degrees in sign and i = floor(d × N ÷ 30), every varga except D2 and D30 is (start + i) mod 12 — only the start-sign rule changes ${badge('DERIVED')}. Higher vargas (D16 and above) change every few minutes of birth time: check the Birth-time sensitivity tab before relying on them.</div>
+    <div class="vgrid">${grid}</div>
+    <details class="absent-list"><summary><b>Table view</b> — every point's sign in every varga (D9 vargottama highlighted)</summary>
+      <div class="tablewrap"><table><thead><tr><th>Point</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+    </details>`;
   $$('[data-panel=vargas] td.cell').forEach((td) => td.addEventListener('click', () => openPoint(td.dataset.point, +td.dataset.n)));
+  $$('[data-panel=vargas] .vchart .pl').forEach((t) => t.addEventListener('click', () => openPoint(t.dataset.point, +t.closest('.vchart').dataset.n)));
 }
 
 // ---------- dasha ----------

@@ -1,7 +1,9 @@
 // Test suite: checks the app's calculations against Swiss Ephemeris reference values and
 // against the worked examples in the research notes. Run: npm test
 import { readFileSync } from 'node:fs';
-import { computeChart } from '../app/js/core/chart.js';
+import { computeChart, DEFAULT_SETTINGS } from '../app/js/core/chart.js';
+import { caseInput, eventContext, eventSpan, offsetText } from '../app/js/core/cases.js';
+import { pratyantars, siderealAt } from '../app/js/core/timing.js';
 import { varga } from '../app/js/core/vargas.js';
 import { nakshatraOf, vimshottari, lordships } from '../app/js/core/jyotish.js';
 import { julianDay, localToUtc } from '../app/js/core/time.js';
@@ -270,6 +272,22 @@ check('Place search: old names "Bombay", "Madras", "Calcutta", "Poona" find toda
 check('Place search: small towns (Ratnagiri, Udupi) and accents ("aurangabad" → both Aurangabads)', top('ratnagiri').startsWith('Ratnagiri|IN') && top('udupi').startsWith('Udupi|IN') && searchCities(cdb, 'aurangabad', 12, cn).filter((p) => p.cc === 'IN' && /^Aurang/.test(p.name)).length >= 2);
 check('Place search: ", country" narrows ("london, canada" → London, CA, America/Toronto)', top('london, canada') === 'London|CA|America/Toronto', top('london, canada'));
 check('Place search: label carries coordinates to tell same-named places apart', cityLabel(searchCities(cdb, 'mumbai', 1, cn)[0], cn) === 'Mumbai, India (19.07, 72.88)');
+// 15. Case studies and timing helpers.
+const cases = JSON.parse(readFileSync(new URL('../app/data/cases.json', import.meta.url), 'utf8')).cases;
+let caseErr = 0;
+for (const r of cases) { try { const cc = computeChart(caseInput(r), DEFAULT_SETTINGS); for (const ev of r.events) if (!eventContext(cc, ev)) caseErr++; } catch { caseErr++; } }
+check(`Case library: all ${cases.length} charts compute and every event date parses`, cases.length >= 80 && caseErr === 0, `${caseErr} problems`);
+check('Case library: every chart has a Rodden rating and a source', cases.every((r) => r.rodden && r.source));
+const ein = computeChart(caseInput(cases.find((r) => r.id === 'albert-einstein')), DEFAULT_SETTINGS);
+check('Einstein (AA, 11:30 LMT Ulm): Gemini Lagna, Moon in Jyeshtha', SIGNS[ein.lagnaSign] === 'Gemini' && ein.points.Mo.nak.name === 'Jyeshtha', `${SIGNS[ein.lagnaSign]}, ${ein.points.Mo.nak.name}`);
+check('Offset text keeps seconds (Madras time +05:21:10)', offsetText(5 + 21 / 60 + 10 / 3600) === '+05:21:10' && offsetText(-4) === '-04:00');
+check('Event dates: year, month and day precision', eventSpan('1933').precision === 'year' && eventSpan('1905-09').precision === 'month' && eventSpan('1905-09-26').precision === 'day');
+{
+  const md = ein.dasha.periods[2]; const ad = md.antar[4]; const pd = pratyantars(md.lord, ad);
+  check('Pratyantardashas: nine, starting with the antardasha lord, filling the antardasha exactly', pd.length === 9 && pd[0].lord === ad.lord && Math.abs(pd[8].end - ad.end) < 1);
+  const sAt = siderealAt(ein.utcMs, ein.settings);
+  check('Transit positions at the birth moment equal the natal positions', ['Su', 'Mo', 'Ju', 'Sa', 'Ra'].every((p) => Math.abs(sAt[p].lon - ein.points[p].lon) < 1e-9));
+}
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));
 check('Hora bala: Sunday 06:30 Bengaluru (first hora) → Sun', part(sun1, 'Su', 'Hora (hour lord)') === 60);
