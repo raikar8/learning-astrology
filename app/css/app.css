@@ -201,3 +201,18 @@ tr.sav td { border-top: 2px solid var(--line, #ccc); font-weight: 600; }
 .tl-h + text { fill: var(--ink); }
 .evnum { display: inline-block; min-width: 1.4em; padding: 0 .2em; border-radius: 999px; color: #fff; text-align: center; font-size: .8rem; font-weight: 700; }
 .case-events td { vertical-align: top; }
+
+/* Life areas */
+.evbars { width: 100%; max-width: 640px; height: auto; display: block; margin: .4rem 0; }
+.ev-lab { font-size: 11px; fill: var(--ink); }
+.ev-num { font-size: 11px; fill: var(--muted); }
+.ev-plus { fill: #2f855a; opacity: .8; } .ev-minus { fill: #c53030; opacity: .75; }
+.gates { display: flex; flex-wrap: wrap; gap: .35rem; margin: .3rem 0 .5rem; }
+.gate { font-size: .8rem; padding: .15rem .5rem; border-radius: 6px; border: 1px solid var(--line); }
+.gate.ok { background: #e6f4ea; border-color: #9fd3ad; } .gate.no { background: #fbeaea; border-color: #e3a3a3; }
+table.checks { width: 100%; border-collapse: collapse; }
+table.checks td { vertical-align: top; padding: .4rem .4rem; border-bottom: 1px solid var(--line); }
+table.checks td:last-child { width: 32%; }
+.pol { display: inline-block; width: 1.4em; height: 1.4em; line-height: 1.4em; text-align: center; border-radius: 50%; font-weight: 700; color: #fff; }
+.pol.plus { background: #2f855a; } .pol.minus { background: #c53030; } .pol.zero { background: #a0aec0; }
+.wt { font-size: .72rem; font-weight: 700; padding: 0 .3rem; border: 1px solid var(--line); border-radius: 4px; }

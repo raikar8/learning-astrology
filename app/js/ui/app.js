@@ -9,6 +9,7 @@ import { PLACES, TIME_ZONES } from '../data/places.js';
 import { parseCoordinates, mapsUrl } from './coords.js';
 import { parseCities, searchCities, cityLabel } from './cities.js';
 import { loadCases, renderLibrary, renderCaseStudy, caseInput } from './cases-ui.js';
+import { renderLifeAreas } from './lifeareas-ui.js';
 import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
 import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
 import { computeStrength, SEVEN, VIMSHOPAKA_SCHEMES } from '../core/strength.js';
@@ -20,7 +21,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const badgeClass = (l) => (l.startsWith('CLASSICAL') ? 'CLASSICAL' : l.startsWith('MODERN') || l.startsWith('TR-NOTE') ? 'MODERN' : l.startsWith('DERIVED') ? 'DERIVED' : l.startsWith('UNVERIFIED') ? 'UNVERIFIED' : l.startsWith('STANDARD') ? 'STANDARD' : 'DERIVED');
 const badge = (l) => `<span class="badge ${badgeClass(l)}">${esc(l)}</span>`;
 
-const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' } };
+const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null };
 const form = $('#birthForm');
 
 // ---------- form setup ----------
@@ -218,6 +219,7 @@ $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
   $$('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
   $$('.tabpanel').forEach((p) => p.classList.toggle('active', p.dataset.panel === b.dataset.tab));
   if (b.dataset.tab === 'cases' && !$('#caseLib .casegrid')) renderCaseLibrary();
+  if (b.dataset.tab === 'lifeareas') renderLifeTab();
 }));
 
 function renderAll() {
@@ -233,6 +235,18 @@ function renderAll() {
   renderStrength();
   renderAshtakavarga();
   renderCases();
+  state.laDone = null;
+  if ($('[data-panel=lifeareas]').classList.contains('active')) renderLifeTab();
+}
+
+// ---------- life areas (rendered when its tab is open: the transit path takes a moment) ----------
+function renderLifeTab() {
+  if (!state.chart || state.laDone === state.lifeArea) return;
+  renderLifeAreas($('[data-panel=lifeareas]'), state.chart, state.strength, state.yogas, {
+    area: state.lifeArea, caseRec: state.caseRec,
+    onArea: (a) => { state.lifeArea = a; state.laDone = null; renderLifeTab(); },
+  }, { esc, badge });
+  state.laDone = state.lifeArea;
 }
 
 // ---------- case studies ----------

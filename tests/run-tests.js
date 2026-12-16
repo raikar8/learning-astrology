@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { computeChart, DEFAULT_SETTINGS } from '../app/js/core/chart.js';
 import { caseInput, eventContext, eventSpan, offsetText } from '../app/js/core/cases.js';
 import { pratyantars, siderealAt } from '../app/js/core/timing.js';
+import { lifeArea, charaKarakas, arudha, WEIGHT } from '../app/js/core/lifeareas.js';
+import { SIGN_LORDS, PLANET_NAMES } from '../app/js/core/constants.js';
 import { varga } from '../app/js/core/vargas.js';
 import { nakshatraOf, vimshottari, lordships } from '../app/js/core/jyotish.js';
 import { julianDay, localToUtc } from '../app/js/core/time.js';
@@ -287,6 +289,22 @@ check('Event dates: year, month and day precision', eventSpan('1933').precision 
   check('Pratyantardashas: nine, starting with the antardasha lord, filling the antardasha exactly', pd.length === 9 && pd[0].lord === ad.lord && Math.abs(pd[8].end - ad.end) < 1);
   const sAt = siderealAt(ein.utcMs, ein.settings);
   check('Transit positions at the birth moment equal the natal positions', ['Su', 'Mo', 'Ju', 'Sa', 'Ra'].every((p) => Math.abs(sAt[p].lon - ein.points[p].lon) < 1e-9));
+}
+// 16. Life areas.
+{
+  const st = computeStrength(ein);
+  const res = ['career', 'study', 'travel', 'marriage'].map((a) => lifeArea(ein, st, a, {}));
+  check('Life areas: every check carries a source, a label and a weight class', res.every((r) => r.checks.every((k) => k.source && k.label && k.weight in WEIGHT)));
+  check('Life areas: modern checks never enter the classical tally; gates are never summed', res.every((r) => !r.tally.cols.classical.items.some((x) => /-M\d/.test(x)) && r.tally.gates.every((g) => g.weight === 'G')));
+  const ck = charaKarakas(ein, 8);
+  const degs = ck.order.map((x) => x.deg);
+  check('Chara karakas (8): degrees in sign descending, Rahu counted as 30 − d', ck.order.length === 8 && degs.every((d, i) => i === 0 || d <= degs[i - 1]) && Math.abs(ck.order.find((x) => x.p === 'Ra').deg - (30 - ein.points.Ra.deg)) < 1e-9);
+  // Einstein: 12th from Gemini = Taurus; Venus in Pisces is 11th from Taurus; 11th from Pisces = Capricorn.
+  check('Upapada by hand: Einstein 12th Taurus, Venus in Pisces → Capricorn', SIGNS[arudha(ein, 1).sign] === 'Capricorn', SIGNS[arudha(ein, 1).sign]);
+  const prof = res[0].checks.find((k) => k.id === 'CAR-10');
+  // 10th from Gemini = Pisces, lord Jupiter; Jupiter's navamsa sign lord = profession planet from the Lagna.
+  const navLord = SIGN_LORDS[ein.points.Ju.vargas[9].sign];
+  check(`Profession planet (Phal. 5.1) from the Lagna = lord of the 10th lord's navamsa sign (${navLord})`, prof.title.includes(`Lagna → ${PLANET_NAMES[navLord]}`));
 }
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));
