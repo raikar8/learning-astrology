@@ -186,8 +186,9 @@ export function marriageTiming(c, strength, fromMs, toMs, stepDays = 7) {
 export { NAKSHATRAS, nakshatraOf, lordOf };
 
 // ---------- star-level transit rules (Phaladeepika 26.28, 26.42–47) ----------
-// Read from the 1950 V. Subrahmanya Sastri translation (OCR). 26.26–27 (the seven-line vedha diagram)
-// are NOT computed: the diagram is illegible in the scan read, and no list of vedha pairs is given in the text.
+// Read from the 1950 V. Subrahmanya Sastri translation. The seven-line (saptashalaka) diagram of 26.26 was read
+// from the printed page image (p. 297; archive.org item Phaladeepika2ndEd.1950ByVSubrahmanyaSastri, scan page n331):
+// vertical lines join the north end (top) to the south end (bottom); horizontal lines join east to west.
 const starOf = (lon) => Math.floor(norm360(lon) / (360 / 27));
 const countFwd = (from, n) => (from + n - 1) % 27;
 const countBack = (from, n) => (from - (n - 1) + 27 * 2) % 27;
@@ -204,6 +205,24 @@ export const LATTA_EFFECT = {
 };
 /** Phal. 26.28: stars counted from the birth star that are hurt by a malefic's transit. */
 export const STARS_2628 = [19, 10, 3, 1, 23, 5, 7];
+
+/** Phal. 26.26 diagram, p. 297: the star at the other end of the same line. 14 lines, 28 stars with Abhijit. */
+export const SAPTASHALAKA = [
+  // horizontal lines, east end → west end (top to bottom)
+  ['Krittika', 'Shravana'], ['Rohini', 'Abhijit'], ['Mrigashira', 'Uttara Ashadha'], ['Ardra', 'Purva Ashadha'],
+  ['Punarvasu', 'Mula'], ['Pushya', 'Jyeshtha'], ['Ashlesha', 'Anuradha'],
+  // vertical lines, north end → south end (east to west)
+  ['Bharani', 'Magha'], ['Ashwini', 'Purva Phalguni'], ['Revati', 'Uttara Phalguni'], ['Uttara Bhadrapada', 'Hasta'],
+  ['Purva Bhadrapada', 'Chitra'], ['Shatabhisha', 'Swati'], ['Dhanishtha', 'Vishakha'],
+];
+const VEDHA_STAR = Object.fromEntries(SAPTASHALAKA.flatMap(([a, b]) => [[a, b], [b, a]]));
+export const vedhaStar = (name) => VEDHA_STAR[name];
+/** The three stars of 26.26 and what the verse says when the Sun is in their vedha star. */
+const TARGETS_2626 = [
+  { n: 1, name: 'Janma (birth star)', sun: 'danger to life (longevity: named, not described)' },
+  { n: 19, name: 'Adhana (19th)', sun: 'fear and anxiety' },
+  { n: 10, name: 'Karma (10th)', sun: 'loss of wealth' },
+];
 
 export function starTransits(c, ms) {
   const pos = siderealAt(ms, c.settings);
@@ -222,8 +241,19 @@ export function starTransits(c, ms) {
     return { p, star: s, n, listed, benefic: benefic(p),
       text: !listed ? '' : benefic(p) ? 'a benefic here: "failure in business will be the only result"' : 'a malefic here: the verse names danger to life (longevity, not described)' };
   });
+  // 26.26–27: a planet in the star that pierces the birth, 10th or 19th star.
+  const vedhas = [];
+  for (const t of TARGETS_2626) {
+    const target = (janma + t.n - 1) % 27; const tName = NAKSHATRAS[target]; const vName = vedhaStar(tName);
+    const inIt = vName === 'Abhijit' ? [] : PLANETS.filter((p) => NAKSHATRAS[starOf(pos[p].lon)] === vName);
+    vedhas.push({ ...t, target: tName, vedha: vName, abhijit: vName === 'Abhijit',
+      planets: inIt.map((p) => ({ p, benefic: benefic(p),
+        text: p === 'Su' ? `the Sun here: ${t.sun} (26.26)`
+          : benefic(p) ? 'a benefic here: "there will be no danger to life" (26.27)'
+          : 'a malefic other than the Sun here: the verse names death (26.27; longevity, not described)' })) });
+  }
   return {
-    janma, lattas, hits,
+    janma, lattas, hits, vedhas,
     combined: hits.length >= 2 ? `${hits.length} Lattas fall together on the birth star: Phal. 26.47 says the effect increases "twice or thrice" and only evil is to be predicted` : '',
     stars,
   };

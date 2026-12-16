@@ -1,7 +1,7 @@
 // Transits tab: Phaladeepika 26 and 23 applied to any date, verse by verse, plus a two-year grid.
 
 import { PLANET_NAMES, SIGNS, PLANETS } from '../core/constants.js';
-import { gocharaAt, KAKSHYA, THIRD, starTransits, STAR_NAME } from '../core/gochara.js';
+import { gocharaAt, KAKSHYA, THIRD, starTransits, STAR_NAME, SAPTASHALAKA } from '../core/gochara.js';
 import { dashaAt } from '../core/timing.js';
 import { eventArea } from '../core/cases.js';
 
@@ -45,7 +45,10 @@ function starCard(c, ms, esc, badge) {
       ${r.combined ? `<p><b>${esc(r.combined)}</b></p>` : `<p>${r.hits.length ? 'One Latta on the birth star.' : 'No Latta falls on the birth star on this date.'}</p>`}
       <p><b>Stars hurt by transits</b> (Phaladeepika 26.28): the 19th, 10th, 3rd, 1st, 23rd, 5th and 7th stars from the birth star.</p>
       ${st ? `<ul>${st}</ul>` : '<p>No planet is in one of these stars on this date.</p>'}
-      <p class="muted">Not computed, labelled UNVERIFIED: the seven-line vedha diagram of 26.26–27 (28 stars with Abhijit; the Sun or a malefic in the star that "pierces" the birth, 10th or 19th star). In the only edition read (V. Subrahmanya Sastri, 1950: the local scan and the wisdomlib copy) the diagram's labels are illegible and the text gives no list of pairs, so the app does not supply one from memory. Also not computed: 26.29 (birth stars on a day of a sign ingress or eclipse; longevity), and the Sarvatobhadra chakra of 26.48, which the translator quotes from other works. Notes: Ketu has no Latta count in 26.42–44 although 26.45 names "the Latta of Rahu and Ketu", so only Rahu's is computed; 26.45–46 give no effect for Mars or Saturn; Lattas count 27 stars.</p>
+      <p><b>Star vedha</b> (Phaladeepika 26.26–27, seven-line diagram). Seven horizontal and seven vertical lines; the 28 line-ends, counted from the north-east and starting with Krittika, carry the 28 stars with Abhijit. Two stars at the two ends of one line pierce each other. 26.26: the Sun in the star that pierces the birth star, the 19th (Adhana) or the 10th (Karma) star. 26.27: other malefics there "judged similarly"; benefics there, no danger.</p>
+      <div class="tablewrap"><table class="checks"><thead><tr><th>Star</th><th>Its vedha star (other end of the line)</th><th>Planets there now</th></tr></thead><tbody>${r.vedhas.map((v) => `<tr${v.planets.length ? ' class="hit"' : ''}><td>${esc(v.name)}: ${esc(v.target)}</td><td>${esc(v.vedha)}${v.abhijit ? ' — <span class="muted">not computed: Phaladeepika does not define Abhijit\'s span</span>' : ''}</td><td class="small">${v.planets.length ? v.planets.map((x) => `${N(x.p)}: ${esc(x.text)}`).join('<br>') : '—'}</td></tr>`).join('')}</tbody></table></div>
+      <details class="small"><summary>The diagram's 14 lines, as printed (p. 297)</summary><p>${SAPTASHALAKA.map(([a, b]) => `${a} — ${b}`).join(' · ')}</p><p class="muted">Source: Phaladeepika 26.26, V. Subrahmanya Sastri translation, 2nd ed. 1950, p. 297 (diagram read from the page image). The first seven are the horizontal lines (east end — west end), the last seven the vertical lines (north end — south end). A transiting planet's star is taken in the 27-star division, so a planet is never placed in Abhijit.</p></details>
+      <p class="muted">Not computed: 26.29 (birth stars on a day of a sign ingress or eclipse; longevity), and the Sarvatobhadra chakra of 26.48, which the translator quotes from other works. Notes: Ketu has no Latta count in 26.42–44 although 26.45 names "the Latta of Rahu and Ketu", so only Rahu's is computed; 26.45–46 give no effect for Mars or Saturn; Lattas count 27 stars.</p>
     </div>`;
 }
 
