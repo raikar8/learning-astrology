@@ -63,7 +63,7 @@
           <label class="inline"><input type="radio" name="tzMode" value="zone" checked> Zone (with history)</label>
           <label class="inline"><input type="radio" name="tzMode" value="offset"> Manual offset</label>
           <select name="timeZone" id="tzSelect"></select>
-          <input name="offset" type="text" placeholder="+05:30" pattern="[+-]?\d{1,2}:\d{2}" hidden>
+          <input name="offset" type="text" placeholder="+05:30" pattern="[+\-]?\d{1,2}:\d{2}(:\d{2})?" hidden>
         </fieldset>
         <details class="settings">
           <summary>Calculation settings</summary>
