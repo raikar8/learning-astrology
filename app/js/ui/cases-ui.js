@@ -10,7 +10,7 @@ export const CATEGORIES = [
   ['painter', 'Painters'], ['scientist', 'Scientists'], ['rose-fall', 'Rose then fell'], ['fall-rise', 'Fell then rose'],
 ];
 const CAT_NAME = Object.fromEntries(CATEGORIES);
-const AREA = { career: ['Career / status', '#2b6cb0'], study: ['Study', '#2f855a'], marriage: ['Marriage', '#b83280'], travel: ['Travel / residence', '#c05621'] };
+const AREA = { career: ['Career / status', 'var(--c-career)'], study: ['Study', 'var(--c-study)'], marriage: ['Marriage', 'var(--c-marriage)'], travel: ['Travel / residence', 'var(--c-travel)'] };
 const PCOL = { Su: '#e8a33d', Mo: '#9aa5b1', Ma: '#d64545', Me: '#3fa34d', Ju: '#e6c229', Ve: '#d98cb3', Sa: '#4a5a8a', Ra: '#7a6a58', Ke: '#a0785a' };
 const ordinal = (n) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
 const yr = (ms) => new Date(ms).getUTCFullYear();
@@ -100,7 +100,7 @@ function timeline(c, rec, rows) {
   // Events
   rows.forEach((r, i) => {
     const a = x(r.ctx.span.from); const b = x(r.ctx.span.to);
-    const col = AREA[r.ctx.area]?.[1] || '#555';
+    const col = AREA[r.ctx.area]?.[1] || 'var(--muted)';
     svg += `<rect x="${a}" y="14" width="${Math.max(2, b - a)}" height="110" fill="${col}" opacity=".18"/><line x1="${(a + b) / 2}" x2="${(a + b) / 2}" y1="14" y2="124" stroke="${col}" stroke-width="1.5"/>
       <circle cx="${(a + b) / 2}" cy="8" r="7.5" fill="${col}"/><text x="${(a + b) / 2}" y="11.5" class="tl-num">${i + 1}</text>`;
   });

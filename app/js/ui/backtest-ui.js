@@ -1,7 +1,7 @@
 // Rule tests tab: do events fall inside each timing rule's windows more often than chance?
 // Data: data/backtest.json, built by tools/build_backtest.mjs over the AA/A case charts.
 
-const OBS = '#257de0'; const CHANCE = '#8a8178';
+const OBS = 'var(--obs)'; const CHANCE = 'var(--muted)';
 const AREA_NAME = { career: 'Career', marriage: 'Marriage', study: 'Study', travel: 'Travel' };
 const pct = (x) => `${Math.round(x * 100)}%`;
 const SHORT = {

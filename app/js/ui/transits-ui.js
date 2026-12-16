@@ -30,7 +30,7 @@ function grid(c, av, centerMs) {
   const y = 14 + ps.length * (rh + 3);
   cols.forEach((col, j) => { const d = new Date(col.t); if (d.getUTCDate() <= 7 && d.getUTCMonth() % 3 === 0) svg += `<text x="${L + j * cw}" y="${y + 10}" class="tl-yr" text-anchor="start">${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}</text>`; });
   const xc = L + ((centerMs - from) / (to - from)) * (W - L - 10);
-  svg += `<line x1="${xc}" x2="${xc}" y1="8" y2="${y}" stroke="#111" stroke-width="1.5"/>`;
+  svg += `<line x1="${xc}" x2="${xc}" y1="8" y2="${y}" class="tl-mark" stroke-width="1.5"/>`;
   return `<div class="tlwrap"><svg viewBox="0 0 ${W} ${y + 16}" class="timeline" role="img" aria-label="Transit grid">${svg}</svg></div>`;
 }
 
@@ -85,7 +85,7 @@ export function renderTransits(el, c, av, ui, { esc, badge }) {
     <div class="card">
       <h3>Two years around this date</h3>
       ${grid(c, av, ms)}
-      <p class="small muted">One column per week; colour = the result after the verse chain: ${Object.values(STATUS).map(([l, col]) => `<span style="color:${col}">■</span> ${l}`).join(' · ')}. The Moon is left out (it changes sign every 2½ days). The black line is the chosen date. Transits act within the running dasha: BPHS 70.12–14 lets a favourable dasha soften an adverse transit, so read this grid with the dasha, not alone.</p>
+      <p class="small muted">One column per week; colour = the result after the verse chain: ${Object.values(STATUS).map(([l, col]) => `<span style="color:${col}">■</span> ${l}`).join(' · ')}. The Moon is left out (it changes sign every 2½ days). The amber line is the chosen date. Transits act within the running dasha: BPHS 70.12–14 lets a favourable dasha soften an adverse transit, so read this grid with the dasha, not alone.</p>
     </div>`;
   const go = (v) => { const t = Date.parse(`${v}T12:00:00Z`); if (!Number.isNaN(t)) ui.onDate(t); };
   el.querySelector('#trDate').addEventListener('change', (e) => go(e.target.value));

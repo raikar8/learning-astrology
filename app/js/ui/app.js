@@ -219,6 +219,18 @@ $('#savedList').addEventListener('click', (e) => {
 });
 
 // ---------- tabs ----------
+// ---------- theme (dark sky / light) ----------
+function syncThemeBtn() {
+  const light = document.documentElement.classList.contains('light');
+  const b = $('#themeBtn'); b.textContent = light ? '☾' : '☀'; b.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+}
+$('#themeBtn').addEventListener('click', () => {
+  const light = document.documentElement.classList.toggle('light');
+  try { localStorage.setItem('jll-theme', light ? 'light' : 'dark'); } catch (e) { /* storage off: the theme lasts this visit */ }
+  syncThemeBtn();
+});
+syncThemeBtn();
+
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
   $$('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
   $$('.tabpanel').forEach((p) => p.classList.toggle('active', p.dataset.panel === b.dataset.tab));
