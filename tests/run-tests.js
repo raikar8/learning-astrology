@@ -6,7 +6,7 @@ import { caseInput, eventContext, eventSpan, offsetText } from '../app/js/core/c
 import { pratyantars, siderealAt } from '../app/js/core/timing.js';
 import { lifeArea, charaKarakas, arudha, WEIGHT } from '../app/js/core/lifeareas.js';
 import { NAKSHATRAS } from '../app/js/core/constants.js';
-import { gocharaAt, starTransits, SAPTASHALAKA, vedhaStar, starTiming, taraOf, GOOD_HOUSES as GOCHARA_GOOD, VEDHA as GOCHARA_VEDHA } from '../app/js/core/gochara.js';
+import { marriageTiming, gocharaAt, starTransits, SAPTASHALAKA, vedhaStar, starTiming, taraOf, GOOD_HOUSES as GOCHARA_GOOD, VEDHA as GOCHARA_VEDHA } from '../app/js/core/gochara.js';
 import { SIGN_LORDS, PLANET_NAMES } from '../app/js/core/constants.js';
 import { varga } from '../app/js/core/vargas.js';
 import { nakshatraOf, vimshottari, lordships } from '../app/js/core/jyotish.js';
@@ -331,6 +331,9 @@ check('Event dates: year, month and day precision', eventSpan('1933').precision 
   check('Phal. 26.26 diagram (p. 297): 14 lines join all 28 stars (with Abhijit) once each', new Set(SAPTASHALAKA.flat()).size === 28 && SAPTASHALAKA.length === 14 && vedhaStar('Krittika') === 'Shravana' && vedhaStar('Magha') === 'Bharani' && vedhaStar('Rohini') === 'Abhijit');
   const v1905 = lt.vedhas.find((v) => v.n === 10);
   check('Star vedha: Einstein 1905-09-26 — Sun in Uttara Phalguni pierces Revati, his 10th star (26.26: loss of wealth)', v1905.target === 'Revati' && v1905.vedha === 'Uttara Phalguni' && v1905.planets.some((x) => x.p === 'Su'));
+  const mt27 = marriageTiming(ein, computeStrength(ein), Date.UTC(1902, 0, 1), Date.UTC(1902, 0, 2), 1);
+  const sumLon = (ein.points.Me.lon + ein.points.Ju.lon) % 360; // Gemini Lagna: Lagna lord Mercury, 7th lord Jupiter
+  check('JP 14.27: Lagna lord + 7th lord longitudes, whole circles dropped (Einstein: Capricorn 16°16′)', Math.abs(mt27.sums.a.lon - sumLon) < 1e-9 && mt27.sums.a.sign === 9 && Math.floor(sumLon % 30) === 16);
   check('Phal. 26.28 stars: 19, 10, 3, 1, 23, 5, 7 from the birth star', lt.stars.every((x) => x.listed === [19, 10, 3, 1, 23, 5, 7].includes(x.n)));
 }
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).

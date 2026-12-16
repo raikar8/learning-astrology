@@ -82,7 +82,7 @@ function marriageChart(c, strength, rec, esc) {
   const Y = 365.25 * 864e5; const from = c.utcMs + 14 * Y; const to = c.utcMs + 50 * Y;
   const mt = marriageTiming(c, strength, from, to, 7);
   const W = 1000; const L = 150; const R = 10; const x = (ms) => L + ((ms - from) / (to - from)) * (W - L - R);
-  const names = { R14: 'Phal. 10.14 / JP 14.28', R14b: 'JP 14.28 fallback', R13: 'Phal. 10.13 dasha', R13t: 'Phal. 10.13 transit', R12: 'Phal. 10.12 transit', R29: 'JP 14.29' };
+  const names = { R14: 'Phal. 10.14 / JP 14.28', R14b: 'JP 14.28 fallback', R13: 'Phal. 10.13 dasha', R13t: 'Phal. 10.13 transit', R12: 'Phal. 10.12 transit', R29: 'JP 14.29', R27a: 'JP 14.27 (Lagna + 7th lords)', R27b: 'JP 14.27 (star lord + 7th lord)' };
   let svg = ''; let y = 14;
   for (const k of Object.keys(mt.rows)) {
     svg += `<text x="4" y="${y + 10}" class="tl-lab">${names[k]}</text>`;
@@ -105,7 +105,7 @@ function marriageChart(c, strength, rec, esc) {
       <h3>Classical marriage timing, rule by rule (ages 14–50)</h3>
       <div class="tlwrap"><svg viewBox="0 0 ${W} ${y + 16}" class="timeline" role="img" aria-label="Marriage timing">${svg}</svg></div>
       <ul class="small">${Object.keys(mt.rows).map((k) => `<li><b>${names[k]}:</b> ${esc(mt.explain[k])}</li>`).join('')}<li><b>JP 14.30 (when in the dasha):</b> ${esc(mt.phase)}</li></ul>
-      <p class="small muted">Each row is one verse, computed separately (sampled weekly); the texts give alternatives, not a combined rule, so the rows are not merged. Phal. 10.14 / JP 14.28 is the most specific (a dasha AND a Jupiter transit) and is drawn darker. "Stronger" = higher Shadbala ratio (DERIVED reading). JP 14.27's sum rule is not computed: the scan does not define the "figures" to add. ${rec ? 'Black markers: this person\'s marriage-type events.' : ''}</p>
+      <p class="small muted">Each row is one verse, computed separately (sampled weekly); the texts give alternatives, not a combined rule, so the rows are not merged. Phal. 10.14 / JP 14.28 is the most specific (a dasha AND a Jupiter transit) and is drawn darker. "Stronger" = higher Shadbala ratio (DERIVED reading). JP 14.27: "figures" are read as longitudes, after Sastri's notes to JP 13.48–49 ("figures representing the positions", whose sum "denotes" a Rasi and Navamsa); the verse's "Rasi, etc." is taken at the sign level. Its last clause (Jupiter's navamsa and the number of wives) is not computed: it does not say whether natal or transit Jupiter is meant. ${rec ? 'Black markers: this person\'s marriage-type events.' : ''}</p>
     </div>`;
 }
 

@@ -133,7 +133,8 @@ export function risingPhase(c, p) {
   return { mode: r, text: `${N(p)} in ${SIGNS[c.points[p].sign]} — ${t}` };
 }
 
-// ---------- marriage timing (Phal. 10.12–14; JP 14.28–30) ----------
+// ---------- marriage timing (Phal. 10.12–14; JP 14.27–30) ----------
+const fmtLon = (lon) => { const s = Math.floor(lon / 30); const d = lon - s * 30; return `${SIGNS[s]} ${Math.floor(d)}°${String(Math.floor((d % 1) * 60)).padStart(2, '0')}′`; };
 const trineOf = (s) => [s, (s + 4) % 12, (s + 8) % 12];
 /**
  * Samples every stepDays from fromMs to toMs and returns the bands for each classical rule:
@@ -153,7 +154,12 @@ export function marriageTiming(c, strength, fromMs, toMs, stepDays = 7) {
   const lTrines = new Set([...trineOf(c.points[L1].sign), ...trineOf(c.points[L1].vargas[9].sign)]);
   const set13 = new Set([L7, ...PLANETS.filter((p) => c.points[p].sign === s7), ...PLANETS.filter((p) => c.points[p].sign !== s7 && aspectFraction(p, c.points[p].sign, s7) === 1)]);
   const with29 = c.points[L7].sign === c.points.Ve.sign;
-  const rows = { R14: [], R14b: [], R13: [], R13t: [], R12: [], R29: [] };
+  // JP 14.27: "figures" = longitudes (Sastri's notes to JP 13.48–49: "figures representing the positions", whose sum
+  // "denotes" a Rasi and Navamsa). Sum, drop whole circles, read the sign; Jupiter transiting that sign.
+  const sumOf = (a, b) => { const lon = norm360(c.points[a].lon + c.points[b].lon); return { a, b, lon, sign: Math.floor(lon / 30), nav: Math.floor((lon % 30) / (30 / 9)) }; };
+  const moonStarLord = c.points.Mo.nak.lord;
+  const s27a = sumOf(L1, L7); const s27b = sumOf(moonStarLord, L7);
+  const rows = { R14: [], R14b: [], R13: [], R13t: [], R12: [], R29: [], R27a: [], R27b: [] };
   for (let t = fromMs; t <= toMs; t += stepDays * 86400000) {
     const md = c.dasha.periods.find((p) => t >= p.start && t < p.end); if (!md) continue;
     const ad = md.antar.find((a) => t >= a.start && t < a.end);
@@ -165,6 +171,8 @@ export function marriageTiming(c, strength, fromMs, toMs, stepDays = 7) {
     rows.R13t.push(sg(L1) === s7);
     rows.R12.push(lTrines.has(sg('Ve')) || lTrines.has(sg(L7)));
     rows.R29.push(with29 && (md.lord === L7 || ad.lord === L7));
+    rows.R27a.push(sg('Ju') === s27a.sign);
+    rows.R27b.push(sg('Ju') === s27b.sign);
   }
   return {
     step: stepDays * 86400000, from: fromMs, rows,
@@ -174,8 +182,11 @@ export function marriageTiming(c, strength, fromMs, toMs, stepDays = 7) {
       R13: `Mahadasha or antardasha of ${[...set13].map(N).join(', ')} (in, aspecting or owning the 7th) — Phal. 10.13 (antardasha extension DERIVED)`,
       R13t: `Lagna lord ${N(L1)} transiting the 7th sign ${SIGNS[s7]} — Phal. 10.13`,
       R12: `Venus or the 7th lord ${N(L7)} transiting a trine to the Lagna lord's sign ${SIGNS[c.points[L1].sign]} or navamsa ${SIGNS[c.points[L1].vargas[9].sign]} — Phal. 10.12`,
+      R27a: `Jupiter transiting ${SIGNS[s27a.sign]}: longitude of the Lagna lord ${N(L1)} (${fmtLon(c.points[L1].lon)}) + the 7th lord ${N(L7)} (${fmtLon(c.points[L7].lon)}) = ${fmtLon(s27a.lon)} — JP 14.27`,
+      R27b: `Jupiter transiting ${SIGNS[s27b.sign]}: longitude of ${N(moonStarLord)}, lord of the Moon's star ${c.points.Mo.nak.name} (${fmtLon(c.points[moonStarLord].lon)}) + the 7th lord ${N(L7)} = ${fmtLon(s27b.lon)} — JP 14.27 (second method)`,
       R29: with29 ? `Dasha or bhukti of the 7th lord ${N(L7)}, which is with Venus — JP 14.29` : `JP 14.29 does not apply: the 7th lord ${N(L7)} is not with Venus (its fallback clause is garbled in the scan)`,
     },
+    sums: { a: s27a, b: s27b },
     phase: (() => { // JP 14.30, for the R14 planet
       const p = pick14; const ben = ['Ju', 'Ve', 'Me', 'Mo'].includes(p); const hs = c.points[p].house; const benHouse = [1, 2, 4, 5, 7, 9, 10, 11].includes(hs);
       return `JP 14.30 for ${N(p)}: ${ben ? 'benefic' : 'malefic'} in the ${ord(hs)} house (${benHouse ? 'good' : 'malefic'} house; DERIVED reading of "benefic house") → ${ben && benHouse ? 'at the start of its dasha' : ben ? 'in the middle' : benHouse ? 'not stated for a malefic in a good house' : 'at the end'}`;
