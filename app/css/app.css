@@ -360,6 +360,27 @@ table.gtable td { vertical-align: top; }
 table.gtable td:first-child { width: 28%; }
 table.gtable td:nth-child(2) { width: 9rem; }
 
+/* Guided readings */
+.casecard.lesson.on { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.lesson-head h3 { margin-bottom: .3rem; }
+.stepnav .chip { min-width: 2.2rem; text-align: center; }
+.stepnav .chip.done { border-color: var(--accent); color: var(--accent); }
+.lesson-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 1100px) { .lesson-grid { grid-template-columns: 1fr; } }
+.lesson-grid .chartbox { position: sticky; top: 5rem; }
+.card.step h4 { margin: 1rem 0 .3rem; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-family: var(--mono); }
+.card.step p { line-height: 1.65; }
+.schools { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0; }
+.school { font-size: .76rem; padding: .1rem .55rem; border-radius: 999px; color: var(--violet); background: color-mix(in srgb, var(--violet) 12%, transparent); border: 1px solid color-mix(in srgb, var(--violet) 35%, transparent); }
+ul.findings { list-style: none; padding: 0; margin: .3rem 0; }
+ul.findings > li { display: grid; grid-template-columns: 1.8em 1fr; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+ul.findings details summary { cursor: pointer; color: var(--accent); }
+.teacher { margin: 1rem 0 .4rem; padding: .8rem 1rem; border-radius: 10px; border-left: 4px solid var(--amber); background: color-mix(in srgb, var(--amber) 9%, transparent); line-height: 1.6; }
+ul.schoolist li { margin: .35rem 0; line-height: 1.55; }
+svg.chart .house.hl { fill: color-mix(in srgb, var(--amber) 20%, transparent); stroke: var(--amber); stroke-width: 2; }
+svg.chart .pl.hlp { fill: var(--amber); font-weight: 700; }
+button:disabled { opacity: .45; cursor: default; box-shadow: none; }
+
 /* Rule tests */
 .btplot { width: 100%; height: auto; display: block; }
 .btplot .tl-lab { font-size: 12px; }

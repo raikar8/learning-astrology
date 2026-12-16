@@ -14,6 +14,9 @@ import { renderTransits } from './transits-ui.js';
 import { loadBacktest, renderBacktest } from './backtest-ui.js';
 import { starTiming, taraOf, risingPhase } from '../core/gochara.js';
 import { gradeDashas } from '../core/dashagrade.js';
+import { renderTeacher } from './teacher-ui.js';
+import { loadPromise, renderPromise } from './backtest-ui.js';
+import { eventSpan } from '../core/cases.js';
 import { chartRelations, ASPECT_SOURCE, RASHI_ASPECT_SOURCE, COMBUST_SOURCE, rashiAspects, ordinal } from '../core/relations.js';
 import { detectYogas, DELIVERY_RULES } from '../core/yogas.js';
 import { computeStrength, SEVEN, VIMSHOPAKA_SCHEMES } from '../core/strength.js';
@@ -25,7 +28,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const badgeClass = (l) => (l.startsWith('CLASSICAL') ? 'CLASSICAL' : l.startsWith('MODERN') || l.startsWith('TR-NOTE') ? 'MODERN' : l.startsWith('DERIVED') ? 'DERIVED' : l.startsWith('UNVERIFIED') ? 'UNVERIFIED' : l.startsWith('STANDARD') ? 'STANDARD' : 'DERIVED');
 const badge = (l) => `<span class="badge ${badgeClass(l)}">${esc(l)}</span>`;
 
-const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null, trDate: null, trDone: false, bt: null, btArea: 'marriage' };
+const state = { chart: null, varga: 9, style: localStorage.getItem('jll.style') || 'north', caseRec: null, caseFilter: { cat: 'all', trust: 'timing' }, lifeArea: 'career', laDone: null, trDate: null, trDone: false, bt: null, btArea: 'marriage', pr: null, prComp: 'marriage-quality', teach: { lesson: null, step: 0 } };
 const form = $('#birthForm');
 
 // ---------- form setup ----------
@@ -234,11 +237,12 @@ syncThemeBtn();
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => {
   $$('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
   $$('.tabpanel').forEach((p) => p.classList.toggle('active', p.dataset.panel === b.dataset.tab));
-  $('#empty').hidden = !!state.chart || ['cases', 'ruletests'].includes(b.dataset.tab); // these two need no chart
+  $('#empty').hidden = !!state.chart || ['cases', 'ruletests', 'teacher'].includes(b.dataset.tab); // these need no chart
   if (b.dataset.tab === 'cases' && !$('#caseLib .casegrid')) renderCaseLibrary();
   if (b.dataset.tab === 'lifeareas') renderLifeTab();
   if (b.dataset.tab === 'transits') renderTransitTab();
   if (b.dataset.tab === 'ruletests') renderBacktestTab();
+  if (b.dataset.tab === 'teacher') renderTeacherTab();
 }));
 
 function renderAll() {
@@ -266,6 +270,37 @@ async function renderBacktestTab() {
   try { if (!state.bt) { el.innerHTML = '<p class="small">Loading the test results…</p>'; state.bt = await loadBacktest(); } }
   catch (e) { el.innerHTML = `<p class="small">Could not load the test results: ${esc(e.message)}</p>`; return; }
   renderBacktest(el, state.bt, { area: state.btArea, onArea: (a) => { state.btArea = a; renderBacktestTab(); } }, { esc, badge });
+  const pe = document.createElement('div'); pe.id = 'promiseTest'; el.append(pe);
+  try { if (!state.pr) state.pr = await loadPromise(); } catch (e) { pe.innerHTML = `<p class="small">Could not load the chart-promise results: ${esc(e.message)}</p>`; return; }
+  const drawPromise = () => renderPromise(pe, state.pr, { comp: state.prComp, onComp: (k) => { state.prComp = k; drawPromise(); } }, { esc, badge });
+  drawPromise();
+}
+
+// ---------- guided readings (the teacher) ----------
+async function renderTeacherTab() {
+  const el = $('[data-panel=teacher]');
+  const db = await loadCases();
+  try { if (!state.bt) state.bt = await loadBacktest(); if (!state.pr) state.pr = await loadPromise(); } catch (e) { /* lessons still work without the cross-chart numbers */ }
+  const L = state.teach.lesson;
+  if (L && state.caseRec?.id !== L.caseId) {
+    const rec = db.cases.find((r) => r.id === L.caseId);
+    fillForm(caseInput(rec));
+    $('#coordsMsg').textContent = `Case study: ${rec.name}, ${rec.place} — birth time ${rec.time || '(none)'} at UTC${caseInput(rec).offsetText} as the source records it.`;
+    state.caseRec = rec;
+    build();
+  }
+  renderTeacher(el, {
+    lesson: L && state.caseRec?.id === L.caseId ? L : null, step: state.teach.step, db, rec: state.caseRec,
+    chart: state.chart, strength: state.strength, yogas: state.yogas, av: state.av, style: state.style,
+    extras: { promise: state.pr, backtest: state.bt },
+    onLesson: (lesson) => { state.teach = { lesson, step: 0 }; renderTeacherTab(); },
+    onStep: (i) => { state.teach.step = i; renderTeacherTab(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    onOpen: (tab) => {
+      if (tab === 'transits' && L) { state.trDate = eventSpan(L.date).mid; state.trDone = false; }
+      if (tab === 'lifeareas' && L) { state.lifeArea = L.area; state.laDone = null; }
+      $(`.tabs button[data-tab=${tab}]`).click();
+    },
+  }, { esc, badge });
 }
 
 // ---------- transits ----------

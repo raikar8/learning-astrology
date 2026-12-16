@@ -19,6 +19,8 @@ import { computeStrength, uchchaBala, SEVEN } from '../app/js/core/strength.js';
 import { computeAshtakavarga, trikonaShodhana, AV_PLANETS } from '../app/js/core/ashtakavarga.js';
 import { parseCoordinates } from '../app/js/ui/coords.js';
 import { parseCities, searchCities, cityLabel } from '../app/js/ui/cities.js';
+import { LESSONS, buildLesson, schoolsIn } from '../app/js/core/lesson.js';
+import { groupOf, chartScores, comparePromise } from '../app/js/core/promise.js';
 
 let pass = 0;
 let fail = 0;
@@ -358,6 +360,38 @@ check('Event dates: year, month and day precision', eventSpan('1933').precision 
   check('Backtest: a rule open only around each event scores far above age-matched chance (p < 0.01)', hit.observed === 30 && hit.lift > 5 && hit.p < 0.01, `lift ${hit.lift?.toFixed(1)} p ${hit.p}`);
   const always = scoreRules(mk(() => 1), { draws: 500 }).find((r) => r.id === 'marriage.R12');
   check('Backtest: a rule open all the time catches every event but has lift 1 and p = 1', always.observed === 30 && Math.abs(always.lift - 1) < 1e-9 && always.p > 0.99);
+}
+// 19. Guided readings (lesson.js) and the chart-promise comparison (promise.js).
+{
+  const st = computeStrength(ein); const yg = detectYogas(ein, 'seventh', st);
+  const edu8 = lifeArea(ein, st, 'study', { yogas: yg }).checks.find((k) => k.id === 'EDU-08');
+  const sar = yg.find((y) => y.id === 'saraswati');
+  check(`EDU-08 counts Saraswati yoga only when formed (Einstein: ${sar.present ? 'formed' : 'not formed'})`, edu8.polarity === (sar.present && !sar.cancelled ? 1 : 0), edu8.title);
+  check('schoolsIn: "BPHS 21; Phal. 5.1; JP 15.2" → Parashara, Mantreswara, Vaidyanatha', JSON.stringify(schoolsIn('BPHS 21; Phal. 5.1; JP 15.2')) === JSON.stringify(['parashara', 'mantreswara', 'vaidyanatha']));
+  let allOk = true; const bad = [];
+  for (const L of LESSONS) {
+    const rec = cases.find((r) => r.id === L.caseId);
+    const ok1 = rec && rec.trust === 'timing' && rec.events.some((e) => e.date === L.date) && (!L.contrast || rec.events.some((e) => e.date === L.contrast));
+    if (!ok1) { allOk = false; bad.push(L.id); continue; }
+    const c = computeChart(caseInput(rec), DEFAULT_SETTINGS); const s2 = computeStrength(c);
+    const out = buildLesson(c, s2, detectYogas(c, 'seventh', s2), computeAshtakavarga(c), rec, L);
+    const keys = out.steps.map((x) => x.key);
+    if (keys[0] !== 'time' || keys[1] !== 'frame' || !['p1', 'weigh', 'dasha', 'transit', 'honest'].every((k) => keys.includes(k)) || (L.contrast && !keys.includes('contrast'))) { allOk = false; bad.push(L.id); }
+  }
+  check('Guided readings: all 8 lessons use AA/A charts with their dated events, and build every step in order', allOk && LESSONS.length === 8, bad.join(', '));
+  const jobsRec = cases.find((r) => r.id === 'steve-jobs'); const jc = computeChart(caseInput(jobsRec), DEFAULT_SETTINGS); const js = computeStrength(jc);
+  const jl = buildLesson(jc, js, detectYogas(jc, 'seventh', js), computeAshtakavarga(jc), jobsRec, LESSONS.find((L) => L.id === 'jobs'));
+  const jd = jl.steps.find((x) => x.key === 'dasha').findings[0].text;
+  check('Jobs 1997-09-16: Venus mahadasha, Saturn antardasha (same as the Vimshottari tab)', /Venus mahadasha/.test(jd) && /Saturn antardasha/.test(jd), jd);
+  const ivRec = cases.find((r) => r.id === 'swami-vivekananda');
+  check('Chart promise groups: Vivekananda has no marriage recorded → left out of the break/remarriage split', groupOf(ivRec, 'marriage-quality') === null && groupOf(ivRec, 'marriage') === false);
+  const mm = cases.find((r) => r.id === 'marilyn-monroe');
+  check('Chart promise groups: Monroe (three marriages, divorces) → in the break/remarriage group', groupOf(mm, 'marriage-quality') === true);
+  // A planted difference must be found: give every "with" chart +1 on a fake check.
+  const rows = cases.filter((r) => r.trust === 'timing').slice(0, 20).map((r) => ({ id: r.id, name: r.name, rec: r, scores: { study: { s: { _classical: 0, FAKE: groupOf(r, 'study') ? 1 : 0 }, title: {} }, travel: { s: { _classical: 0 }, title: {} }, marriage: { s: { _classical: 0 }, title: {} }, career: { s: {}, title: {} } } }));
+  const pc = comparePromise(rows, { draws: 1000 }).study;
+  const fake = pc.checks.find((x) => x.id === 'FAKE');
+  check('Chart promise: a planted difference is found (p < 0.01) when both groups have 3+ charts', pc.nYes < 3 || pc.nNo < 3 || (fake.diff === 1 && fake.p < 0.01), `with ${pc.nYes}, without ${pc.nNo}, p ${fake?.p}`);
 }
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));

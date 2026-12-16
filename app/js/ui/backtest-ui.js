@@ -84,3 +84,52 @@ export function renderBacktest(el, bt, ui, { esc, badge }) {
     </div>`;
   el.querySelectorAll('[data-bt]').forEach((b) => b.addEventListener('click', () => ui.onArea(b.dataset.bt)));
 }
+
+// ---------- chart promise: do the Life-areas checks score differently where an event is recorded? ----------
+export async function loadPromise() {
+  const r = await fetch('data/promise.json');
+  if (!r.ok) throw new Error(`promise.json: ${r.status}`);
+  return r.json();
+}
+const COMP_NAME = { study: 'Study', travel: 'Travel', marriage: 'Marriage', 'marriage-quality': 'Marriage: break or remarriage' };
+
+function promisePlot(rows, esc) {
+  const W = 760; const L = 250; const R = 24; const rh = 26; const top = 30;
+  const x = (v) => L + ((v + 1) / 2) * (W - L - R);
+  let svg = '';
+  for (let v = -1; v <= 1.0001; v += 0.5) svg += `<line x1="${x(v)}" x2="${x(v)}" y1="${top - 8}" y2="${top + rows.length * rh}" stroke="var(--line)" stroke-width="${v === 0 ? 2 : 1}"/><text x="${x(v)}" y="${top - 12}" class="tl-yr" text-anchor="middle">${v > 0 ? '+' : ''}${v}</text>`;
+  rows.forEach((r, i) => {
+    const y = top + i * rh + rh / 2;
+    svg += `<text x="${L - 10}" y="${y + 4}" class="tl-lab" text-anchor="end">${esc(r.id)} · ${esc((r.source || '').split(/[;,]/)[0].slice(0, 26))}</text>`;
+    svg += `<line x1="${x(Math.min(r.meanYes, r.meanNo))}" x2="${x(Math.max(r.meanYes, r.meanNo))}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="2"/>`;
+    svg += `<circle cx="${x(r.meanNo)}" cy="${y}" r="6" fill="var(--panel)" stroke="${CHANCE}" stroke-width="2"><title>${esc(r.id)} — without: mean ${r.meanNo.toFixed(2)}</title></circle>`;
+    svg += `<circle cx="${x(r.meanYes)}" cy="${y}" r="6" fill="${OBS}" stroke="var(--panel)" stroke-width="2"><title>${esc(r.id)} — with: mean ${r.meanYes.toFixed(2)}; p = ${r.p.toFixed(3)}</title></circle>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${top + rows.length * rh + 6}" class="btplot" role="img" aria-label="Mean score with and without the event">${svg}</svg>`;
+}
+
+export function renderPromise(el, pr, ui, { esc, badge }) {
+  const comp = ui.comp in pr.comps ? ui.comp : 'marriage-quality';
+  const v = pr.comps[comp];
+  const alpha = 0.05 / Math.max(1, v.tests);
+  const tot = v.checks.find((c) => c.id === '_classical');
+  const rows = v.checks.filter((c) => !c.id.startsWith('_') && c.p !== null);
+  const verdictP = (c) => (c.p <= alpha ? 'differs, survives the correction' : c.p <= 0.05 ? 'differs at 5%, not after correction' : 'no clear difference');
+  const table = v.checks.filter((c) => c.p !== null).map((c) => `<tr><td>${c.id.startsWith('_') ? `<b>${esc(c.id.slice(1))} column total</b>` : `${esc(c.id)} <span class="muted">${esc(c.source || '')}</span>`}</td>
+      <td class="num">${c.meanYes.toFixed(2)}</td><td class="num">${c.meanNo.toFixed(2)}</td><td class="num">${c.diff > 0 ? '+' : ''}${c.diff.toFixed(2)}</td><td class="num">${c.p.toFixed(3)}</td><td class="num">${c.fired}</td><td class="small">${verdictP(c)}</td></tr>`).join('');
+  el.innerHTML = `
+    <div class="card small">
+      <h3>Chart promise: do the Life-areas checks score differently where the event is recorded? ${badge('DERIVED')}</h3>
+      <p>The timing rules above ask <i>when</i>. This test asks about the promise: the house, lord, karaka, navamsa and Jaimini checks of the Life areas tab, run on the same ${pr.people} AA/A charts. Each check scores +1, −1 or 0 per chart (times its weight). The charts are split into those with an event of the area recorded and those without, and the two group means are compared. <b>p</b> comes from shuffling the group labels ${pr.draws.toLocaleString()} times; with ${v.tests} checks tested, a check needs p below ${alpha.toFixed(4)} to count.</p>
+      <p><b>Read with care.</b> Each person's event list is a selection of 5–8 events, so "not recorded" does not mean "did not happen". All these people are famous, so career cannot be split at all. ${esc(v.expect)}</p>
+      <div class="chips">${Object.keys(pr.comps).map((k) => `<button type="button" class="chip${k === comp ? ' on' : ''}" data-pc="${k}">${COMP_NAME[k]}</button>`).join('')}</div>
+    </div>
+    <div class="card">
+      <h3>${COMP_NAME[comp]}: ${v.nYes} charts with "${esc(v.yes)}", ${v.nNo} with "${esc(v.no)}"</h3>
+      <p class="small">Classical column total: <b>${tot.meanYes.toFixed(2)}</b> with, <b>${tot.meanNo.toFixed(2)}</b> without (difference ${tot.diff > 0 ? '+' : ''}${tot.diff.toFixed(2)}, p ${tot.p.toFixed(3)}): ${verdictP(tot)}.
+        <span style="color:${OBS}">●</span> with the event · <span class="muted">○</span> without. Dots further right mean the check scored more favourably in that group.</p>
+      ${promisePlot(rows, esc)}
+    </div>
+    <div class="tablewrap"><table class="checks bttable"><thead><tr><th>Check</th><th>Mean with</th><th>Mean without</th><th>Difference</th><th>p</th><th>Charts where it scored</th><th>Reading</th></tr></thead><tbody>${table}</tbody></table></div>`;
+  el.querySelectorAll('[data-pc]').forEach((b) => b.addEventListener('click', () => ui.onComp(b.dataset.pc)));
+}
