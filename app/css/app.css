@@ -222,3 +222,5 @@ table.checks td:last-child { width: 32%; }
 .trbar input, .trbar select { font: inherit; padding: .2rem .3rem; }
 .stat { display: inline-block; padding: .1rem .45rem; border-radius: 5px; color: #fff; font-size: .8rem; font-weight: 600; white-space: nowrap; }
 table.transits td:nth-child(3) { width: 38%; }
+
+table.checks tr.hit td { background: #fde8e4; }

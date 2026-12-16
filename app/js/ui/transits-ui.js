@@ -1,7 +1,7 @@
 // Transits tab: Phaladeepika 26 and 23 applied to any date, verse by verse, plus a two-year grid.
 
 import { PLANET_NAMES, SIGNS, PLANETS } from '../core/constants.js';
-import { gocharaAt, KAKSHYA, THIRD } from '../core/gochara.js';
+import { gocharaAt, KAKSHYA, THIRD, starTransits, STAR_NAME } from '../core/gochara.js';
 import { dashaAt } from '../core/timing.js';
 import { eventArea } from '../core/cases.js';
 
@@ -10,7 +10,7 @@ const STATUS = {
   cancelled: ['cancelled by vedha', '#b7a77a'], void: ['void', '#b0b7c0'], bad: ['unfavourable', '#d08a7d'], aggravated: ['aggravated', '#b33b2e'],
 };
 const N = (p) => PLANET_NAMES[p];
-const ord = (n) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+const ord = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'}`;
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 
 function grid(c, av, centerMs) {
@@ -32,6 +32,21 @@ function grid(c, av, centerMs) {
   const xc = L + ((centerMs - from) / (to - from)) * (W - L - 10);
   svg += `<line x1="${xc}" x2="${xc}" y1="8" y2="${y}" stroke="#111" stroke-width="1.5"/>`;
   return `<div class="tlwrap"><svg viewBox="0 0 ${W} ${y + 16}" class="timeline" role="img" aria-label="Transit grid">${svg}</svg></div>`;
+}
+
+function starCard(c, ms, esc, badge) {
+  const r = starTransits(c, ms);
+  const lat = r.lattas.map((l) => `<tr${l.hit ? ' class="hit"' : ''}><td><b>${N(l.p)}</b></td><td>${STAR_NAME(l.from)}</td><td>${l.dir === 'forward' ? 'forward' : 'rear (counted backward)'}, ${ord(l.n)}</td><td>${STAR_NAME(l.star)}</td><td>${l.hit ? '<b>falls on the birth star</b>' : '—'}</td><td class="small">${esc(l.effect)}</td></tr>`).join('');
+  const st = r.stars.filter((x) => x.listed).map((x) => `<li>${N(x.p)} in ${STAR_NAME(x.star)}, the ${ord(x.n)} star from the birth star: ${esc(x.text)}</li>`).join('');
+  return `<div class="card small">
+      <h3>Star-level transits ${badge('CLASSICAL')}</h3>
+      <p><b>Lattas</b> (Phaladeepika 26.42–44). From the star each planet is transiting, count the Sun's 12th, Mars's 3rd, Jupiter's 6th and Saturn's 8th forward, and Venus's 5th, Mercury's 7th, Rahu's 9th and the Moon's 22nd backward. If that star is the birth star (${STAR_NAME(r.janma)}), the planet's Latta is on it. The verse also names "sickness and anguish" when that happens (medical matters are out of scope). Effects per planet: 26.45–46. Two or more together: 26.47.</p>
+      <div class="tablewrap"><table class="checks"><thead><tr><th>Planet</th><th>Transit star</th><th>Count</th><th>Latta star</th><th>On the birth star?</th><th>Effect named (26.45–46)</th></tr></thead><tbody>${lat}</tbody></table></div>
+      ${r.combined ? `<p><b>${esc(r.combined)}</b></p>` : `<p>${r.hits.length ? 'One Latta on the birth star.' : 'No Latta falls on the birth star on this date.'}</p>`}
+      <p><b>Stars hurt by transits</b> (Phaladeepika 26.28): the 19th, 10th, 3rd, 1st, 23rd, 5th and 7th stars from the birth star.</p>
+      ${st ? `<ul>${st}</ul>` : '<p>No planet is in one of these stars on this date.</p>'}
+      <p class="muted">Not computed, labelled UNVERIFIED: the seven-line vedha diagram of 26.26–27 (28 stars with Abhijit; the Sun or a malefic in the star that "pierces" the birth, 10th or 19th star). In the only edition read (V. Subrahmanya Sastri, 1950: the local scan and the wisdomlib copy) the diagram's labels are illegible and the text gives no list of pairs, so the app does not supply one from memory. Also not computed: 26.29 (birth stars on a day of a sign ingress or eclipse; longevity), and the Sarvatobhadra chakra of 26.48, which the translator quotes from other works. Notes: Ketu has no Latta count in 26.42–44 although 26.45 names "the Latta of Rahu and Ketu", so only Rahu's is computed; 26.45–46 give no effect for Mars or Saturn; Lattas count 27 stars.</p>
+    </div>`;
 }
 
 export function renderTransits(el, c, av, ui, { esc, badge }) {
@@ -63,6 +78,7 @@ export function renderTransits(el, c, av, ui, { esc, badge }) {
       </div>
     </div>
     <div class="tablewrap"><table class="checks transits"><thead><tr><th>Planet</th><th>From Moon</th><th>Verse chain</th><th>Result</th><th>Ashtakavarga</th><th>Sign part (26.25)</th></tr></thead><tbody>${tr}</tbody></table></div>
+    ${starCard(c, ms, esc, badge)}
     <div class="card">
       <h3>Two years around this date</h3>
       ${grid(c, av, ms)}

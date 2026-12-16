@@ -12,7 +12,7 @@ import { nakshatraOf } from './jyotish.js';
 import { norm360 } from './math.js';
 
 const N = (p) => PLANET_NAMES[p];
-const ord = (n) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`;
+const ord = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'}`;
 
 /** Phal. 26.2: good houses from the natal Moon. "All planets in the 11th"; Rahu and Ketu "similar to the Sun". */
 export const GOOD_HOUSES = {
@@ -184,3 +184,48 @@ export function marriageTiming(c, strength, fromMs, toMs, stepDays = 7) {
 }
 
 export { NAKSHATRAS, nakshatraOf, lordOf };
+
+// ---------- star-level transit rules (Phaladeepika 26.28, 26.42–47) ----------
+// Read from the 1950 V. Subrahmanya Sastri translation (OCR). 26.26–27 (the seven-line vedha diagram)
+// are NOT computed: the diagram is illegible in the scan read, and no list of vedha pairs is given in the text.
+const starOf = (lon) => Math.floor(norm360(lon) / (360 / 27));
+const countFwd = (from, n) => (from + n - 1) % 27;
+const countBack = (from, n) => (from - (n - 1) + 27 * 2) % 27;
+
+/** Phal. 26.42–44: forward Lattas (counted onward) and rear Lattas (counted backward) from each planet's transit star. */
+export const LATTA = {
+  Su: { n: 12, dir: 'forward' }, Ma: { n: 3, dir: 'forward' }, Ju: { n: 6, dir: 'forward' }, Sa: { n: 8, dir: 'forward' },
+  Ve: { n: 5, dir: 'rear' }, Me: { n: 7, dir: 'rear' }, Ra: { n: 9, dir: 'rear' }, Mo: { n: 22, dir: 'rear' },
+};
+/** Phal. 26.45–46 as printed. Mars and Saturn are not given an effect there; Jupiter's death clause is left out (longevity is out of scope). */
+export const LATTA_EFFECT = {
+  Su: 'ruin of every business', Ra: 'misery', Ju: 'ruin of relations, a general fear or insecurity (the verse also names death: longevity, not shown)',
+  Ve: 'quarrel', Me: 'loss of position or a similar untoward event', Mo: 'a great loss', Ma: 'no effect stated in 26.45–46', Sa: 'no effect stated in 26.45–46',
+};
+/** Phal. 26.28: stars counted from the birth star that are hurt by a malefic's transit. */
+export const STARS_2628 = [19, 10, 3, 1, 23, 5, 7];
+
+export function starTransits(c, ms) {
+  const pos = siderealAt(ms, c.settings);
+  const janma = c.points.Mo.nak.index;
+  const fromJanma = (s) => ((s - janma + 27) % 27) + 1;
+  const benefic = (p) => BENEFIC_T(p, pos);
+  const lattas = Object.entries(LATTA).map(([p, L]) => {
+    const s = starOf(pos[p].lon);
+    const star = L.dir === 'forward' ? countFwd(s, L.n) : countBack(s, L.n);
+    return { p, from: s, star, n: L.n, dir: L.dir, hit: star === janma, effect: LATTA_EFFECT[p] };
+  });
+  const hits = lattas.filter((l) => l.hit);
+  const stars = PLANETS.map((p) => {
+    const s = starOf(pos[p].lon); const n = fromJanma(s);
+    const listed = STARS_2628.includes(n);
+    return { p, star: s, n, listed, benefic: benefic(p),
+      text: !listed ? '' : benefic(p) ? 'a benefic here: "failure in business will be the only result"' : 'a malefic here: the verse names danger to life (longevity, not described)' };
+  });
+  return {
+    janma, lattas, hits,
+    combined: hits.length >= 2 ? `${hits.length} Lattas fall together on the birth star: Phal. 26.47 says the effect increases "twice or thrice" and only evil is to be predicted` : '',
+    stars,
+  };
+}
+export const STAR_NAME = (i) => NAKSHATRAS[i];

@@ -5,7 +5,8 @@ import { computeChart, DEFAULT_SETTINGS } from '../app/js/core/chart.js';
 import { caseInput, eventContext, eventSpan, offsetText } from '../app/js/core/cases.js';
 import { pratyantars, siderealAt } from '../app/js/core/timing.js';
 import { lifeArea, charaKarakas, arudha, WEIGHT } from '../app/js/core/lifeareas.js';
-import { gocharaAt, starTiming, taraOf, GOOD_HOUSES as GOCHARA_GOOD, VEDHA as GOCHARA_VEDHA } from '../app/js/core/gochara.js';
+import { NAKSHATRAS } from '../app/js/core/constants.js';
+import { gocharaAt, starTransits, starTiming, taraOf, GOOD_HOUSES as GOCHARA_GOOD, VEDHA as GOCHARA_VEDHA } from '../app/js/core/gochara.js';
 import { SIGN_LORDS, PLANET_NAMES } from '../app/js/core/constants.js';
 import { varga } from '../app/js/core/vargas.js';
 import { nakshatraOf, vimshottari, lordships } from '../app/js/core/jyotish.js';
@@ -321,6 +322,13 @@ check('Event dates: year, month and day precision', eventSpan('1933').precision 
   const st = starTiming(ein, 'Ju'); const nExp = ((ein.points.Ju.nak.index - ein.points.Mo.nak.index + 27) % 27) + 1;
   check('JP 18.23: star of the dasha lord counted from the birth star, in groups of nine', st.n === nExp && st.group.startsWith(nExp <= 9 ? 'Janma' : nExp <= 18 ? 'Karma' : 'Adhana'));
   check('Tara by ruled stars: the Moon\'s own star lord is always tara 1 (Janma)', taraOf(ein, ein.points.Mo.nak.lord).ruled === 1);
+  // Lattas, Phal. 26.42–44. Einstein 1905-09-26: Sun in Uttara Phalguni → 12th forward = Dhanishtha; Moon in Ashlesha → 22nd backward = Swati.
+  const lt = starTransits(ein, Date.UTC(1905, 8, 26));
+  const L = (p) => lt.lattas.find((x) => x.p === p);
+  check('Latta: Sun 12th forward (Uttara Phalguni → Dhanishtha)', NAKSHATRAS[L('Su').from] === 'Uttara Phalguni' && NAKSHATRAS[L('Su').star] === 'Dhanishtha');
+  check('Latta: Moon 22nd backward (Ashlesha → Swati)', NAKSHATRAS[L('Mo').from] === 'Ashlesha' && NAKSHATRAS[L('Mo').star] === 'Swati');
+  check('Latta: every count lands back on its own star after 27 (forward and rear are inverses)', Object.keys(lt.lattas).length === 8 && lt.lattas.every((x) => (x.dir === 'forward' ? (x.star - x.from + 27) % 27 + 1 : (x.from - x.star + 27) % 27 + 1) === x.n));
+  check('Phal. 26.28 stars: 19, 10, 3, 1, 23, 5, 7 from the birth star', lt.stars.every((x) => x.listed === [19, 10, 3, 1, 23, 5, 7].includes(x.n)));
 }
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
 const sun1 = computeStrength(computeChart({ year: 2023, month: 9, day: 3, hour: 6, minute: 30, second: 0, latitude: 12.9716, longitude: 77.5946, tzMode: 'offset', offsetMinutes: 330 }));
