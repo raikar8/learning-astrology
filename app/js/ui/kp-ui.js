@@ -116,7 +116,7 @@ export function renderKP(el, c, ui, { esc, badge }) {
 
   <div class="card"><h3>4. Life area, as the Readers judge it</h3>
     <div class="chips">${chips}</div>
-    <p>Houses: <b>${A.houses.join(', ')}</b>. Cusp judged: <b>${A.cusp.h}</b>.</p>${ref(A.ref)}
+    <p>Houses: <b>${A.houses.join(', ')}</b>. Cusp judged: <b>${A.cusp.h}</b>.${area === 'study' ? ` ${badge('DERIVED')} <span class="small">Reader III names the 4th (whether one studies), the lords of 4 and 9, and the 11th (success); grouping them as houses 4, 9, 11 is the app's.</span>` : ''}</p>${ref(A.ref)}
     <h4>Significators of each house</h4>
     <div class="tablewrap"><table><thead><tr><th>House</th><th>L1 in star of occupant</th><th>L2 occupant</th><th>L3 in star of lord</th><th>L4 lord</th></tr></thead><tbody>${houseSig}</tbody></table></div>
     <h4>The ${A.cusp.h}th cusp</h4>

@@ -6,6 +6,7 @@ const AREA_NAME = { career: 'Career', marriage: 'Marriage', study: 'Study', trav
 const pct = (x) => `${Math.round(x * 100)}%`;
 const SHORT = {
   dasha2: 'Antardasha of an area planet', dasha1: 'Any dasha lord an area planet', dt: 'Jupiter–Saturn double transit', win: 'Window (antardasha + double transit)',
+  kpB: 'KP: bhukti lord', kp2: 'KP: dasha + bhukti lords', kp3: 'KP: dasha + bhukti + antara',
   R14: 'Phal. 10.14 / JP 14.28', R14b: 'JP 14.28 fallback (Venus/Moon)', R13: 'Phal. 10.13 dasha', R13t: 'Phal. 10.13 Lagna-lord transit',
   R12: 'Phal. 10.12 Venus/7th-lord transit', R29: 'JP 14.29 (7th lord with Venus)', R27a: 'JP 14.27 (Lagna + 7th lords)', R27b: 'JP 14.27 (star lord + 7th lord)',
 };

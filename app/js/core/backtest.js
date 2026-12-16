@@ -14,6 +14,7 @@
 import { lifeArea, doubleTransit, jupiterSaturnPath, AREA_META } from './lifeareas.js';
 import { marriageTiming } from './gochara.js';
 import { eventArea, eventSpan } from './cases.js';
+import { kpChart, kpSeries } from './kp.js';
 
 export const YEAR = 365.25 * 864e5;
 export const STEP_DAYS = 7;
@@ -36,8 +37,18 @@ const MARRIAGE = [
   { key: 'R27a', name: 'Jupiter over the sum of the Lagna and 7th lords', label: 'CLASSICAL', source: 'JP 14.27' },
   { key: 'R27b', name: 'Jupiter over the sum of the Moon\'s star lord and 7th lord', label: 'CLASSICAL', source: 'JP 14.27' },
 ];
+// KP (Krishnamurti Paddhati), its own method: Placidus houses, KP ayanamsa, four-level significators.
+// The Readers time events in the periods of significators (Reader VI p. 276; Reader IV p. 198); how many
+// of the period lords must signify is not fixed there, so three strictnesses are tested.
+const KP_SRC = 'KP Readers: Reader VI p. 276, Reader IV p. 198 (houses per area: Life area table in the KP tab)';
+const KP_RULES = [
+  { key: 'kpB', name: 'KP: bhukti lord signifies the area\'s houses', label: 'MODERN: K.S. Krishnamurti', source: KP_SRC },
+  { key: 'kp2', name: 'KP: dasha and bhukti lords both signify them', label: 'MODERN: K.S. Krishnamurti', source: KP_SRC + '; the "both" condition is this app\'s summary' },
+  { key: 'kp3', name: 'KP: dasha, bhukti and antara lords all signify them', label: 'MODERN: K.S. Krishnamurti', source: KP_SRC + '; the "all three" condition is this app\'s summary' },
+];
 export const RULES = [
   ...AREAS.flatMap((a) => GENERIC.map((g) => ({ ...g, id: `${a}.${g.key}`, area: a }))),
+  ...AREAS.flatMap((a) => KP_RULES.map((g) => ({ ...g, id: `${a}.${g.key}`, area: a }))),
   ...MARRIAGE.map((m) => ({ ...m, id: `marriage.${m.key}`, area: 'marriage' })),
 ];
 
@@ -64,6 +75,11 @@ export function ruleSeries(c, strength, yogas, from, to) {
     out[`${a}.dasha1`] = grade.map((g) => (g >= 1 ? 1 : 0));
     out[`${a}.dt`] = Uint8Array.from(dt);
     out[`${a}.win`] = grade.map((g, i) => (g >= 2 && dt[i] ? 1 : 0));
+  }
+  const k = kpChart(c);
+  for (const a of AREAS) {
+    const ks = kpSeries(k, a, from, STEP, n);
+    out[`${a}.kpB`] = ks.bh; out[`${a}.kp2`] = ks.both; out[`${a}.kp3`] = ks.all3;
   }
   const mt = marriageTiming(c, strength, from, from + (n - 1) * STEP, STEP_DAYS);
   for (const m of MARRIAGE) {

@@ -363,3 +363,29 @@ export function rulingPlanets(utMs, latitude, longitude, offsetMinutes, node = '
   ];
   return { list, set: [...new Set(list.map((x) => x.p))], asc, moon };
 }
+
+/**
+ * Weekly open/closed series for the Rule tests tab: for each week, does the KP bhukti lord signify
+ * the area's houses; do the dasha and bhukti lords both; do dasha, bhukti and antara lords all.
+ */
+export function kpSeries(k, area, from, step, n) {
+  const hs = KP_AREAS[area].houses;
+  const sigMemo = {};
+  const sig = (p) => (sigMemo[p] ??= housesOf(k, p).some((h) => hs.includes(h)));
+  const bh = new Uint8Array(n), both = new Uint8Array(n), all3 = new Uint8Array(n);
+  let mi = 0, adKey = null, pds = null;
+  const P = k.dasha.periods;
+  for (let i = 0; i < n; i++) {
+    const t = from + i * step;
+    while (mi < P.length && P[mi].end <= t) mi++;
+    if (mi >= P.length || t < P[mi].start) continue;
+    const md = P[mi];
+    const ad = md.antar.find((a) => t >= a.start && t < a.end);
+    if (!ad) continue;
+    if (adKey !== ad) { adKey = ad; pds = pratyantars(md.lord, ad); }
+    const pd = pds.find((x) => t >= x.start && t < x.end);
+    const a = sig(md.lord), b = sig(ad.lord), c = pd ? sig(pd.lord) : false;
+    bh[i] = b ? 1 : 0; both[i] = a && b ? 1 : 0; all3[i] = a && b && c ? 1 : 0;
+  }
+  return { bh, both, all3 };
+}

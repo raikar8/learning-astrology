@@ -21,7 +21,7 @@ import { parseCoordinates } from '../app/js/ui/coords.js';
 import { parseCities, searchCities, cityLabel } from '../app/js/ui/cities.js';
 import { LESSONS, buildLesson, schoolsIn } from '../app/js/core/lesson.js';
 import { groupOf, chartScores, comparePromise } from '../app/js/core/promise.js';
-import { subTable, kpLords, placidus, kpChart, kpArea, rulingPlanets } from '../app/js/core/kp.js';
+import { subTable, kpLords, placidus, kpChart, kpArea, rulingPlanets, kpSeries, kpWindows } from '../app/js/core/kp.js';
 
 let pass = 0;
 let fail = 0;
@@ -420,6 +420,17 @@ check('Event dates: year, month and day precision', eventSpan('1933').precision 
   check('KP Einstein: house lord = lord of the sign on the cusp (Reader VI p. 276); 10th cusp in Aquarius → Saturn', kE.sig.byHouse[10].L4[0] === 'Sa' && Math.floor(kE.cusps[10] / 30) === 10);
   const rp = rulingPlanets(Date.UTC(2026, 11, 16, 6), 48.4, 10, 60);
   check('KP ruling planets: 16 Dec 2026 is a Wednesday → weekday lord Mercury; five rulers listed (Reader VI p. 125)', rp.list[0].p === 'Me' && rp.list.length === 5);
+  {
+    const from = ein.utcMs + 14 * 365.25 * 864e5, step = 7 * 864e5, n = 3000, ks = kpSeries(kE, 'marriage', from, step, n);
+    const wins = kpWindows(kE, 'marriage', from, from + n * step);
+    let agree = true; for (let i = 0; i < n; i++) { const t = from + i * step; const inW = wins.some((w) => t >= w.start && t < w.end); if (inW !== !!ks.both[i] || (ks.all3[i] && !ks.both[i])) { agree = false; break; } }
+    check('KP Rule-tests series: "dasha and bhukti both" weeks match the KP tab\'s windows exactly; "all three" lies inside them (Einstein, marriage)', agree);
+  }
+  {
+    const bt = JSON.parse(readFileSync(new URL('../app/data/backtest.json', import.meta.url), 'utf8'));
+    const kpr = bt.rules.filter((r) => /\.kp/.test(r.id));
+    check('Rule tests data: 12 KP rules (3 per area), each labelled MODERN: K.S. Krishnamurti, each with events', kpr.length === 12 && kpr.every((r) => r.label === 'MODERN: K.S. Krishnamurti' && r.nEvents > 0), String(kpr.length));
+  }
   check('KP areas: each of the four builds with its house group and tests', ['career', 'study', 'travel', 'marriage'].every((x) => { const A = kpArea(kE, x); return A.houses.length === 3 && A.tests.length > 0; }));
 }
 // Hora: on a Sunday the first hora after sunrise is the Sun's (Santhanam's note to BPHS 27.13).
